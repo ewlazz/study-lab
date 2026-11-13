@@ -277,3 +277,11 @@ Page-level Explanation / Source / Quiz links appear beside the page title and at
 - 검증: 모든 등록 답이 `RecallCore.correct`로 정답 처리되는지, id 중복·기존 카드와 같은 질문·잘못된 쪽(학습 쪽이 아닌 곳)·과목 불일치가 없는지 확인했습니다.
 - 카드는 플래너 '배운 범위'에 든 쪽만, 그리고 선택한 시험 범위(기말 또는 전체) 안에서만 나옵니다. 유닉스 기말 범위는 w09뿐이라 w01·w02·w06 카드는 '전체' 범위에서 보입니다.
 - 이어 읽기: 처음 여는 장·쪽은 마지막으로 쓰던 화면(원문 모드 또는 교재 화면)으로 엽니다(`study-reader-last-view-v1`). 쪽마다 저장한 화면이 있으면 그것을 우선합니다.
+
+## 데이터통신 10주차(2) 4장 네트워크 계층: 데이터 평면 (2026-11-13)
+
+- 원문: `데이터통신 10주차 -2.ppt`(81쪽, Kurose·Ross 7판 4장 한국어판)를 LibreOffice로 PDF 변환해 `original/DC-10b-network-layer.pdf`와 쪽 이미지 `pages/dc10b-NN.jpg`로 보존.
+- 원고 `authoring/data-communication/dcx_common.py`(장별 book()) + `dc10b_a~c.py` → `python3 build_dcx.py [dc10b=원문 PDF]` → `dist/dc-course2.js`(챕터 `dc10b`, 기말 범위 '전체', v2 형식). 학습 72쪽, 문제 163개, 예제 83개. 표지·목차·정리 9쪽은 문제 없음.
+- 자료 검토 4쪽: 25쪽 Gpbs 오타, 42쪽 클래스 A 호스트 수(over 4 million ↔ 2^24), 53쪽 DCP 오타, 78쪽 표(port3)와 설명(6번 포트) 불일치.
+- `authoring/data-communication/exam_dcx.py` → `dist/exam-bank-dc2.js`(단답 12·참거짓 8·계산 6). 카드 61장(`authoring/cards/dc10b.py`) + 단답 12.
+- 11주차·12주차도 같은 build_dcx.py·exam_dcx.py에 이어서 추가합니다.
