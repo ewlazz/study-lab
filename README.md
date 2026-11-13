@@ -285,3 +285,9 @@ Page-level Explanation / Source / Quiz links appear beside the page title and at
 - 자료 검토 4쪽: 25쪽 Gpbs 오타, 42쪽 클래스 A 호스트 수(over 4 million ↔ 2^24), 53쪽 DCP 오타, 78쪽 표(port3)와 설명(6번 포트) 불일치.
 - `authoring/data-communication/exam_dcx.py` → `dist/exam-bank-dc2.js`(단답 12·참거짓 8·계산 6). 카드 61장(`authoring/cards/dc10b.py`) + 단답 12.
 - 11주차·12주차도 같은 build_dcx.py·exam_dcx.py에 이어서 추가합니다.
+
+## 데이터통신 11주차 WLAN/WPAN/MANET (2026-11-13)
+
+- 원문: `데이터통신 11주차.pdf`(37쪽, 영어 슬라이드, 황호영) → `original/DC-11-wireless-manet.pdf`, `pages/dc11-NN.jpg`. 해설은 한국어, 용어는 원문 영어 병기.
+- 원고 `dc11_a·b.py` → `build_dcx.py`(챕터 `dc11`). 학습 35쪽, 문제 84개. 그림만 있는 쪽(4·5·6·23)은 그림 해석임을 밝혀 둠. 자료 검토 1쪽(31쪽 "A void" → Avoid).
+- 문항 16개(단답 8·참거짓 6·계산 2), 카드 43장 + 단답 8.

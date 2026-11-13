@@ -5328,5 +5328,2544 @@ window.COURSE_CHAPTERS=(window.COURSE_CHAPTERS||[]).concat([
     "quiz": null
    }
   ]
+ },
+ {
+  "id": "dc11",
+  "course": "data-communication",
+  "title": "11주차 · 무선 네트워크: WLAN·WPAN·MANET",
+  "url": "original/DC-11-wireless-manet.pdf",
+  "startPage": 2,
+  "finalRange": "전체",
+  "quizVersion": "v2",
+  "imageRatio": "4/3",
+  "pages": [
+   {
+    "page": 1,
+    "title": "11주차 · 표지",
+    "explanation": "11주차 강의자료 \"WLAN/WPAN/MANET\"(황호영) 표지입니다. 무선 LAN(WLAN), 무선 PAN(WPAN), 이동 애드혹 네트워크(MANET)를 다룹니다. 원문은 영어 슬라이드이며 이 교재는 한국어로 풀어 설명합니다. 퀴즈는 없습니다.",
+    "kind": "structure",
+    "role": "표지",
+    "image": "pages/dc11-01.jpg",
+    "text": "WLAN/WPAN/MANET\n황호영\n1",
+    "quiz": null
+   },
+   {
+    "page": 2,
+    "title": "차례",
+    "explanation": "차례: 무선 통신 시스템의 발전(Evolution of Wireless Communication Systems), 유비쿼터스 네트워킹, MANET·WPAN/WLAN, 이동 휴대 기기, 새로운 서비스, 새로운 미디어 환경.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc11-02.jpg",
+    "text": "Contents\n Evolution of Wireless Communication Systems\n Ubiquitous Networking\n MANET, WPAN/WLAN\n Mobile Handheld Devices\n New Services\n New Media Environment\n2",
+    "quiz": null
+   },
+   {
+    "page": 3,
+    "title": "MANET이란?",
+    "explanation": "MANET(Mobile Ad-Hoc Network)은 이동 노드들의 모음으로 이루어진, 스스로 조직되는(self-organized) 지역 또는 개인 영역 네트워크입니다. MANET은 어떤 형태의 고정 인프라나 중앙 관리도 쓰지 않습니다. 인프라가 없거나, 비현실적이거나, 비싼 상황에서 쓰입니다. 전달 방식은 star(한 중심을 거침)에서 mesh(여러 노드를 거치는 multi-hop)로 바뀝니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "MANET = Mobile Ad-Hoc Network.",
+      "Self-organized local or personal area networks — 이동 노드들의 모음.",
+      "고정 인프라(기지국, AP 등)나 중앙 관리(centralized administration)를 쓰지 않음.",
+      "쓰는 이유: 인프라가 not available, impractical, expensive.",
+      "Multi-hop delivery: Star → Mesh."
+     ],
+     "analogy": "정해진 우체국 없이 마을 사람들이 서로 편지를 손에서 손으로 넘겨 전달하는 방식입니다. 누가 이사하면 전달 경로도 스스로 바뀝니다.",
+     "examples": [
+      {
+       "title": "Star와 Mesh 비교",
+       "code": "Star(인프라): 모든 노드 ─ AP/기지국 ─ 다른 노드  (중심 하나가 없으면 통신 불가)\nMesh(MANET): A → B → C → D  (중간 노드가 중계, multi-hop)\n→ 직접 닿지 않는 노드끼리도 이웃을 거쳐 통신",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "고정 인프라가 있는지 확인합니다(없으면 애드혹).",
+      "노드끼리 직접 닿지 않으면 중간 노드가 중계합니다(multi-hop).",
+      "노드가 움직이면 경로를 스스로 다시 찾습니다(self-organized)."
+     ],
+     "trap": [
+      "MANET도 무선 링크를 쓰지만 AP나 기지국에 의존하지 않습니다. 일반 WiFi(AP 모드)와 구분하세요."
+     ],
+     "recap": "MANET: 고정 인프라·중앙 관리 없이 이동 노드들이 스스로 조직하고 multi-hop(mesh)으로 전달.",
+     "source": "PDF 3쪽"
+    },
+    "quizzes": [
+     [
+      "MANET의 특징으로 원문에 맞는 것은?",
+      [
+       "고정 인프라나 중앙 관리를 쓰지 않는다",
+       "모든 통신이 기지국을 거친다",
+       "노드가 움직이지 않는다"
+      ],
+      "원문: MANETs do not use any form of fixed infrastructure or centralized administration."
+     ],
+     [
+      "원문에서 MANET의 전달 방식 변화를 나타낸 것은?",
+      [
+       "Star → Mesh (multi-hop)",
+       "Mesh → Star",
+       "Bus → Ring"
+      ],
+      "원문: Multi-hop delivery: Star → Mesh."
+     ],
+     [
+      "인프라 대신 MANET을 쓰는 이유로 원문이 든 것이 아닌 것은?",
+      [
+       "인프라보다 대역폭이 항상 넓어서",
+       "인프라가 없어서(not available)",
+       "비현실적이라서(impractical)",
+       "비싸서(expensive)"
+      ],
+      "원문: not available, impractical, expensive."
+     ]
+    ],
+    "image": "pages/dc11-03.jpg",
+    "text": "Mobile Ad-Hoc Networks\n What is MANET ?\n Self-organized local or personal area networks\nconsisting of a collection of mobile nodes\n MANETs do not use any form of fixed infrastructure or\ncentralized administration\n not available, impractical, expensive\n Multi-hop delivery: Star  Mesh\n3",
+    "quiz": [
+     "MANET의 특징으로 원문에 맞는 것은?",
+     [
+      "고정 인프라나 중앙 관리를 쓰지 않는다",
+      "모든 통신이 기지국을 거친다",
+      "노드가 움직이지 않는다"
+     ],
+     "원문: MANETs do not use any form of fixed infrastructure or centralized administration."
+    ]
+   },
+   {
+    "page": 4,
+    "title": "MANET 활용 (1): 군사 환경",
+    "explanation": "원문 그림은 MANET의 군사 활용을 보여 줍니다. 전투기, 위성, 지상 차량(장갑차), 탐사 로버, 관제탑이 무선으로 연결됩니다. 전장처럼 고정 인프라를 미리 깔 수 없고 장비가 계속 움직이는 환경이 MANET의 대표적 쓰임입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "그림: 전투기·위성·지상 차량·로버·관제탑 사이의 무선 연결.",
+      "전장에는 고정 인프라가 없거나 설치가 비현실적 → MANET이 적합(3쪽의 이유와 연결).",
+      "노드(차량, 항공기)가 계속 이동 → 토폴로지가 자주 바뀜."
+     ],
+     "analogy": "전쟁터에서는 통신탑을 세울 시간이 없으니, 차량과 비행기 자체가 서로의 중계기가 됩니다.",
+     "examples": [
+      {
+       "title": "3쪽 조건에 대입",
+       "code": "고정 인프라? 없음(전장)\n중앙 관리? 어렵다(통신이 끊길 수 있음)\n노드 이동? 많음(차량·항공기)\n→ MANET 조건에 맞음",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "그림에서 통신하는 장비들을 찾습니다.",
+      "고정 인프라가 있는지 봅니다.",
+      "장비들이 서로 직접 연결되는지(애드혹) 확인합니다."
+     ],
+     "trap": [
+      "이 쪽은 그림 위주 쪽입니다. 세부 기술 수치는 원문에 없습니다."
+     ],
+     "recap": "군사 환경: 인프라 없이 움직이는 장비들끼리 연결 → MANET의 대표 활용.",
+     "source": "PDF 4쪽"
+    },
+    "quizzes": [
+     [
+      "군사 환경이 MANET에 적합한 이유로 가장 알맞은 것은?",
+      [
+       "고정 인프라를 미리 설치하기 어렵고 장비가 이동하기 때문",
+       "광섬유를 쓸 수 있기 때문",
+       "모든 장비가 한 건물 안에 있기 때문"
+      ],
+      "3쪽: 인프라가 not available, impractical일 때 MANET."
+     ],
+     [
+      "원문 군사 환경 그림에 나오지 않는 것은?",
+      [
+       "데이터 센터 서버 랙",
+       "전투기",
+       "지상 차량",
+       "관제탑"
+      ],
+      "그림에는 전투기, 위성, 차량, 로버, 관제탑이 있습니다."
+     ]
+    ],
+    "image": "pages/dc11-04.jpg",
+    "text": "MANET – Military Environments\n4",
+    "quiz": [
+     "군사 환경이 MANET에 적합한 이유로 가장 알맞은 것은?",
+     [
+      "고정 인프라를 미리 설치하기 어렵고 장비가 이동하기 때문",
+      "광섬유를 쓸 수 있기 때문",
+      "모든 장비가 한 건물 안에 있기 때문"
+     ],
+     "3쪽: 인프라가 not available, impractical일 때 MANET."
+    ]
+   },
+   {
+    "page": 5,
+    "title": "MANET 활용 (2): 민간 응용",
+    "explanation": "원문 그림은 가정 안의 기기들(PDA, TV, 셋톱박스)이 서로 연결되고, 인터넷·셀룰러망과 위성, 자동차, 기차 같은 이동체가 이어진 모습입니다. 가정 네트워크와 이동 환경에서 기기들이 스스로 연결되는 민간 활용을 보여 줍니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "가정 안: PDA, TV, 셋톱박스가 무선으로 연결.",
+      "가정 밖: Internet, Cellular 망과 연결.",
+      "이동체: 위성, 자동차, 기차 — 이동 중 연결."
+     ],
+     "analogy": "집 안 기기들이 서로 알아서 연결되고, 밖에 나가면 휴대 기기가 셀룰러나 차량 네트워크로 이어지는 생활 장면입니다.",
+     "examples": [
+      {
+       "title": "그림 속 연결",
+       "code": "집: PDA ↔ TV ↔ 셋톱박스\n집 ↔ Internet ↔ Cellular ↔ 자동차/기차\n위성 ↔ Internet",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "그림에서 가정 내부 기기를 찾습니다.",
+      "외부 망(Internet, Cellular)과의 연결을 봅니다.",
+      "이동체(자동차, 기차)가 어떻게 이어지는지 봅니다."
+     ],
+     "trap": [
+      "이 쪽도 그림 위주입니다. 구체적인 프로토콜 이름은 원문에 없습니다."
+     ],
+     "recap": "민간 활용: 가정 기기 연결 + 인터넷·셀룰러 + 이동체(차, 기차).",
+     "source": "PDF 5쪽"
+    },
+    "quizzes": [
+     [
+      "원문 민간 응용 그림에서 가정 밖 연결로 표시된 망은?",
+      [
+       "Internet과 Cellular",
+       "전화 교환망만",
+       "군사 위성망만"
+      ],
+      "그림: Internet, Cellular 구름."
+     ],
+     [
+      "원문 민간 응용 그림에 나온 이동체가 아닌 것은?",
+      [
+       "선박",
+       "자동차",
+       "기차"
+      ],
+      "그림에는 자동차와 기차가 있습니다."
+     ]
+    ],
+    "image": "pages/dc11-05.jpg",
+    "text": "MANET – Civil Applications\nInternet\nCellular\n5",
+    "quiz": [
+     "원문 민간 응용 그림에서 가정 밖 연결로 표시된 망은?",
+     [
+      "Internet과 Cellular",
+      "전화 교환망만",
+      "군사 위성망만"
+     ],
+     "그림: Internet, Cellular 구름."
+    ]
+   },
+   {
+    "page": 6,
+    "title": "Network Discovery",
+    "explanation": "원문 그림은 무선 범위(회색 원)가 겹치는 노드들 사이에서 네트워크를 찾아가는 모습입니다. 출발 노드에 0, 한 홉 떨어진 노드에 1, 두 홉 떨어진 노드에 2가 적혀 있고, 빨간 선이 찾은 연결(경로), 파란 선이 그 밖의 이웃 관계입니다. 노드는 자기 무선 범위 안의 이웃만 직접 알 수 있으므로, 이웃을 차례로 거쳐 네트워크 구조를 알아냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "회색 원: 각 노드의 무선 범위. 원이 겹치면 직접 통신 가능한 이웃.",
+      "숫자: 출발 노드(0)로부터의 홉 수(1, 2).",
+      "빨간 선: discovery로 찾은 연결, 파란 선: 다른 이웃 관계.",
+      "핵심: 노드는 이웃만 직접 알기 때문에 홉 단위로 넓혀 가며 네트워크를 발견한다."
+     ],
+     "analogy": "어두운 동굴에서 손이 닿는 사람(이웃)에게만 말을 전할 수 있을 때, 한 사람씩 건너 \"몇 번 건너야 닿는지\"를 세어 가며 전체 사람 배치를 알아내는 것과 같습니다.",
+     "examples": [
+      {
+       "title": "홉 수 매기기",
+       "code": "노드 0의 범위 안 이웃 → 1\n1의 이웃 중 아직 번호 없는 노드 → 2\n…\n→ 각 노드의 0으로부터 최소 홉 수",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "그림 해석. 원문 슬라이드에는 설명 문장이 없습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "출발 노드에 0을 적습니다.",
+      "그 범위 안의 이웃에 1을 적습니다.",
+      "1의 이웃 중 새로운 노드에 2를 적고, 같은 방식으로 넓혀 갑니다."
+     ],
+     "trap": [
+      "원문 이 쪽에는 그림만 있습니다. 번호를 \"홉 수\"로 읽은 것은 그림 해석입니다."
+     ],
+     "recap": "Network Discovery: 무선 범위가 겹치는 이웃을 따라 홉 단위로 네트워크를 찾아간다.",
+     "source": "PDF 6쪽"
+    },
+    "quizzes": [
+     [
+      "원문 Network Discovery 그림에서 노드에 적힌 숫자 2의 의미로 가장 알맞은 것은?",
+      [
+       "출발 노드(0)로부터 두 홉 떨어진 노드",
+       "노드의 배터리 잔량",
+       "노드의 IP 주소 끝자리"
+      ],
+      "0에서 1, 2로 홉이 늘어납니다(그림 해석)."
+     ],
+     [
+      "MANET 노드가 직접 알 수 있는 노드는?",
+      [
+       "자기 무선 범위 안의 이웃",
+       "네트워크의 모든 노드",
+       "기지국"
+      ],
+      "범위가 겹치는 이웃만 직접 통신합니다."
+     ]
+    ],
+    "image": "pages/dc11-06.jpg",
+    "text": "Network Discovery\n2\n2\n2\n2\n1\n1\n2\n0\n6",
+    "quiz": [
+     "원문 Network Discovery 그림에서 노드에 적힌 숫자 2의 의미로 가장 알맞은 것은?",
+     [
+      "출발 노드(0)로부터 두 홉 떨어진 노드",
+      "노드의 배터리 잔량",
+      "노드의 IP 주소 끝자리"
+     ],
+     "0에서 1, 2로 홉이 늘어납니다(그림 해석)."
+    ]
+   },
+   {
+    "page": 7,
+    "title": "MANET의 특성",
+    "explanation": "MANET의 특성은 네 가지입니다. 대역폭과 무선 범위가 제한되어 있고, 에너지가 제한되어 있으며(에너지 소비 ∝ 거리^n), 토폴로지가 동적으로 바뀌고, 엿듣기(snooping)가 쉽습니다. 원문 그림은 A→B와 E→F가 동시에 DATA/ACK를 주고받는 모습(떨어진 곳에서는 동시 전송 가능)과, S에서 D까지 여러 홉을 거치는 경로가 노드 이동으로 바뀌는 모습을 보여 줍니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Limited bandwidth and radio ranges — 대역폭·무선 범위 제한.",
+      "Limited energy: Energy consumption ∝ distance^n — 거리가 멀수록 에너지 소비가 거리의 n제곱에 비례해 커짐.",
+      "Dynamic topology changes — 노드 이동으로 토폴로지가 자주 바뀜.",
+      "Easy snooping — 무선이라 엿듣기 쉬움.",
+      "그림 위: A–B와 E–F가 동시에 DATA/ACK 교환. 그림 아래: S → … → D multi-hop 경로."
+     ],
+     "analogy": "확성기로 멀리 말하려면 배터리가 훨씬 빨리 닳으니(거리^n), 가까운 사람에게 여러 번 나눠 전하는 편(multi-hop)이 에너지를 아낄 수 있습니다. 대신 누구나 엿들을 수 있습니다.",
+     "examples": [
+      {
+       "title": "거리와 에너지(n = 2라고 할 때)",
+       "code": "한 번에 거리 d 전송: 에너지 ∝ d^2\n두 번에 나눠 d/2씩: 2 × (d/2)^2 = d^2 / 2\n→ 나눠 보내면 에너지가 절반",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "d²/2",
+       "note": "n 값은 계산 예. 원문은 distance^n으로만 표시합니다.",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "대역폭·범위가 작으니 멀리 있는 노드는 여러 홉으로 닿습니다.",
+      "거리^n 비례이므로 짧은 홉 여러 번이 에너지에 유리할 수 있습니다.",
+      "노드가 움직이면 경로가 바뀝니다.",
+      "무선은 범위 안 누구나 들을 수 있어 보안에 취약합니다."
+     ],
+     "trap": [
+      "에너지 소비는 거리에 \"비례\"가 아니라 거리의 n제곱에 비례합니다."
+     ],
+     "recap": "MANET 특성: 대역폭·범위 제한, 에너지 제한(∝ 거리^n), 동적 토폴로지, 쉬운 엿듣기.",
+     "source": "PDF 7쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 MANET의 에너지 소비는 무엇에 비례한다고 했는가?",
+      [
+       "distance^n",
+       "distance",
+       "1/distance"
+      ],
+      "원문: Energy consumption ∝ distance^n."
+     ],
+     [
+      "MANET의 특성으로 원문에 없는 것은?",
+      [
+       "무제한 대역폭",
+       "Limited energy",
+       "Dynamic topology changes",
+       "Easy snooping"
+      ],
+      "원문: Limited bandwidth and radio ranges."
+     ],
+     [
+      "n = 2일 때 거리 d를 한 번에 보내는 대신 d/2씩 두 번 보내면 에너지는 몇 배가 되는가?",
+      [
+       "1/2배",
+       "2배",
+       "같다"
+      ],
+      "2 × (d/2)^2 = d^2/2."
+     ]
+    ],
+    "image": "pages/dc11-07.jpg",
+    "text": "MANET Characteristics\n Limited bandwidth and radio ranges\n Limited energy: Energy consumption ∝ distancen\n Dynamic topology changes\n Easy snooping\nDATA\nA\nACK\nS\nDATA\nB\nC\nD\nE\nACK\nF\nG\nH\nD\n7",
+    "quiz": [
+     "원문에서 MANET의 에너지 소비는 무엇에 비례한다고 했는가?",
+     [
+      "distance^n",
+      "distance",
+      "1/distance"
+     ],
+     "원문: Energy consumption ∝ distance^n."
+    ]
+   },
+   {
+    "page": 8,
+    "title": "범위에 따른 네트워크 분류",
+    "explanation": "원문 그림은 범위로 네트워크를 나눕니다. Personal Area \"Network\"(PAN)은 0~10 m, Local Area Network(LAN)는 0~100 m, Wide Area Network(WAN)는 0~10 km입니다. PAN과 LAN을 묶어 Short-Range라고 표시합니다. 그림 아래에는 떠오르는 핵심 지표(Emerging Key Metric)로 bits/sec/square-meter(면적당 전송률)를 적었습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "PAN: 0~10 m.",
+      "LAN: 0~100 m.",
+      "WAN: 0~10 km.",
+      "Short-Range: PAN과 LAN.",
+      "Emerging Key Metric: bits / sec / square-meter."
+     ],
+     "analogy": "내 몸 주변(PAN, 이어폰·워치), 집·사무실(LAN, WiFi), 도시(WAN) 순으로 원이 커집니다.",
+     "examples": [
+      {
+       "title": "어느 범위인가?",
+       "code": "무선 이어폰 ↔ 스마트폰 (약 1 m) → PAN\n사무실 WiFi (수십 m) → LAN\n도시 단위 무선망 (수 km) → WAN",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "통신 거리를 확인합니다.",
+      "10 m 이하면 PAN, 100 m 이하면 LAN, 그보다 넓으면 WAN."
+     ],
+     "trap": [
+      "bits/sec/square-meter는 전송 속도만이 아니라 같은 면적에서 얼마나 많이 전송할 수 있는지를 보는 지표입니다(공간 재사용과 연결 — 7쪽 그림)."
+     ],
+     "recap": "PAN 0~10 m, LAN 0~100 m, WAN 0~10 km. 새 지표: bits/sec/square-meter.",
+     "source": "PDF 8쪽"
+    },
+    "quizzes": [
+     [
+      "원문 그림에서 PAN의 범위는?",
+      [
+       "0~10 m",
+       "0~100 m",
+       "0~10 km"
+      ],
+      "Personal Area \"Network\" 0 - 10m."
+     ],
+     [
+      "원문이 제시한 Emerging Key Metric은?",
+      [
+       "bits / sec / square-meter",
+       "bits / sec",
+       "packets / hop"
+      ],
+      "원문 그림 아래 문구."
+     ]
+    ],
+    "image": "pages/dc11-08.jpg",
+    "text": "Networks by Range\n8",
+    "quiz": [
+     "원문 그림에서 PAN의 범위는?",
+     [
+      "0~10 m",
+      "0~100 m",
+      "0~10 km"
+     ],
+     "Personal Area \"Network\" 0 - 10m."
+    ]
+   },
+   {
+    "page": 9,
+    "title": "주파수 대역: 면허 대역과 ISM 대역",
+    "explanation": "무선 통신 주파수는 면허 대역(Licensed Band)과 비면허 ISM 대역으로 나뉩니다. 원문 면허 대역 예: Cellular 800 MHz, PCS 1.7~1.8 GHz, IMT2000 1.92~1.98 GHz(up)·2.11~2.17 GHz(down). ISM(Industrial, Science, and Medical) 대역은 FCC 면허가 필요 없지만 출력은 제한되며, 902~928 MHz, 2.4~2.4835 GHz, 5.725~5.85 GHz입니다. 원문에는 27 MHz, 46/49 MHz, 400 MHz도 함께 적혀 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Licensed Band: Cellular 800MHz, PCS 1.7~1.8GHz, IMT2000 1.92~1.98GHz up / 2.11~2.17GHz down.",
+      "ISM band (Unlicensed): Industrial, Science, and Medical.",
+      "ISM: No need FCC license, but controlled power.",
+      "ISM 대역: 902~928MHz, 2.4~2.4835GHz, 5.725~5.85GHz (원문에 27MHz, 46/49MHz, 400MHz도 표기)."
+     ],
+     "analogy": "면허 대역은 허가받은 업체만 쓰는 전용 차로, ISM 대역은 누구나 쓰되 속도(출력) 제한이 있는 공용 도로입니다.",
+     "examples": [
+      {
+       "title": "대역 찾기",
+       "code": "WiFi 802.11b/g: 2.4 GHz → ISM\nBluetooth: 2.4~2.4835 GHz → ISM (17쪽)\nZigBee: 2.4 GHz ISM (18쪽)\nIMT2000 하향: 2.11~2.17 GHz → 면허 대역",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "주파수를 확인합니다.",
+      "면허 대역 목록(800 MHz, PCS, IMT2000)에 있으면 면허 대역.",
+      "ISM 범위(902~928 MHz, 2.4~2.4835 GHz, 5.725~5.85 GHz)에 있으면 비면허."
+     ],
+     "trap": [
+      "ISM 대역도 아무렇게나 쓸 수 있는 것은 아닙니다. 면허는 필요 없지만 출력(power)은 통제됩니다."
+     ],
+     "recap": "면허 대역(셀룰러·PCS·IMT2000) vs ISM 비면허(902~928 MHz, 2.4 GHz, 5.8 GHz, 출력 제한).",
+     "source": "PDF 9쪽"
+    },
+    "quizzes": [
+     [
+      "ISM 대역의 특징은?",
+      [
+       "FCC 면허가 필요 없지만 출력은 제한된다",
+       "면허를 받은 사업자만 쓴다",
+       "출력 제한이 없다"
+      ],
+      "원문: No need FCC license, but controlled power."
+     ],
+     [
+      "원문에서 ISM 대역에 속하는 것은?",
+      [
+       "2.4~2.4835 GHz",
+       "1.92~1.98 GHz",
+       "800 MHz"
+      ],
+      "나머지는 IMT2000 상향, Cellular 면허 대역입니다."
+     ],
+     [
+      "ISM의 풀이는?",
+      [
+       "Industrial, Science, and Medical",
+       "Internet Service Management",
+       "Integrated Signal Module"
+      ],
+      "원문 그대로입니다."
+     ]
+    ],
+    "image": "pages/dc11-09.jpg",
+    "text": "Frequency Domain\n Licensed Band\n Cellular: 800MHz\n PCS: 1.7~1.8GHz\n IMT2000: 1.92~1.98GHz up, 2.11~2.17GHz down\n ISM band (Unlicensed)\n\n\n\n\nIndustrial, Science, and Medical\nNo need FCC license, but controlled power\n902~928MHz, 2.4~2.4835GHz, 5.725~5.85GHz\n27MHz, 46/49MHz, 400MHz\n9",
+    "quiz": [
+     "ISM 대역의 특징은?",
+     [
+      "FCC 면허가 필요 없지만 출력은 제한된다",
+      "면허를 받은 사업자만 쓴다",
+      "출력 제한이 없다"
+     ],
+     "원문: No need FCC license, but controlled power."
+    ]
+   },
+   {
+    "page": 10,
+    "title": "무선 환경 지도: 범위와 전송률",
+    "explanation": "원문 그림은 세로축을 범위(1 m ~ 50 km), 가로축을 전송률(낮음 → 높음)로 두고 무선 기술을 배치합니다. WAN: 2G(GSM/CDMA ~64 kbps), 3/3.5G(UMTS/EVDO/HSDPA 384 k~3 Mbps), 4G(LTE 30~200 Mbps), 5G(2020~, >Gbps). MAN: 802.16 WiMax ~75/100 Mbps, L/MMDS ~48 Mbps. LAN: 802.11b ~11 Mbps, 802.11a/g ~54 Mbps, 802.11n >100 Mbps. PAN: Sub-GHz ISM <100 kbps, 802.15.4 ZigBee 250 kbps, Bluetooth1 ~1 Mbps, Bluetooth2 ~3 Mbps, 802.15.3a UWB >100 Mbps, 그리고 RFID, USN. MANET은 LAN·PAN 영역에 걸쳐 표시됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "WAN: 2G ~64 kbps → 3/3.5G 384 k~3 Mbps → 4G LTE 30~200 Mbps → 5G >Gbps.",
+      "MAN: 802.16 WiMax ~75/100 Mbps, L/MMDS ~48 Mbps.",
+      "LAN: 802.11b ~11 Mbps, 802.11a/g ~54 Mbps, 802.11n >100 Mbps.",
+      "PAN: Sub-GHz ISM <100 kbps, ZigBee 250 kbps, Bluetooth1 ~1 Mbps, Bluetooth2 ~3 Mbps, UWB >100 Mbps, RFID, USN.",
+      "MANET 상자: LAN·PAN 영역(짧은 범위)에 걸쳐 있음."
+     ],
+     "analogy": "지도처럼 위로 갈수록 멀리, 오른쪽으로 갈수록 빠른 기술입니다. 왼쪽 아래(ZigBee, RFID)는 가깝고 느리지만 전력이 적게 드는 기술입니다.",
+     "examples": [
+      {
+       "title": "같은 범위, 다른 속도",
+       "code": "PAN 안에서: ZigBee 250 kbps < Bluetooth1 ~1 Mbps < Bluetooth2 ~3 Mbps < UWB >100 Mbps\nLAN 안에서: 802.11b ~11 < 802.11a/g ~54 < 802.11n >100 Mbps",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "기술이 어느 범위(WAN/MAN/LAN/PAN)에 있는지 봅니다.",
+      "같은 범위 안에서 전송률을 비교합니다."
+     ],
+     "trap": [
+      "UWB는 PAN(짧은 범위)이지만 전송률은 >100 Mbps로 높습니다. 범위가 짧다고 느린 것은 아닙니다."
+     ],
+     "recap": "범위별 대표: WAN(2G~5G), MAN(WiMax), LAN(802.11b/a/g/n), PAN(ZigBee, Bluetooth, UWB).",
+     "source": "PDF 10쪽"
+    },
+    "quizzes": [
+     [
+      "원문 그림에서 802.11a/g의 전송률은?",
+      [
+       "~54 Mbps",
+       "~11 Mbps",
+       ">100 Mbps"
+      ],
+      "802.11b ~11 Mbps, 802.11n >100 Mbps."
+     ],
+     [
+      "원문 그림에서 PAN이면서 >100 Mbps인 기술은?",
+      [
+       "802.15.3a UWB",
+       "802.15.4 ZigBee",
+       "Bluetooth1"
+      ],
+      "UWB >100 Mbps."
+     ],
+     [
+      "원문 그림에서 MAN 범위의 기술은?",
+      [
+       "802.16 WiMax",
+       "802.11b",
+       "Bluetooth2"
+      ],
+      "802.16 WiMax ~75/100 Mbps."
+     ]
+    ],
+    "image": "pages/dc11-10.jpg",
+    "text": "Wireless Environment\n2G\n3/3.5G\nGSM/CDMA\n~64 kbps\nUMTS/EVDO/HSDPA\n384 k~3 Mbps\nLTE\n30-200 Mbps\n5G\n2020~\n>Gbps\n802.16\nWiMax\n50\n(km)\nMANET\n<100 kbps\n250 kbps\n~1 Mbps\n~48 Mbps\n802.11b\n~11 Mbps\nSub-GHz 802.15.4\nISM\nZigBee Bluetooth1\nBluetooth2\nWAN\nMAN\nL/MMDS~75/100 Mbps\n100\n10\n4G\n802.11a/g 802.11n\nLAN\n802.15.3a UWB\nPAN\n~54 Mbps\n>100 Mbps\n>100 Mbps\n~3 Mbps\n1\n(m)\nRFID\nUSN\nLow Data Rate <-\n-> High Data Rate\n10",
+    "quiz": [
+     "원문 그림에서 802.11a/g의 전송률은?",
+     [
+      "~54 Mbps",
+      "~11 Mbps",
+      ">100 Mbps"
+     ],
+     "802.11b ~11 Mbps, 802.11n >100 Mbps."
+    ]
+   },
+   {
+    "page": 11,
+    "title": "MANET을 위한 무선 환경",
+    "explanation": "원문 그림은 MANET에 쓰이는 무선 기술을 범위(0~100 m)와 전송률로 정리합니다. WPAN: 802.15.4 ZigBee 20~250 Kb/s, 802.15.1 Bluetooth 1 Mb/s, 802.15.3a UWB >100 Mb/s. WLAN: 802.11b(WiFi), 802.11a/g(HyperLAN) 1~54 Mb/s, 802.11n.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "WPAN(~10 m): ZigBee(802.15.4) 20~250 Kb/s, Bluetooth(802.15.1) 1 Mb/s, UWB(802.15.3a) >100 Mb/s.",
+      "WLAN(~100 m): 802.11b(WiFi), 802.11a/g(HyperLAN) — 1~54 Mb/s, 802.11n.",
+      "IEEE 번호: 802.11 = WLAN, 802.15 = WPAN."
+     ],
+     "analogy": "방 안 기기들끼리는 WPAN, 건물 안에서는 WLAN을 씁니다. 둘 다 MANET을 구성하는 재료가 될 수 있습니다.",
+     "examples": [
+      {
+       "title": "IEEE 번호로 구분",
+       "code": "802.11x → WLAN (WiFi)\n802.15.1 → Bluetooth\n802.15.3a → UWB\n802.15.4 → ZigBee",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "IEEE 번호가 802.11이면 WLAN, 802.15면 WPAN.",
+      "WPAN 안에서 전송률 순서: ZigBee < Bluetooth < UWB."
+     ],
+     "trap": [
+      "Bluetooth는 802.15.1, ZigBee는 802.15.4입니다. 번호를 바꿔 외우기 쉬우니 주의하세요."
+     ],
+     "recap": "MANET 무선 기술: WPAN(802.15: ZigBee·Bluetooth·UWB) + WLAN(802.11: b/a/g/n).",
+     "source": "PDF 11쪽"
+    },
+    "quizzes": [
+     [
+      "Bluetooth의 IEEE 표준 번호는?",
+      [
+       "802.15.1",
+       "802.15.4",
+       "802.11b"
+      ],
+      "원문: 802.15.1 Bluetooth."
+     ],
+     [
+      "원문에서 ZigBee의 전송률은?",
+      [
+       "20~250 Kb/s",
+       "1 Mb/s",
+       ">100 Mb/s"
+      ],
+      "원문: 802.15.4 ZigBee 20~250 Kb/s."
+     ]
+    ],
+    "image": "pages/dc11-11.jpg",
+    "text": "Wireless Environment for MANET\nData Rate\n>100\nMb/s\n802.15.3a\nUWB\nWPAN/\nWLAN\n802.11n\n802.11a/g\n(HyperLAN)\n1~54\nMb/s\nWLAN\n802.11b (WiFi)\n802.11\n1Mb/s\n802.15.1\nBluetooth\nWPAN\n802.15.4\nZigBee\n20~250\nKb/s\n0\n10\nRange (m)\n100\n11",
+    "quiz": [
+     "Bluetooth의 IEEE 표준 번호는?",
+     [
+      "802.15.1",
+      "802.15.4",
+      "802.11b"
+     ],
+     "원문: 802.15.1 Bluetooth."
+    ]
+   },
+   {
+    "page": 12,
+    "title": "Wireless LAN(802.11) 표준 비교",
+    "explanation": "원문 표는 802.11 표준 네 가지를 비교합니다. 802.11b: 1999.9, 2.4~2.48 GHz, 1~11 Mbps, 100 m. 802.11a: 1999.9, 5.15~5.35·5.72~5.8 GHz, 6~54 Mbps, 50 m. 802.11g: 2003.6, 2.4~2.48 GHz, 1~54 Mbps, 100 m. 802.11n: 2007, 2.4 GHz·5 GHz, 100~600 Mbps, 100 m. 관련 기구는 WiFi Alliance와 EWC(Enhanced Wireless Consortium)입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "802.11b: 1999.9 / 2.4~2.48GHz / 1~11Mbps / 100m.",
+      "802.11a: 1999.9 / 5.15~5.35, 5.72~5.8GHz / 6~54Mbps / 50m.",
+      "802.11g: 2003.6 / 2.4~2.48GHz / 1~54Mbps / 100m.",
+      "802.11n: 2007 / 2.4GHz, 5GHz / 100~600Mbps / 100m.",
+      "Org.: WiFi Alliance, EWC(Enhanced Wireless Con.)."
+     ],
+     "analogy": "같은 WiFi 집안의 형제들입니다. a는 5 GHz를 써서 빠르지만 거리가 짧고, g는 2.4 GHz에서 a만큼 빨라졌고, n은 두 대역을 모두 쓰며 훨씬 빠릅니다.",
+     "examples": [
+      {
+       "title": "표에서 찾기",
+       "code": "5 GHz만 쓰는 것? → 802.11a\n2.4 GHz에서 54 Mbps까지? → 802.11g\n최대 600 Mbps? → 802.11n\n거리 50 m? → 802.11a",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "대역(2.4 / 5 GHz)으로 먼저 거릅니다.",
+      "최대 전송률로 구분합니다(11 / 54 / 600 Mbps).",
+      "표준화 연도(1999 / 2003 / 2007)를 확인합니다."
+     ],
+     "trap": [
+      "802.11a와 b는 같은 1999년 9월이지만 대역이 다릅니다(a 5 GHz, b 2.4 GHz).",
+      "802.11a의 거리는 표에서 50 m로 다른 표준(100 m)보다 짧습니다."
+     ],
+     "recap": "802.11b(2.4G, 11M) · a(5G, 54M, 50 m) · g(2.4G, 54M) · n(2.4/5G, 100~600M).",
+     "source": "PDF 12쪽"
+    },
+    "quizzes": [
+     [
+      "원문 표에서 5 GHz 대역만 쓰고 거리가 50 m인 표준은?",
+      [
+       "802.11a",
+       "802.11b",
+       "802.11g"
+      ],
+      "802.11a: 5.15~5.35, 5.72~5.8 GHz, 50 m."
+     ],
+     [
+      "원문 표에서 802.11n의 전송률은?",
+      [
+       "100~600 Mbps",
+       "1~54 Mbps",
+       "1~11 Mbps"
+      ],
+      "802.11n: 100~600 Mbps."
+     ],
+     [
+      "2.4 GHz에서 최대 54 Mbps를 내는 표준은?",
+      [
+       "802.11g",
+       "802.11b",
+       "802.11a"
+      ],
+      "802.11g: 2.4~2.48 GHz, 1~54 Mbps."
+     ]
+    ],
+    "image": "pages/dc11-12.jpg",
+    "text": "Wireless LAN (802.11)\n802.11b\n802.11a\n802.11g\n802.11n\nStandard\n1999. 9\n1999. 9\n2003. 6\n2007.\nBand\n2.4~2.48GHz\n5.15~5.35,\n2.4~2.48GHz\n2.4GHz\n5.72~5.8GHz\n5GHz\nRate\n1~11Mbps\n6~54Mbps\n1~54Mbps\n100~600Mbps\nDistance\n100m\n50m\n100m\n100m\nOrg.\nWiFi Alliance\nEWC\n(Enhanced Wireless Con.)\n12",
+    "quiz": [
+     "원문 표에서 5 GHz 대역만 쓰고 거리가 50 m인 표준은?",
+     [
+      "802.11a",
+      "802.11b",
+      "802.11g"
+     ],
+     "802.11a: 5.15~5.35, 5.72~5.8 GHz, 50 m."
+    ]
+   },
+   {
+    "page": 13,
+    "title": "Wireless PAN(802.15) 작업 그룹",
+    "explanation": "IEEE 802 표준 위원회 아래 802.15 WPAN의 작업 그룹(Task Group)이 있습니다. TG1: WPAN/Bluetooth, TG2: Coexistence(공존), TG3: WPAN High Rate, TG3a: WPAN Alt. Higher Rate/UWB, TG4: WPAN Low Rate/ZigBee, TG4a: UWB+ZigBee. 그 밖에 802.11 WLAN, 802.16 WMAN, 802.18 Radio Regulatory TAG, 802.19 Coexistence TAG, 802.20 Mobile BWA, IEEE 1451.5(무선 센서) 그룹이 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "802.15 TG1: Bluetooth / TG2: Coexistence / TG3: High Rate / TG3a: UWB / TG4: Low Rate, ZigBee / TG4a: UWB+ZigBee.",
+      "802.11: WLAN Working Group.",
+      "802.16: WMAN Working Group.",
+      "802.18 Radio Regulatory TAG, 802.19 Coexistence TAG, 802.20 Mobile BWA, IEEE 1451.5 Wireless Sensors."
+     ],
+     "analogy": "802.15는 \"개인 영역 무선\"이라는 큰 부서이고, 그 안에 Bluetooth 팀(1), 고속 팀(3, 3a), 저속·저전력 팀(4)이 나뉘어 있습니다.",
+     "examples": [
+      {
+       "title": "번호 ↔ 기술",
+       "code": "802.15.1 → Bluetooth (TG1)\n802.15.3a → UWB (TG3a, Alt. Higher Rate)\n802.15.4 → ZigBee (TG4, Low Rate)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "802.15 뒤의 숫자로 작업 그룹을 찾습니다.",
+      "고속(High Rate)은 3 계열, 저속(Low Rate)은 4 계열입니다."
+     ],
+     "trap": [
+      "TG2는 기술이 아니라 여러 무선 기술의 공존(Coexistence)을 다룹니다."
+     ],
+     "recap": "802.15: TG1 Bluetooth, TG3/3a 고속·UWB, TG4 저속·ZigBee, TG2 공존. 802.16 = WMAN.",
+     "source": "PDF 13쪽"
+    },
+    "quizzes": [
+     [
+      "802.15의 Low Rate WPAN(ZigBee) 작업 그룹은?",
+      [
+       "Task Group 4",
+       "Task Group 1",
+       "Task Group 3a"
+      ],
+      "원문: Task Group 4 WPAN Low Rate ZigBee."
+     ],
+     [
+      "원문에서 WMAN Working Group의 번호는?",
+      [
+       "IEEE 802.16",
+       "IEEE 802.11",
+       "IEEE 802.20"
+      ],
+      "원문: IEEE 802.16 WMAN Working Group."
+     ]
+    ],
+    "image": "pages/dc11-13.jpg",
+    "text": "Wireless PAN (802.15)\nIEEE 802 Standards Working Group\nTask Group 1\nWPAN\nBluetooth\nTask Group 3\nWPAN High Rate\nTask Group 4\nWPAN Low Rate\nZigBee\nTask Group 2\nCoexistence\nTask Group 3a\nWPAN Alt.\nHigher\nRate/UWB\nTask Group 4a\nUWB+ZigBee\nIEEE 802.11\nWLAN Working Group\nIEEE 802.16\nWMAN Working Group\nIEEE 802.18\nRadio Regulatory TAG\nIEEE 802.19\nCoexistence TAG\nIEEE 802.20\nMobile BWA Working Group\nIEEE 1451.5\nWorking Group\nfor Wireless Sensors\n13",
+    "quiz": [
+     "802.15의 Low Rate WPAN(ZigBee) 작업 그룹은?",
+     [
+      "Task Group 4",
+      "Task Group 1",
+      "Task Group 3a"
+     ],
+     "원문: Task Group 4 WPAN Low Rate ZigBee."
+    ]
+   },
+   {
+    "page": 14,
+    "title": "Bluetooth란?",
+    "explanation": "Bluetooth라는 이름은 10세기 덴마크 왕 Harald \"Bluetooth\" II(재위 940~981)에서 왔습니다. 원문은 그가 블루베리를 좋아했지만 칫솔이 없었다는 일화와 스칸디나비아를 통일했다는 점을 소개합니다(여러 기기를 통일해 연결한다는 뜻). Bluetooth SIG는 1998년 2월 Ericsson과 IBM, Intel, Nokia, Toshiba, MS, Motorola가 만들었습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "이름의 유래: Harald \"Bluetooth\" II — Viking, King of Denmark 940-981.",
+      "원문 일화: 블루베리를 좋아했지만 칫솔이 없었다.",
+      "Unification of Scandinavia — 통일(기기 간 통합 연결의 상징).",
+      "Bluetooth SIG: Ericsson + IBM, Intel, Nokia, Toshiba, MS, Motorola, 1998.2."
+     ],
+     "analogy": "나라들을 하나로 묶은 왕의 이름을 따서, 서로 다른 회사 기기들을 하나로 묶겠다는 뜻을 담았습니다.",
+     "examples": [
+      {
+       "title": "연표",
+       "code": "940~981: Harald Bluetooth 재위\n1998.2: Bluetooth SIG 결성\n(15쪽) 2000년 전망, (16쪽) 2005년 응용",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "이름의 유래(덴마크 왕)를 기억합니다.",
+      "통일(Unification) → 기기 연결 통합의 상징으로 연결합니다.",
+      "SIG 결성 연도(1998.2)와 참여 회사를 확인합니다."
+     ],
+     "trap": [
+      "원문의 블루베리·칫솔 일화는 강의 슬라이드의 재미있는 소개이며, 기술 내용은 아닙니다."
+     ],
+     "recap": "Bluetooth: 덴마크 왕 Harald Bluetooth(스칸디나비아 통일)에서 이름, SIG 1998.2 Ericsson 주도.",
+     "source": "PDF 14쪽"
+    },
+    "quizzes": [
+     [
+      "Bluetooth라는 이름의 유래는?",
+      [
+       "덴마크 왕 Harald \"Bluetooth\" II",
+       "파란 치아 모양의 안테나",
+       "Ericsson 창업자"
+      ],
+      "원문: Harald \"Bluetooth\" II - Viking, King of Denmark 940-981."
+     ],
+     [
+      "Bluetooth SIG가 결성된 시기는?",
+      [
+       "1998년 2월",
+       "2000년",
+       "2005년"
+      ],
+      "원문: 1998.2."
+     ]
+    ],
+    "image": "pages/dc11-14.jpg",
+    "text": "What is Bluetooth?\n Harald “Bluetooth” II - Viking\n King of Denmark 940-981\n Who liked blueberry, but didn’t\nhave a toothbrush\n Unification of Scandinavia\n Bluetooth SIG\n Ericsson + IBM, Intel, Nokia,\nToshiba, MS, Motorola\n 1998.2\nwww.bluetooth.com\n14",
+    "quiz": [
+     "Bluetooth라는 이름의 유래는?",
+     [
+      "덴마크 왕 Harald \"Bluetooth\" II",
+      "파란 치아 모양의 안테나",
+      "Ericsson 창업자"
+     ],
+     "원문: Harald \"Bluetooth\" II - Viking, King of Denmark 940-981."
+    ]
+   },
+   {
+    "page": 15,
+    "title": "Bluetooth in 2000: 기대와 시행착오",
+    "explanation": "1999년 말 예측(Source: TDK, Nick Hunn, 1999.12.9)은 \"Bluetooth 비용이 $10 아래로 떨어지고, 2002년에는 대부분의 휴대폰과 노트북에 Bluetooth가 들어갈 것\"이었습니다. 그림은 휴대폰 다이얼업, 동기화, 노트북 파일 전송 같은 쓰임을 보여 줍니다. 그러나 CeBIT 2001에서 호환성 시연이 실패했고, Windows XP에서 MS의 지원을 잃었습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "예측: \"Cost of Bluetooth will drop below $10. Most cell phones and notebooks will have Bluetooth in 2002.\"",
+      "응용 예: cellphone dialup, synchronization, notebook file transfer.",
+      "CeBIT2001: Failure demo for compatibility — 호환성 시연 실패.",
+      "Lost MS support for Windows XP."
+     ],
+     "analogy": "새 기술은 기대만큼 빨리 자리 잡지 못하기도 합니다. 서로 다른 회사 기기끼리 실제로 연결되는지(호환성)가 큰 장벽이었습니다.",
+     "examples": [
+      {
+       "title": "기대와 현실",
+       "code": "기대(1999): 2002년이면 대부분의 휴대폰·노트북에 탑재\n현실(2001): 호환성 시연 실패, Windows XP 지원 상실\n이후(16쪽): 2005년 주당 500만 개 제품",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "예측 내용을 확인합니다.",
+      "2001년의 문제(호환성, MS 지원)를 정리합니다.",
+      "다음 쪽(2005)과 비교합니다."
+     ],
+     "trap": [
+      "CeBIT2001의 실패는 기능이 아니라 호환성(compatibility) 시연 실패입니다."
+     ],
+     "recap": "Bluetooth 2000: $10 이하·2002년 보급 예측 vs CeBIT2001 호환성 시연 실패, Windows XP 지원 상실.",
+     "source": "PDF 15쪽"
+    },
+    "quizzes": [
+     [
+      "원문에 따르면 CeBIT 2001에서 실패한 것은?",
+      [
+       "호환성(compatibility) 시연",
+       "배터리 수명 시연",
+       "보안 시연"
+      ],
+      "원문: Failure demo for compatibility."
+     ],
+     [
+      "1999년 예측에서 Bluetooth 비용이 떨어질 것이라 한 기준 가격은?",
+      [
+       "$10 아래",
+       "$100 아래",
+       "$1 아래"
+      ],
+      "원문: Cost of Bluetooth will drop below $10."
+     ]
+    ],
+    "image": "pages/dc11-15.jpg",
+    "text": "Bluetooth in 2000\n “Cost of Bluetooth will drop below $10. Most cell\nphones and notebooks will have Bluetooth in 2002.”\ncellphon\ne\ndialup\nsynchroniza\ntion\nnoteboo\nk file\ntransfer\nPC\nSource: TDK, Nick Hunn, 1999.12.9\n CeBIT2001\n Failure demo for compatibility\n Lost MS support for Windows XP\n15",
+    "quiz": [
+     "원문에 따르면 CeBIT 2001에서 실패한 것은?",
+     [
+      "호환성(compatibility) 시연",
+      "배터리 수명 시연",
+      "보안 시연"
+     ],
+     "원문: Failure demo for compatibility."
+    ]
+   },
+   {
+    "page": 16,
+    "title": "Bluetooth in 2005",
+    "explanation": "2005년에는 Bluetooth가 마우스, 키보드, 헤드셋, PDA, MP3, 게임기 등에 쓰였고, 주당 500만 개 제품이 나왔습니다. 2001년의 시행착오 뒤 널리 보급된 모습입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Applications: Mouse, keyboard, Headset, PDA, MP3, Game.",
+      "5M products per week — 주당 500만 개 제품."
+     ],
+     "analogy": "처음엔 비틀거렸지만 결국 무선 마우스·이어폰처럼 일상 기기의 기본 연결이 되었습니다.",
+     "examples": [
+      {
+       "title": "주당 500만 개를 연간으로",
+       "code": "5,000,000 × 52주 = 260,000,000\n→ 연간 약 2.6억 개",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "약 2.6억 개/년",
+       "note": "단순 환산 예",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "응용 기기 목록을 확인합니다.",
+      "출하량(5M/week)을 기억합니다."
+     ],
+     "trap": [
+      "\"5M\"은 500만(5 million)입니다."
+     ],
+     "recap": "Bluetooth 2005: 마우스·키보드·헤드셋·PDA·MP3·게임, 주당 5M 제품.",
+     "source": "PDF 16쪽"
+    },
+    "quizzes": [
+     [
+      "원문에 따르면 2005년 Bluetooth 제품 출하량은?",
+      [
+       "주당 500만 개",
+       "연간 500만 개",
+       "하루 500만 개"
+      ],
+      "원문: 5M products per week."
+     ],
+     [
+      "원문의 2005년 Bluetooth 응용 목록에 없는 것은?",
+      [
+       "위성 통신",
+       "Headset",
+       "Mouse",
+       "MP3"
+      ],
+      "원문: Mouse, keyboard, Headset, PDA, MP3, Game."
+     ]
+    ],
+    "image": "pages/dc11-16.jpg",
+    "text": "Bluetooth in 2005\n Applications\n Mouse, keyboard, Headset, PDA, MP3, Game\n 5M products per week\n16",
+    "quiz": [
+     "원문에 따르면 2005년 Bluetooth 제품 출하량은?",
+     [
+      "주당 500만 개",
+      "연간 500만 개",
+      "하루 500만 개"
+     ],
+     "원문: 5M products per week."
+    ]
+   },
+   {
+    "page": 17,
+    "title": "Bluetooth 기술 요약",
+    "explanation": "Bluetooth의 기술 요약: 짧은 범위(~10 m), 저가($5/chip), 저전력(1 mW, 선택 100 mW), 대역 2.4~2.4835 GHz, 전송률 1 Mbps, piconet당 8개 기기, 응용은 휴대폰, PC, 노트북, 주변 기기, 홈 오토메이션입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Short Range: ~10m.",
+      "Low cost: $5/chip.",
+      "Low power: 1mW (optional 100mW).",
+      "Band: 2.4~2.4835GHz (ISM).",
+      "Rate: 1Mbps.",
+      "Piconet: 8 devices.",
+      "Applications: Cellphone, PC, Notebook, Peripheral devices, Home automation."
+     ],
+     "analogy": "piconet은 휴대폰 하나를 중심으로 이어폰·워치 등 최대 8개 기기가 모인 작은 무리입니다.",
+     "examples": [
+      {
+       "title": "숫자 정리",
+       "code": "범위 ~10 m | 칩 $5 | 전력 1 mW (옵션 100 mW)\n대역 2.4~2.4835 GHz | 1 Mbps | piconet 8대",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "범위·비용·전력·대역·속도·piconet 크기를 표로 정리합니다.",
+      "ZigBee(18쪽)와 비교할 준비를 합니다."
+     ],
+     "trap": [
+      "piconet의 기기 수는 8입니다(ZigBee 네트워크 255개와 구분)."
+     ],
+     "recap": "Bluetooth: ~10 m, $5, 1 mW, 2.4 GHz, 1 Mbps, piconet 8 devices.",
+     "source": "PDF 17쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 Bluetooth piconet의 기기 수는?",
+      [
+       "8",
+       "255",
+       "65535"
+      ],
+      "원문: Piconet: 8 devices."
+     ],
+     [
+      "원문에서 Bluetooth의 범위는?",
+      [
+       "~10 m",
+       "~100 m",
+       "~30 m"
+      ],
+      "원문: Short Range: ~10m."
+     ],
+     [
+      "원문에서 Bluetooth의 기본 전력은?",
+      [
+       "1 mW",
+       "100 W",
+       "1 W"
+      ],
+      "원문: Low power: 1mW (optional 100mW)."
+     ]
+    ],
+    "image": "pages/dc11-17.jpg",
+    "text": "Bluetooth\n Technical Summary\n Short Range: ~10m\n Low cost: $5/chip\n Low power: 1mW (optional 100mW)\n Band: 2.4~2.4835GHz\n Rate: 1Mbps\n Piconet: 8 devices\n Applications: Cellphone, PC, Notebook, Peripheral\ndevices, Home automation\n17",
+    "quiz": [
+     "원문에서 Bluetooth piconet의 기기 수는?",
+     [
+      "8",
+      "255",
+      "65535"
+     ],
+     "원문: Piconet: 8 devices."
+    ]
+   },
+   {
+    "page": 18,
+    "title": "ZigBee",
+    "explanation": "ZigBee라는 이름은 ZigZag + Bee(벌의 지그재그 비행)에서 왔습니다. 가정과 사무실을 위한 무선 네트워크 표준으로 저전력·저가·저속이 특징입니다. 2.4 GHz ISM 대역, 20~250 Kbps, 네트워크당 255개 기기, 거리 약 30 m이며, 표준화는 ZigBee Alliance가 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Etymology: ZigZag + Bee.",
+      "Wireless network standard for home and office.",
+      "Low power, Low cost, Low rate.",
+      "2.4GHz ISM band, 20~250 Kbps.",
+      "255 devices per network, Distance about 30m.",
+      "Standardization: ZigBee Alliance."
+     ],
+     "analogy": "벌들이 지그재그로 날며 서로 정보를 전하듯, 작은 센서들이 조금씩 데이터를 주고받습니다. 속도보다 배터리 수명이 중요합니다.",
+     "examples": [
+      {
+       "title": "Bluetooth vs ZigBee(원문 수치)",
+       "code": "               Bluetooth    ZigBee\n범위           ~10 m        약 30 m\n속도           1 Mbps       20~250 Kbps\n기기 수        8(piconet)   255/network\n특징           음성·주변기기  저전력 센서·제어",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "저전력·저가·저속 세 가지를 기억합니다.",
+      "숫자(2.4 GHz, 20~250 Kbps, 255대, 30 m)를 정리합니다."
+     ],
+     "trap": [
+      "ZigBee는 Bluetooth보다 느리지만 범위가 더 넓고 기기 수가 훨씬 많습니다."
+     ],
+     "recap": "ZigBee: ZigZag+Bee, 저전력·저가·저속, 2.4 GHz, 20~250 Kbps, 255대, ~30 m, ZigBee Alliance.",
+     "source": "PDF 18쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 ZigBee 네트워크당 기기 수는?",
+      [
+       "255",
+       "8",
+       "1024"
+      ],
+      "원문: 255 devices per network."
+     ],
+     [
+      "ZigBee의 특징 세 가지(원문)는?",
+      [
+       "Low power, Low cost, Low rate",
+       "High power, High rate, Long range",
+       "Low cost, High rate, Short range"
+      ],
+      "원문: Low power, Low cost, Low rate."
+     ],
+     [
+      "ZigBee 이름의 유래는?",
+      [
+       "ZigZag + Bee",
+       "Zero + Big",
+       "덴마크 왕의 이름"
+      ],
+      "원문: Etymology — ZigZag + Bee."
+     ]
+    ],
+    "image": "pages/dc11-18.jpg",
+    "text": "ZigBee\n Etymology\n ZigZag + Bee\n Concept\n\n\n\n\n\n\n\nWireless network standard for home and office\nLow power, Low cost, Low rate\n2.4GHz ISM band\n20~250 Kbps\n255 devices per network\nDistance about 30m\nStandardization: ZigBee Alliance\n18",
+    "quiz": [
+     "원문에서 ZigBee 네트워크당 기기 수는?",
+     [
+      "255",
+      "8",
+      "1024"
+     ],
+     "원문: 255 devices per network."
+    ]
+   },
+   {
+    "page": 19,
+    "title": "ZigBee 응용",
+    "explanation": "원문 그림 \"ZigBee: Wireless Control that Simply Works\"는 응용 분야를 보여 줍니다. 빌딩 자동화(security, HVAC, AMR, lighting control, access control), 가정용 전자(TV, VCR, DVD/CD, remote), PC·주변기기(mouse, keyboard, joystick), 개인 헬스케어(patient monitoring, fitness monitoring), 산업 제어(asset mgt, process control, environmental, energy mgt), 주거·소규모 상업 제어(security, HVAC, lighting control, access control, lawn & garden irrigation).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "BUILDING AUTOMATION: security, HVAC, AMR, lighting control, access control.",
+      "CONSUMER ELECTRONICS: TV, VCR, DVD/CD, remote.",
+      "PC & PERIPHERALS: mouse, keyboard, joystick.",
+      "PERSONAL HEALTH CARE: patient monitoring, fitness monitoring.",
+      "INDUSTRIAL CONTROL: asset mgt, process control, environmental, energy mgt.",
+      "RESIDENTIAL/LIGHT COMMERCIAL CONTROL: security, HVAC, lighting control, access control, lawn & garden irrigation."
+     ],
+     "analogy": "조금씩, 가끔 데이터를 보내고 배터리로 오래 버텨야 하는 센서·스위치가 ZigBee의 주 무대입니다.",
+     "examples": [
+      {
+       "title": "분야 맞히기",
+       "code": "스마트 전등 스위치 → lighting control (건물/주거)\n심박 측정 센서 → patient monitoring (헬스케어)\n공장 에너지 관리 → energy mgt (산업 제어)\n정원 자동 물주기 → lawn & garden irrigation",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "기기가 어떤 일을 하는지 봅니다.",
+      "원문 그림의 여섯 분야 중 하나에 넣습니다."
+     ],
+     "trap": [
+      "HVAC는 난방·환기·냉방(Heating, Ventilation, Air Conditioning)입니다(교재 보충)."
+     ],
+     "recap": "ZigBee 응용: 빌딩 자동화, 가전, PC 주변기기, 헬스케어, 산업 제어, 주거 제어.",
+     "source": "PDF 19쪽"
+    },
+    "quizzes": [
+     [
+      "원문 그림에서 patient monitoring이 속한 분야는?",
+      [
+       "PERSONAL HEALTH CARE",
+       "INDUSTRIAL CONTROL",
+       "PC & PERIPHERALS"
+      ],
+      "원문: PERSONAL HEALTH CARE — patient monitoring, fitness monitoring."
+     ],
+     [
+      "원문 그림의 ZigBee 표어는?",
+      [
+       "Wireless Control that Simply Works",
+       "Connecting People",
+       "Always On"
+      ],
+      "그림 가운데 문구입니다."
+     ]
+    ],
+    "image": "pages/dc11-19.jpg",
+    "text": "ZigBee Applications\nsecurity\nHVAC\nAMR\nlighting control\naccess control\nBUILDING\nAUTOMATION\npatient\nmonitoring\nfitness\nmonitoring\nCONSUMER\nELECTRONICS\nTV\nVCR\nDVD/CD\nremote\nZigBee\nWireless Control that\nSimply Works\nPC &\nPERIPHERALS\nPERSONAL\nHEALTH CARE\nasset mgt\nprocess control\nenvironmental\nenergy mgt\nINDUSTRIAL\nCONTROL\nRESIDENTIAL/\nLIGHT\nCOMMERCIAL\nCONTROL\nmouse\nkeyboard\njoystick\nsecurity\nHVAC\nlighting control\naccess control\nlawn & garden irrigation\n19",
+    "quiz": [
+     "원문 그림에서 patient monitoring이 속한 분야는?",
+     [
+      "PERSONAL HEALTH CARE",
+      "INDUSTRIAL CONTROL",
+      "PC & PERIPHERALS"
+     ],
+     "원문: PERSONAL HEALTH CARE — patient monitoring, fitness monitoring."
+    ]
+   },
+   {
+    "page": 20,
+    "title": "Bluetooth와 ZigBee 비교",
+    "explanation": "원문 표는 Bluetooth(802.15.1)와 ZigBee(802.15.4)를 비교합니다. 프로토콜 스택 크기: 250 kb vs 28 kb. 배터리: rechargeable vs non-rechargeable. 네트워크당 기기 수: 8 vs 255~65535. 링크 속도: 1→3 Mbps vs 20~250 kbps. 범위: 10 m vs 30→70 m.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "PROTOCOL STACK: Bluetooth 250kb / ZigBee 28kb.",
+      "BATTERY: rechargeable / non-rechargeable.",
+      "DEVICE/NETWORK: 8 / 255~65535.",
+      "LINK RATE: 1->3 Mbps / 20~250 kbps.",
+      "RANGE: 10 meters / 30->70 meters."
+     ],
+     "analogy": "Bluetooth는 자주 충전하는 빠른 기기(이어폰), ZigBee는 건전지 하나로 오래 버티는 느린 센서에 맞습니다.",
+     "examples": [
+      {
+       "title": "표로 답하기",
+       "code": "\"스택이 더 작은 쪽?\" → ZigBee(28 kb)\n\"충전식 배터리를 가정하는 쪽?\" → Bluetooth\n\"기기를 수만 대까지?\" → ZigBee(255~65535)\n\"범위가 70 m까지?\" → ZigBee",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "비교 항목(스택·배터리·기기 수·속도·범위)을 행으로 둡니다.",
+      "각 행에서 두 값을 비교합니다."
+     ],
+     "trap": [
+      "ZigBee의 기기 수는 18쪽에서 255, 이 표에서는 255~65535로 범위가 넓게 적혀 있습니다.",
+      "원문 표 기준으로 범위는 ZigBee가 더 넓고(30→70 m), 속도는 Bluetooth가 더 빠릅니다."
+     ],
+     "recap": "Bluetooth: 스택 250 kb·충전식·8대·1→3 Mbps·10 m / ZigBee: 28 kb·비충전식·255~65535대·20~250 kbps·30→70 m.",
+     "source": "PDF 20쪽"
+    },
+    "quizzes": [
+     [
+      "원문 표에서 ZigBee의 프로토콜 스택 크기는?",
+      [
+       "28 kb",
+       "250 kb",
+       "1 Mb"
+      ],
+      "Bluetooth 250kb, ZigBee 28kb."
+     ],
+     [
+      "원문 표에서 non-rechargeable 배터리를 쓰는 쪽은?",
+      [
+       "ZigBee",
+       "Bluetooth",
+       "둘 다"
+      ],
+      "Bluetooth rechargeable, ZigBee non-rechargeable."
+     ],
+     [
+      "원문 표에서 Bluetooth의 링크 속도는?",
+      [
+       "1->3 Mbps",
+       "20~250 kbps",
+       ">100 Mbps"
+      ],
+      "LINK RATE: 1->3 Mbps."
+     ]
+    ],
+    "image": "pages/dc11-20.jpg",
+    "text": "Bluetooth and ZigBee\nBluetooth\nZigBee\n250kb\n28kb\n(802.15.1)\nPROTOCOL STACK\n(802.15.4)\nBATTERY\nrechargeable\nDEVICE/NETWORK\n8\nLINK RATE\n1->3 Mbps\n20~250 kbps\nRANGE\n10 meters\n30->70 meters\nnon-rechargeable\n255~65535\n20",
+    "quiz": [
+     "원문 표에서 ZigBee의 프로토콜 스택 크기는?",
+     [
+      "28 kb",
+      "250 kb",
+      "1 Mb"
+     ],
+     "Bluetooth 250kb, ZigBee 28kb."
+    ]
+   },
+   {
+    "page": 21,
+    "title": "UWB(IEEE 802.15.3a)",
+    "explanation": "UWB(Ultra-Wideband)의 주요 요구사항입니다. 높은 전송률(>100 Mb/s), 짧은 범위(<10 m, WPAN), Bluetooth와 비슷한 저가, 4개 이상 piconet 공존(co-location), 저전력(100 mW), 대역 3.1~10.6 GHz, 802.11a/b/g 및 802.15와의 공존입니다. 표준화는 MBOA와 DS-UWB 진영이 경쟁했습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "High bit rate > 100 Mb/s.",
+      "Range < 10 meters (WPAN).",
+      "Low cost — comparable to Bluetooth.",
+      "Co-location > 4 piconets.",
+      "Power: Low consumption (100mW).",
+      "Band: 3.1~10.6 GHz.",
+      "Coexistence with 802.11a/b/g & 802.15.",
+      "Standardization: MBOA, DS-UWB."
+     ],
+     "analogy": "아주 넓은 주파수 폭(3.1~10.6 GHz)을 얇게 펴 발라 짧은 거리에서 엄청 빠르게 보내는 기술입니다. 거리는 Bluetooth 정도, 속도는 100배 이상입니다.",
+     "examples": [
+      {
+       "title": "Bluetooth와 비교",
+       "code": "              Bluetooth        UWB\n범위          ~10 m            <10 m\n속도          1 Mbps           >100 Mb/s\n대역          2.4 GHz          3.1~10.6 GHz\n전력          1 mW(옵션 100)   100 mW",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "범위가 PAN 수준(<10 m)임을 확인합니다.",
+      "전송률(>100 Mb/s)과 대역(3.1~10.6 GHz)을 기억합니다.",
+      "다른 무선 기술과의 공존 요구를 확인합니다."
+     ],
+     "trap": [
+      "UWB는 PAN이지만 고속입니다(10쪽 그림에서 PAN 오른쪽 끝)."
+     ],
+     "recap": "UWB(802.15.3a): >100 Mb/s, <10 m, 3.1~10.6 GHz, 100 mW, 4개 이상 piconet 공존.",
+     "source": "PDF 21쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 UWB의 주파수 대역은?",
+      [
+       "3.1~10.6 GHz",
+       "2.4~2.4835 GHz",
+       "5.15~5.35 GHz"
+      ],
+      "원문: Band 3.1~10.6 GHz."
+     ],
+     [
+      "원문에서 UWB의 전송률 요구사항은?",
+      [
+       ">100 Mb/s",
+       "20~250 kb/s",
+       "1 Mb/s"
+      ],
+      "원문: High bit rate >100 Mb/s."
+     ],
+     [
+      "UWB의 IEEE 표준 번호는?",
+      [
+       "802.15.3a",
+       "802.15.4",
+       "802.16"
+      ],
+      "원문 제목: UWB (IEEE 802.15.3a)."
+     ]
+    ],
+    "image": "pages/dc11-21.jpg",
+    "text": "UWB (IEEE 802.15.3a)\n Majority of Application Requirements\n High bit rate >100 Mb/s\n Range\n< 10 meters (WPAN)\n Low cost\nComparable to Bluetooth\n Co-location > 4 piconets\n Power\nLow consumption (100mW)\n Band\n3.1~10.6 GHz\n Coexistence With 802.11a/b/g & 802.15\n Standardization MBOA, DS-UWB\n21",
+    "quiz": [
+     "원문에서 UWB의 주파수 대역은?",
+     [
+      "3.1~10.6 GHz",
+      "2.4~2.4835 GHz",
+      "5.15~5.35 GHz"
+     ],
+     "원문: Band 3.1~10.6 GHz."
+    ]
+   },
+   {
+    "page": 22,
+    "title": "UWB 응용",
+    "explanation": "UWB는 원래 레이더·감지(군사)에 쓰였습니다. 응용으로는 케이블 대체(USB, 1394 등), 실시간 무선 비디오 전송(홈시어터), 무선 프로젝터·웨어러블 컴퓨팅, 위치 측정·경보가 있고, 그림은 홈 네트워킹, 무선 데스크톱, 웨어러블 컴퓨팅을 보여 줍니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Originally: Radar, Sensing (military).",
+      "Cable replacement (e.g. USB, 1394).",
+      "Real-time wireless video transmission (Home theater).",
+      "Wireless projector, Wearable computing.",
+      "Localization, Alarm.",
+      "그림: Home Networking, Wireless Desktop, Wearable Computing."
+     ],
+     "analogy": "책상 위 선들(USB 케이블)을 모두 없애고, TV에 고화질 영상을 무선으로 쏘는 데 맞는 기술입니다. 빠르지만 가까운 거리용입니다.",
+     "examples": [
+      {
+       "title": "UWB가 맞는 일, 안 맞는 일",
+       "code": "맞음: 거실 TV로 고화질 영상 전송(>100 Mb/s, 몇 m)\n맞음: 무선 USB\n안 맞음: 100 m 떨어진 건물 사이 연결(<10 m 범위)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "필요한 속도가 매우 높은지 봅니다(영상, 케이블 대체).",
+      "거리가 10 m 이내인지 봅니다."
+     ],
+     "trap": [
+      "UWB의 원래 용도는 통신이 아니라 레이더·감지(군사)였습니다."
+     ],
+     "recap": "UWB 응용: 원래 레이더 → 케이블 대체, 무선 영상(홈시어터), 프로젝터, 웨어러블, 위치·경보.",
+     "source": "PDF 22쪽"
+    },
+    "quizzes": [
+     [
+      "원문에 따르면 UWB의 원래 용도는?",
+      [
+       "Radar, Sensing (military)",
+       "휴대폰 음성 통화",
+       "위성 방송"
+      ],
+      "원문: Originally: Radar, Sensing (military)."
+     ],
+     [
+      "UWB의 케이블 대체 예로 원문이 든 것은?",
+      [
+       "USB, 1394",
+       "Ethernet, 광섬유",
+       "전화선"
+      ],
+      "원문: Cable replacement (e.g. USB, 1394)."
+     ]
+    ],
+    "image": "pages/dc11-22.jpg",
+    "text": "UWB Applications\n\n\n\n\n\nOriginally: Radar, Sensing (military)\nCable replacement (e.g. USB, 1394)\nReal-time wireless video transmission (Home theater)\nWireless projector, Wearable computing\nLocalization, Alarm\nHome Networking\nWireless Desktop\nWearable Computing\n22",
+    "quiz": [
+     "원문에 따르면 UWB의 원래 용도는?",
+     [
+      "Radar, Sensing (military)",
+      "휴대폰 음성 통화",
+      "위성 방송"
+     ],
+     "원문: Originally: Radar, Sensing (military)."
+    ]
+   },
+   {
+    "page": 23,
+    "title": "무선 홈 네트워크",
+    "explanation": "원문 그림(출처: IITA 정보통신산업 동향, 2004)은 가정 안 무선 기술을 전송률·거리로 배치합니다. >110 Mbps의 802.15.3a UWB는 멀티미디어 가전, 1~54 Mbps의 802.11b/a/g Wireless LAN은 데이터 네트워킹, 1 Mbps의 802.15.1 Bluetooth는 휴대폰, 20~250 Kbps의 802.15.4 ZigBee는 홈 오토메이션에 연결됩니다. 거리 축은 10 m와 100 m입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Multimedia CE ↔ 802.15.3a UWB (>110 Mbps).",
+      "Data Networking ↔ 802.11b/a/g Wireless LAN (1~54 Mbps).",
+      "Mobile Phone ↔ 802.15.1 Bluetooth (1 Mbps).",
+      "Home Automation ↔ 802.15.4 ZigBee (20~250 Kbps).",
+      "거리 축: 10 m, 100 m."
+     ],
+     "analogy": "집 안에서도 일의 종류에 따라 다른 무선을 씁니다. 영상은 빠른 UWB, 인터넷은 WiFi, 전화 이어폰은 Bluetooth, 전등·도어락은 ZigBee.",
+     "examples": [
+      {
+       "title": "용도 → 기술",
+       "code": "TV에 영화 전송 → UWB\n노트북 인터넷 → 802.11 WLAN\n휴대폰 헤드셋 → Bluetooth\n스마트 도어락 → ZigBee",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "필요한 속도를 정합니다.",
+      "거리를 정합니다.",
+      "그림에서 맞는 기술을 고릅니다."
+     ],
+     "trap": [
+      "그림의 UWB 전송률은 \">110Mbps\"로 적혀 있습니다(21쪽의 >100 Mb/s 요구와 같은 수준)."
+     ],
+     "recap": "홈 네트워크: UWB(멀티미디어) · WLAN(데이터) · Bluetooth(휴대폰) · ZigBee(홈 오토메이션).",
+     "source": "PDF 23쪽"
+    },
+    "quizzes": [
+     [
+      "원문 그림에서 Home Automation과 연결된 기술은?",
+      [
+       "802.15.4 ZigBee",
+       "802.15.3a UWB",
+       "802.11b/a/g"
+      ],
+      "ZigBee 20~250 Kbps → Home Automation."
+     ],
+     [
+      "원문 그림에서 Multimedia CE와 연결된 기술의 전송률은?",
+      [
+       ">110 Mbps",
+       "1 Mbps",
+       "20~250 Kbps"
+      ],
+      "802.15.3a UWB >110Mbps."
+     ]
+    ],
+    "image": "pages/dc11-23.jpg",
+    "text": "Wireless Home Network\n23",
+    "quiz": [
+     "원문 그림에서 Home Automation과 연결된 기술은?",
+     [
+      "802.15.4 ZigBee",
+      "802.15.3a UWB",
+      "802.11b/a/g"
+     ],
+     "ZigBee 20~250 Kbps → Home Automation."
+    ]
+   },
+   {
+    "page": 24,
+    "title": "IEEE 802 표준 정리",
+    "explanation": "원문 표는 IEEE 802 표준을 정리합니다. 802.1(상위 계층 + 관리), 802.2(LLC) 아래에 802.3(CSMA/CD, 유선 LAN), 802.4(Token Bus), 802.5(Token Ring), 802.11(WLAN, CSMA/CA — 11b, 11a/g, 11n, 11f/r, ITS/MANET 11p/s, Wi-Fi Alliance·EWC), 802.15(WPAN — Bluetooth 15.1, UWB 15.3a, ZigBee 15.4, 15.4a; WiMedia·MBOA·DS-UWB·ZigBee alliance), 802.16(WMAN, Broadband Wireless Access — WiBro 16e, WiMax), 802.20(MBWA: Mobile Broadband Wireless Access), 802.21(MIH: Media Independence Handover), 802.22(WRAN: CR Cognitive Radio)가 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "802.1 Higher layer + Management, 802.2 LLC.",
+      "802.3 CSMA/CD(Wired LAN), 802.4 Token Bus, 802.5 Token Ring.",
+      "802.11 WLAN — CSMA/CA, 11b·11a/g·11n·11f/r·11p/s(ITS/MANET).",
+      "802.15 WPAN — Bluetooth(15.1), UWB(15.3a), ZigBee(15.4), 15.4a.",
+      "802.16 WMAN(BWA) — WiBro(16e), WiMax.",
+      "802.20 MBWA, 802.21 MIH(Media Independence Handover), 802.22 WRAN(Cognitive Radio)."
+     ],
+     "analogy": "IEEE 802는 LAN/MAN 표준의 큰 아파트이고, 호수(.3, .11, .15, .16)마다 다른 기술이 삽니다.",
+     "examples": [
+      {
+       "title": "번호 ↔ 기술",
+       "code": "802.3 → 유선 Ethernet (CSMA/CD)\n802.11 → WiFi (CSMA/CA)\n802.15 → Bluetooth·UWB·ZigBee\n802.16 → WiMax·WiBro",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "표준 번호를 보고 유선/무선을 구분합니다.",
+      "MAC 방식(CSMA/CD는 유선 802.3, CSMA/CA는 무선 802.11)을 연결합니다."
+     ],
+     "trap": [
+      "802.11의 MAC은 CSMA/CA, 802.3은 CSMA/CD입니다. CA와 CD를 바꿔 쓰지 마세요(9주차 링크 계층과 연결)."
+     ],
+     "recap": "IEEE 802: .3 유선(CSMA/CD), .11 WLAN(CSMA/CA), .15 WPAN, .16 WMAN, .20 MBWA, .21 MIH, .22 WRAN.",
+     "source": "PDF 24쪽"
+    },
+    "quizzes": [
+     [
+      "원문 표에서 802.11 WLAN의 MAC 방식은?",
+      [
+       "CSMA/CA",
+       "CSMA/CD",
+       "Token Ring"
+      ],
+      "원문: 802.11 WLAN CSMA/CA. 802.3은 CSMA/CD."
+     ],
+     [
+      "WiBro(16e)와 WiMax가 속한 IEEE 표준은?",
+      [
+       "802.16",
+       "802.15",
+       "802.20"
+      ],
+      "원문: 802.16 WMAN — WiBro(16e), WiMax."
+     ],
+     [
+      "원문 표에서 802.22의 기술은?",
+      [
+       "WRAN (Cognitive Radio)",
+       "WPAN (Bluetooth)",
+       "Token Bus"
+      ],
+      "원문: 802.22 WRAN, CR: Cognitive Radio."
+     ]
+    ],
+    "image": "pages/dc11-24.jpg",
+    "text": "IEEE 802 Summary\n802.1 (Higher layer + Management)\n802.2 (LLC)\n802.3\n802.4\n802.5\n802.11\n802.15\nCSMA/\nCD\nToken\nBus\nToken\nRing\nWLAN\nCSMA/CA\n(11/b),\n(11/a/g),\n(11n),\n(11f/r),\nITS/MANET\n(11p/s)\nWPAN\nBluetooth\n(15.1),\nUWB\n(15.3a),\nZigBee\n(15.4)\n(15.4a)\nWired LAN\nWi-Fi\nAlliance,\nEWC\n802.16\n802.20\n802.21\n802.22\nMBMA:\nWMAN\nMIH:\nWRAN\nMobile\nBMA:\nMedia\nCR:\nBroadband Broadband Indepen- Cognitive\nWireless\ndence\nRadio\nWireless\nAccess\nHandover\nAccess\nWiBro(16e)\nWiMedia,\nWiMax\nMBOA,\nDS-UWB,\nZigBee alliance,\n24",
+    "quiz": [
+     "원문 표에서 802.11 WLAN의 MAC 방식은?",
+     [
+      "CSMA/CA",
+      "CSMA/CD",
+      "Token Ring"
+     ],
+     "원문: 802.11 WLAN CSMA/CA. 802.3은 CSMA/CD."
+    ]
+   },
+   {
+    "page": 25,
+    "title": "MANET의 문제와 과제",
+    "explanation": "MANET의 과제는 다섯 가지입니다. MAC(제한된 대역폭·무선 범위, 브로드캐스트 특성), 라우팅(노드 이동과 고장으로 인한 잦은 토폴로지 변화나 분할), 저전력(제한된 배터리, 에너지 소비 ∝ 거리^n), 보안, QoS.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "MAC: Limited bandwidth, radio range / Broadcast nature.",
+      "Routing: Frequent topology change or partitioning due to node mobility and node failure.",
+      "Low power: Limited battery / Energy consumption ∝ distance^n.",
+      "Security.",
+      "QoS."
+     ],
+     "analogy": "움직이는 사람들끼리 무전기로 연락망을 만드는 일: 동시에 말하면 섞이고(MAC), 사람이 움직이면 연락 순서가 바뀌고(라우팅), 배터리가 닳고(저전력), 누구나 엿듣고(보안), 중요한 연락이 늦을 수 있습니다(QoS).",
+     "examples": [
+      {
+       "title": "문제 → 영역",
+       "code": "두 노드가 동시에 보내 충돌 → MAC\n노드가 이동해 경로 끊김 → Routing\n배터리 방전 → Low power\n도청 → Security\n영상이 끊김 → QoS",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "문제가 채널 접근이면 MAC, 경로면 Routing입니다.",
+      "배터리·거리는 Low power, 엿듣기는 Security, 품질 보장은 QoS입니다."
+     ],
+     "trap": [
+      "partitioning은 네트워크가 둘 이상으로 쪼개져 서로 닿지 않는 상태입니다(노드 이동·고장 때문)."
+     ],
+     "recap": "MANET 과제: MAC, Routing(잦은 토폴로지 변화·분할), Low power, Security, QoS.",
+     "source": "PDF 25쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 \"잦은 토폴로지 변화나 분할(partitioning)\"이 문제가 되는 영역은?",
+      [
+       "Routing",
+       "MAC",
+       "QoS"
+      ],
+      "원문: Routing — Frequent topology change or partitioning due to node mobility and node failure."
+     ],
+     [
+      "원문 과제 목록에 없는 것은?",
+      [
+       "IP 주소 고갈",
+       "MAC",
+       "Low power",
+       "Security"
+      ],
+      "원문 목록: MAC, Routing, Low power, Security, QoS."
+     ]
+    ],
+    "image": "pages/dc11-25.jpg",
+    "text": "Issues and Challenges\n MAC\n Limited bandwidth, radio range\n Broadcast nature\n Routing\n Frequent topology change or partitioning due to node\nmobility and node failure\n Low power\n Limited battery\n Energy consumption ∝ distancen\n Security\n QoS",
+    "quiz": [
+     "원문에서 \"잦은 토폴로지 변화나 분할(partitioning)\"이 문제가 되는 영역은?",
+     [
+      "Routing",
+      "MAC",
+      "QoS"
+     ],
+     "원문: Routing — Frequent topology change or partitioning due to node mobility and node failure."
+    ]
+   },
+   {
+    "page": 26,
+    "title": "MANET의 MAC",
+    "explanation": "MANET의 MAC은 CSMA/CA를 기반으로 합니다(802.11 DCF, PCF). 주제는 RTS·CTS를 쓰는 MACA 계열 해법, 숨은 단말/노출 단말 문제, 절전 프로토콜(전송 출력 조절, sleep 모드 동작, 제어 메시지 오버헤드 줄이기), 용량 증가(지향성 안테나)입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Based on CSMA/CA — 802.11 DCF, PCF.",
+      "MACA solutions using RTS, CTS.",
+      "Hidden terminal / Exposed terminal problem.",
+      "Power saving protocol: Transmission Power Adjustments, Sleep mode operation, Reducing control message overhead.",
+      "Capacity increase: Directional Antenna."
+     ],
+     "analogy": "무전기 채널 규칙(MAC)입니다. \"말해도 되나요?(RTS) – 네(CTS)\" 약속을 하고, 쓸데없이 크게 말하지 않고(출력 조절), 할 말 없으면 잠깐 끄고(sleep), 방향을 정해 말하기(지향성 안테나)도 합니다.",
+     "examples": [
+      {
+       "title": "주제 분류",
+       "code": "RTS/CTS → 숨은 노드 해결(27~28쪽)\n노출 노드 → 29~30쪽\n지향성 안테나 → 31쪽\n출력 조절·sleep → 절전",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "기본은 CSMA/CA(먼저 듣고, 충돌을 피함)입니다.",
+      "숨은 노드는 RTS/CTS로, 노출 노드는 MACA-P 등으로 다룹니다.",
+      "절전과 용량 증가 기법을 추가로 씁니다."
+     ],
+     "trap": [
+      "MANET MAC의 기반은 CSMA/CD가 아니라 CSMA/CA입니다(무선은 충돌 감지가 어렵기 때문 — 9주차)."
+     ],
+     "recap": "MANET MAC: CSMA/CA(802.11 DCF/PCF) + RTS/CTS(MACA) + 숨은/노출 단말 + 절전 + 지향성 안테나.",
+     "source": "PDF 26쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 MANET MAC의 기반이 되는 방식은?",
+      [
+       "CSMA/CA",
+       "CSMA/CD",
+       "TDMA"
+      ],
+      "원문: Based on CSMA/CA."
+     ],
+     [
+      "원문에서 용량 증가(Capacity increase) 방법으로 든 것은?",
+      [
+       "Directional Antenna",
+       "Sleep mode operation",
+       "Token passing"
+      ],
+      "원문: Capacity increase — Directional Antenna."
+     ],
+     [
+      "원문의 절전 프로토콜 항목이 아닌 것은?",
+      [
+       "전송 속도를 최대로 고정",
+       "Transmission Power Adjustments",
+       "Sleep mode operation",
+       "Reducing control message overhead"
+      ],
+      "원문 Power saving protocol의 세 항목입니다."
+     ]
+    ],
+    "image": "pages/dc11-26.jpg",
+    "text": "MAC\n Based on CSMA/CA\n 802.11 DCF, PCF\n MACA solutions using RTS, CTS\n Hidden terminal/Exposed terminal problem\n Power saving protocol\n Transmission Power Adjustments\n Sleep mode operation\n Reducing control message overhead\n Capacity increase\n Directional Antenna",
+    "quiz": [
+     "원문에서 MANET MAC의 기반이 되는 방식은?",
+     [
+      "CSMA/CA",
+      "CSMA/CD",
+      "TDMA"
+     ],
+     "원문: Based on CSMA/CA."
+    ]
+   },
+   {
+    "page": 27,
+    "title": "숨은 노드 문제",
+    "explanation": "A가 B에게 전송하는데, C는 A의 신호를 듣지 못합니다(A와 C는 서로 범위 밖). 그래서 C는 채널이 비었다고 판단해 B에게 전송하고, B에서 두 신호가 충돌합니다. A 입장에서 C가 \"숨어\" 있는 것입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "A transmits to B (C does not hear this).",
+      "C transmits to B.",
+      "B에서 Collision 발생.",
+      "원인: A와 C는 서로의 범위 밖이지만 둘 다 B의 범위 안."
+     ],
+     "analogy": "가운데 사람(B)에게 양쪽 끝 두 사람(A, C)이 동시에 말하는데, 두 사람은 서로 너무 멀어 상대가 말하는 걸 못 듣는 상황입니다.",
+     "examples": [
+      {
+       "title": "왜 CSMA로 못 막나?",
+       "code": "C가 보내기 전에 채널을 감지(carrier sense)\n→ A의 신호가 C까지 닿지 않음 → \"비어 있음\"으로 판단\n→ C 전송 → B에서 A·C 신호 충돌",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "감지는 송신자 위치에서, 충돌은 수신자 위치에서",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "A와 C가 서로 들을 수 있는지 확인합니다(못 들음).",
+      "둘 다 B에게 들리는지 확인합니다(들림).",
+      "둘이 동시에 보내면 B에서 충돌 → 숨은 노드 문제."
+     ],
+     "trap": [
+      "충돌은 송신자 A, C가 아니라 수신자 B에서 일어납니다."
+     ],
+     "recap": "숨은 노드: 서로 못 듣는 두 송신자가 같은 수신자에게 보내 수신자에서 충돌.",
+     "source": "PDF 27쪽"
+    },
+    "quizzes": [
+     [
+      "숨은 노드 문제에서 충돌이 일어나는 곳은?",
+      [
+       "수신자 B",
+       "송신자 A",
+       "송신자 C"
+      ],
+      "원문 그림: B에서 Collision."
+     ],
+     [
+      "숨은 노드 문제가 생기는 이유는?",
+      [
+       "A와 C가 서로의 신호를 듣지 못해서",
+       "B의 범위가 너무 좁아서",
+       "A와 C가 같은 주파수를 쓰지 않아서"
+      ],
+      "원문: C does not hear this."
+     ]
+    ],
+    "image": "pages/dc11-27.jpg",
+    "text": "Hidden Node Problems\nCollision\nA\nA transmits to B\n(C does not hear\nthis)\nB\nC\nC transmits to B",
+    "quiz": [
+     "숨은 노드 문제에서 충돌이 일어나는 곳은?",
+     [
+      "수신자 B",
+      "송신자 A",
+      "송신자 C"
+     ],
+     "원문 그림: B에서 Collision."
+    ]
+   },
+   {
+    "page": 28,
+    "title": "RTS–CTS로 숨은 노드 해결 (MACA)",
+    "explanation": "MACA(Medium Access Collision Avoidance)는 RTS–CTS 핸드셰이크로 숨은 노드 문제를 해결합니다. 1) A가 B에게 RTS(Request To Send)를 보냅니다. 2) B가 채널이 비었다는 CTS(Clear To Send)로 응답하고, A와 C 모두 이 브로드캐스트를 엿듣습니다. 3) A가 B에게 데이터를 보내고 C는 전송이 막힙니다. 4) B가 데이터 수신을 ACK로 확인합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "MACA: Medium Access Collision Avoidance.",
+      "(1) RTS: A → B (전송 요청).",
+      "(2) CTS: B → (A와 C 모두 엿들음) — \"채널이 비었음\".",
+      "(3) DATA: A → B. C는 CTS를 들었으므로 전송 보류(blocked).",
+      "(4) ACK: B → A."
+     ],
+     "analogy": "가운데 사람(B)이 \"지금부터 A 말 들을게요!\"(CTS)라고 크게 외치면, A의 말을 못 듣던 C도 B의 외침은 들으니 잠자코 기다립니다.",
+     "examples": [
+      {
+       "title": "누가 무엇을 듣나",
+       "code": "        A        B        C\nRTS     보냄     받음     (못 들음)\nCTS     받음     보냄     엿들음 → 대기\nDATA    보냄     받음     (조용)\nACK     받음     보냄",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "C는 CTS 덕분에 조용히 함",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "송신자가 RTS를 보냅니다.",
+      "수신자가 CTS를 브로드캐스트합니다.",
+      "CTS를 들은 다른 노드는 정해진 시간 동안 보내지 않습니다.",
+      "데이터 전송 후 ACK로 확인합니다."
+     ],
+     "trap": [
+      "C를 막는 것은 A의 RTS가 아니라 B의 CTS입니다. C는 A를 못 듣지만 B는 들을 수 있기 때문입니다."
+     ],
+     "recap": "MACA: RTS → CTS(주변 모두 엿들음) → DATA → ACK. 숨은 노드 C는 CTS를 듣고 대기.",
+     "source": "PDF 28쪽"
+    },
+    "quizzes": [
+     [
+      "RTS-CTS 핸드셰이크의 올바른 순서는?",
+      [
+       "RTS → CTS → DATA → ACK",
+       "CTS → RTS → ACK → DATA",
+       "DATA → RTS → CTS → ACK"
+      ],
+      "원문: (1) RTS (2) CTS (3) DATA (4) ACK."
+     ],
+     [
+      "숨은 노드 C가 전송을 멈추는 계기가 되는 메시지는?",
+      [
+       "B의 CTS",
+       "A의 RTS",
+       "B의 ACK"
+      ],
+      "원문: B replies CTS — Both A & C overhear the broadcast."
+     ],
+     [
+      "MACA의 풀이는?",
+      [
+       "Medium Access Collision Avoidance",
+       "Multiple Access Carrier Alert",
+       "Mobile Ad-hoc Channel Access"
+      ],
+      "원문 표기입니다."
+     ]
+    ],
+    "image": "pages/dc11-28.jpg",
+    "text": "Hidden Node Problems\nUsing an RTS-CTS handshake\nto resolve hidden node problems\nMACA (Medium Access\nCollision Avoidance)\nA\nB\nC\n1.\nA transmits request (RTS) to B\n2.\nB replies that the channel is Clear (CTS). Both A &\nC overhear the broadcast\n3.\nA sends its data to B. C is blocked from\ntransmitting.\n4.\nB acknowledges the data transfer\n(1) RTS\n(2) CTS\n(3) DATA\n(4) ACK",
+    "quiz": [
+     "RTS-CTS 핸드셰이크의 올바른 순서는?",
+     [
+      "RTS → CTS → DATA → ACK",
+      "CTS → RTS → ACK → DATA",
+      "DATA → RTS → CTS → ACK"
+     ],
+     "원문: (1) RTS (2) CTS (3) DATA (4) ACK."
+    ]
+   },
+   {
+    "page": 29,
+    "title": "노출 노드 문제",
+    "explanation": "노출 노드 문제는 숨은 노드의 반대입니다. 1) B가 A에게 전송 중입니다. 2) C가 이를 엿듣고 막힙니다. 3) C는 D에게 보내고 싶지만(D는 B의 범위 밖이라 실제로는 간섭이 없는데도) B 때문에 막힙니다. 원문 타이밍 그림에서 C는 B의 RTS를 엿들어 NAV(RTS overhearing)만큼, 다른 노드들은 CTS를 엿들어 NAV(CTS overhearing)만큼 전송을 미룹니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "1. B is transmitting to A.",
+      "2. C overhears this, and is blocked.",
+      "3. C wants to transmit to D, but is being blocked by B.",
+      "타이밍: B의 RTS → A의 CTS → B의 DATA → A의 ACK.",
+      "C: NAV (RTS overhearing) — RTS를 엿듣고 대기. others: NAV (CTS overhearing).",
+      "결과: 동시에 가능했던 C→D 전송이 불필요하게 막혀 채널 활용이 떨어짐."
+     ],
+     "analogy": "옆 테이블(B→A) 대화를 엿들은 C가 \"지금 말하면 방해되겠지\" 하고 자기 테이블 상대(D)에게도 말을 못 하는 상황입니다. 실제로 D 쪽은 시끄럽지 않은데도요.",
+     "examples": [
+      {
+       "title": "왜 불필요한 대기인가?",
+       "code": "C → D 전송이 영향을 주는 곳: D 주변\nB → A 전송을 받는 곳: A 주변\nA는 C의 범위 밖, D는 B의 범위 밖\n→ 둘이 동시에 보내도 A, D 어디서도 충돌 없음\n그런데 C는 B의 RTS를 들어서 NAV 동안 대기",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "공간 재사용 기회 손실",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "C가 누구의 전송을 엿듣는지 봅니다(B).",
+      "C의 수신자 D가 B의 간섭 범위 안인지 봅니다(아님).",
+      "그런데도 C가 막혔다면 노출 노드 문제입니다."
+     ],
+     "trap": [
+      "숨은 노드는 \"충돌이 생기는\" 문제, 노출 노드는 \"보내도 되는데 못 보내는\" 문제입니다.",
+      "NAV(Network Allocation Vector)는 엿들은 RTS/CTS가 알려 준 시간만큼 전송을 미루는 타이머입니다(교재 보충)."
+     ],
+     "recap": "노출 노드: 남의 전송(B→A)을 엿들은 C가 간섭 없는 자기 전송(C→D)까지 미루는 문제 → 효율 저하.",
+     "source": "PDF 29쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 노출 노드 문제의 상황은?",
+      [
+       "C가 D에게 보내고 싶지만 B의 전송 때문에 막힌다",
+       "A와 C의 신호가 B에서 충돌한다",
+       "D가 B의 CTS를 못 듣는다"
+      ],
+      "원문: C wants to transmit to D, but is being blocked by B."
+     ],
+     [
+      "원문 타이밍 그림에서 C가 대기하는 이유는?",
+      [
+       "B의 RTS를 엿들어서(NAV: RTS overhearing)",
+       "A의 ACK가 없어서",
+       "D가 RTS를 보내서"
+      ],
+      "그림: C — NAV (RTS overhearing)."
+     ],
+     [
+      "숨은 노드와 노출 노드의 차이로 알맞은 것은?",
+      [
+       "숨은 노드는 충돌을, 노출 노드는 불필요한 전송 보류를 일으킨다",
+       "둘 다 충돌을 일으킨다",
+       "둘 다 RTS/CTS로 완전히 해결된다"
+      ],
+      "노출 노드는 효율 문제입니다."
+     ]
+    ],
+    "image": "pages/dc11-29.jpg",
+    "text": "Exposed Node Problems\n1. B is transmitting to A\nA\nB\nC\nD2. C overhears this, and is blocked\n3. C wants to transmit to D,\nbut is being blocked by B\n(1) RTS\nB\n(2) CTS\nA\n(3) DATA\nC\n(4) ACK\nCTS_overhear\nothers\nRTS_overhear\nDATA\nRTS\nCTS\nACK\nNAV (RTS overhearing)\nNAV (CTS overhearing)",
+    "quiz": [
+     "원문에서 노출 노드 문제의 상황은?",
+     [
+      "C가 D에게 보내고 싶지만 B의 전송 때문에 막힌다",
+      "A와 C의 신호가 B에서 충돌한다",
+      "D가 B의 CTS를 못 듣는다"
+     ],
+     "원문: C wants to transmit to D, but is being blocked by B."
+    ]
+   },
+   {
+    "page": 30,
+    "title": "노출 노드 해법: MACA-P",
+    "explanation": "MACA-P는 노출 노드 문제의 해법입니다. 원문 그림에서 B→A와 C→D가 동시에 진행됩니다. B가 RTS, A가 CTS를 보낸 뒤 C도 RTS, D도 CTS를 보내고, 두 쌍의 DATA 구간(T_data)과 ACK 구간(T_ack)을 시간에 맞춰 정렬해 같은 시각에 DATA를 보내고 같은 시각에 ACK를 받습니다. 그래서 서로의 ACK 수신을 방해하지 않으면서 두 전송이 병렬로 일어납니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "MACA-P: 노출 노드를 위한 MACA 변형.",
+      "타이밍: B RTS → A CTS → C RTS → D CTS → (같은 시각) B DATA, C DATA → (같은 시각) A ACK, D ACK.",
+      "T_data, T_ack 구간을 맞춰 두 쌍이 동시에 데이터를 보내고 동시에 ACK를 받음.",
+      "결과: 노출 노드였던 C도 D에게 전송 가능 → 동시 전송으로 용량 증가."
+     ],
+     "analogy": "두 테이블이 \"우리 말할 시간 맞추고, 대답 들을 시간도 맞추자\"라고 약속하면, 서로 방해하지 않고 동시에 대화할 수 있습니다.",
+     "examples": [
+      {
+       "title": "왜 정렬이 필요한가?",
+       "code": "C의 DATA가 A의 ACK 시간과 겹치면? → A 근처에서 ACK가 방해받을 수 있음\nMACA-P: DATA는 T_data 구간에 함께, ACK는 T_ack 구간에 함께\n→ 데이터끼리, ACK끼리 시간이 겹쳐 서로의 수신을 방해하지 않음",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "정렬 이유는 그림을 해석한 보충 설명",
+       "error": false
+      }
+     ],
+     "steps": [
+      "첫 쌍(B→A)이 RTS/CTS를 교환합니다.",
+      "노출 노드 C도 D와 RTS/CTS를 교환합니다.",
+      "두 쌍이 T_data에 동시에 DATA, T_ack에 동시에 ACK."
+     ],
+     "trap": [
+      "MACA-P에서도 RTS/CTS 교환은 그대로 합니다. 달라지는 점은 두 쌍의 DATA와 ACK 시점을 맞춘다는 것입니다(그림의 시간축 기준)."
+     ],
+     "recap": "MACA-P: 두 쌍의 DATA·ACK 구간을 맞춰 노출 노드도 동시에 전송 → 채널 재사용.",
+     "source": "PDF 30쪽"
+    },
+    "quizzes": [
+     [
+      "MACA-P가 해결하려는 문제는?",
+      [
+       "노출 노드 문제",
+       "숨은 노드 문제",
+       "IP 주소 부족"
+      ],
+      "원문 제목: Exposed Node Problems — MACA-P."
+     ],
+     [
+      "MACA-P 그림에서 두 쌍의 ACK는 언제 오는가?",
+      [
+       "T_ack 구간에 같은 시각",
+       "서로 다른 시각에 번갈아",
+       "DATA보다 먼저"
+      ],
+      "그림: 두 쌍의 ACK가 같은 T_ack 구간에 정렬됩니다."
+     ]
+    ],
+    "image": "pages/dc11-30.jpg",
+    "text": "Exposed Node Problems\nMACA-P\nA\nB\nC\nD\nTack\nTdata\nB\nA\nC\nD\nDATA\nRTS\nCTS\nACK\nDATA\nRTS\nCTS\nACK",
+    "quiz": [
+     "MACA-P가 해결하려는 문제는?",
+     [
+      "노출 노드 문제",
+      "숨은 노드 문제",
+      "IP 주소 부족"
+     ],
+     "원문 제목: Exposed Node Problems — MACA-P."
+    ]
+   },
+   {
+    "page": 31,
+    "title": "지향성 안테나",
+    "explanation": "지향성 안테나(Directional Antenna)는 전파를 특정 방향으로만 보냅니다. 원문 그림 왼쪽은 A→B와 C→D가 서로 다른 방향 빔으로 동시에 전송해 채널 용량을 늘리고 숨은 노드 문제를 막는 모습(Expand channel capacity and Prevent hidden node problem)이고, 오른쪽은 노출 노드 문제를 피하는 모습(원문 표기 \"A void exposed node problem\" → Avoid)입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "전파를 특정 방향(빔)으로만 보냄.",
+      "왼쪽 그림: 채널 용량 확대 + 숨은 노드 문제 예방.",
+      "오른쪽 그림: 노출 노드 문제 회피.",
+      "26쪽의 \"Capacity increase: Directional Antenna\"와 연결."
+     ],
+     "analogy": "확성기를 사방에 틀지 않고 듣는 사람 쪽으로만 향하게 하면, 다른 방향의 대화를 방해하지 않습니다.",
+     "examples": [
+      {
+       "title": "전방향 vs 지향성",
+       "code": "전방향(omni): A의 신호가 원 전체에 퍼짐 → 주변 모든 노드가 영향(대기 또는 충돌)\n지향성: A의 빔이 B 쪽으로만 → 다른 방향의 C, D는 동시에 전송 가능",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "전방향 안테나에서 생기는 간섭 범위를 떠올립니다.",
+      "빔을 수신자 방향으로 좁히면 간섭 범위가 줄어듭니다.",
+      "그만큼 동시 전송이 늘어 용량이 커집니다."
+     ],
+     "trap": [
+      "원문 \"A void exposed node problem\"은 \"Avoid exposed node problem\"의 띄어쓰기 오류로 보입니다."
+     ],
+     "recap": "지향성 안테나: 빔을 좁혀 용량 확대, 숨은 노드 예방, 노출 노드 회피.",
+     "source": "PDF 31쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 지향성 안테나의 효과로 든 것이 아닌 것은?",
+      [
+       "배터리 소모를 0으로 만든다",
+       "채널 용량 확대",
+       "숨은 노드 문제 예방",
+       "노출 노드 문제 회피"
+      ],
+      "원문: Expand channel capacity, Prevent hidden node problem, Avoid exposed node problem."
+     ],
+     [
+      "지향성 안테나가 동시 전송을 늘릴 수 있는 이유는?",
+      [
+       "전파를 특정 방향으로만 보내 간섭 범위가 줄어서",
+       "주파수를 더 많이 써서",
+       "전송 출력을 키워서"
+      ],
+      "빔을 좁혀 다른 방향 노드에 영향을 덜 줍니다."
+     ]
+    ],
+    "review": {
+     "original": "A void exposed node problem",
+     "checked": "\"Avoid exposed node problem\"(노출 노드 문제 회피)의 띄어쓰기 오류로 보입니다.",
+     "label": "원문 표기 확인",
+     "ask": "필요하면 강의에서 확인하세요."
+    },
+    "image": "pages/dc11-31.jpg",
+    "text": "Directional Antenna\nD\nE\nA\nB\nC\nExpand channel capacity and\nPrevent hidden node problem\nD\nA\nB\nC\nA void exposed node problem",
+    "quiz": [
+     "원문에서 지향성 안테나의 효과로 든 것이 아닌 것은?",
+     [
+      "배터리 소모를 0으로 만든다",
+      "채널 용량 확대",
+      "숨은 노드 문제 예방",
+      "노출 노드 문제 회피"
+     ],
+     "원문: Expand channel capacity, Prevent hidden node problem, Avoid exposed node problem."
+    ]
+   },
+   {
+    "page": 32,
+    "title": "MANET 라우팅: Proactive vs Reactive",
+    "explanation": "Proactive(table-driven) 프로토콜은 지연이 낮지만 오버헤드가 큽니다. distance vector·link state 프로토콜이 주기적·빈번한 라우팅 광고를 보냅니다. 예: OLSR(Optimized Link State Protocol, RFC 3626), TBRPF(Topology Broadcast Based on Reverse-Path Forwarding, RFC 3684). Reactive(on-demand) 프로토콜은 지연이 크지만 오버헤드가 작습니다. 주기적 갱신을 없애 전력과 대역폭을 아낍니다. 예: AODV(Ad-hoc On Demand Distance Vector, RFC 3561), DSR(Dynamic Source Routing).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Proactive(Table-driven): Lower latency, higher overhead — 주기적 routing advertisement.",
+      "Proactive 예: OLSR [RFC 3626], TBRPF [RFC 3684].",
+      "Reactive(On-demand): Higher latency, lower overhead — 주기적 갱신 제거로 전력·대역폭 절약.",
+      "Reactive 예: AODV [RFC 3561], DSR."
+     ],
+     "analogy": "Proactive는 늘 최신 지도를 들고 다니는 택시(바로 출발, 지도 갱신 비용 큼), Reactive는 손님이 오면 그때 길을 묻는 택시(출발이 늦지만 평소 비용 적음)입니다.",
+     "examples": [
+      {
+       "title": "상황별 선택",
+       "code": "노드가 자주 통신하고 지연이 중요 → Proactive (OLSR)\n통신이 가끔이고 배터리가 중요 → Reactive (AODV, DSR)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "선택 예는 원문의 장단점을 적용한 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "미리 경로표를 유지하는지(Proactive), 필요할 때 찾는지(Reactive) 구분합니다.",
+      "지연(latency)과 오버헤드의 교환 관계를 비교합니다.",
+      "프로토콜 이름을 분류에 맞춥니다."
+     ],
+     "trap": [
+      "Reactive가 \"지연은 높고 오버헤드는 낮다\"입니다. 둘의 장단점을 반대로 외우지 마세요."
+     ],
+     "recap": "Proactive(OLSR, TBRPF): 지연↓ 오버헤드↑ / Reactive(AODV, DSR): 지연↑ 오버헤드↓, 전력·대역폭 절약.",
+     "source": "PDF 32쪽"
+    },
+    "quizzes": [
+     [
+      "Reactive(on-demand) 라우팅의 특징은?",
+      [
+       "지연은 높고 오버헤드는 낮다",
+       "지연은 낮고 오버헤드는 높다",
+       "지연과 오버헤드 모두 낮다"
+      ],
+      "원문: Reactive protocols — Higher latency and lower overhead."
+     ],
+     [
+      "Proactive 프로토콜의 예는?",
+      [
+       "OLSR",
+       "AODV",
+       "DSR"
+      ],
+      "원문: OLSR [RFC 3626], TBRPF [RFC 3684]."
+     ],
+     [
+      "AODV의 풀이는?",
+      [
+       "Ad-hoc On Demand Distance Vector",
+       "Adaptive Optimized Data Vector",
+       "Ad-hoc Optimized Direct Vector"
+      ],
+      "원문: Ad-hoc On Demand Distance Vector (AODV) [RFC 3561]."
+     ]
+    ],
+    "image": "pages/dc11-32.jpg",
+    "text": "Routing Protocol\n Proactive Protocols (Table-driven)\n Lower latency and higher overhead\n Distance vector/link state protocols send periodic or\nfrequent routing advertisement\n Optimized Link State Protocol (OLSR) [RFC 3626]\n Topology Broadcast Based on Reverse-Path Forwarding\n(TBRPF) [RFC 3684]\n Reactive protocols (On-demand)\n Higher latency and lower overhead\n Eliminate periodic updates – saves power and bandwidth\n Ad-hoc On Demand Distance Vector (AODV)[RFC 3561]\n Dynamic Source Routing (DSR)",
+    "quiz": [
+     "Reactive(on-demand) 라우팅의 특징은?",
+     [
+      "지연은 높고 오버헤드는 낮다",
+      "지연은 낮고 오버헤드는 높다",
+      "지연과 오버헤드 모두 낮다"
+     ],
+     "원문: Reactive protocols — Higher latency and lower overhead."
+    ]
+   },
+   {
+    "page": 33,
+    "title": "하이브리드 라우팅: ZRP",
+    "explanation": "하이브리드 프로토콜은 두 방식을 섞습니다. 응용 지향 라우팅(Application oriented routing)과 ZRP(Zone Routing Protocol)가 예이며, ZRP는 영역 안(Intra Zone)에서는 Proactive, 영역 사이(Inter Zone)에서는 Reactive로 동작합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Hybrid protocols: Application oriented routing, Zone Routing Protocols (ZRP).",
+      "ZRP — Intra Zone: Proactive.",
+      "ZRP — Inter Zone: Reactive.",
+      "그림: 한 노드 S 주변의 zone(원) 안 노드들과, 여러 zone이 겹친 구조."
+     ],
+     "analogy": "우리 동네 길은 미리 다 외워 두고(Proactive), 다른 동네로 갈 때만 그때그때 물어보는(Reactive) 방식입니다.",
+     "examples": [
+      {
+       "title": "ZRP 동작",
+       "code": "목적지가 내 zone 안 → 미리 가진 표로 바로 전송 (Proactive)\n목적지가 zone 밖 → 경계 노드들에게 질의해 경로 탐색 (Reactive)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "목적지가 zone 안인지 확인합니다.",
+      "안이면 proactive 표를 씁니다.",
+      "밖이면 reactive로 경로를 찾습니다."
+     ],
+     "trap": [
+      "ZRP에서 Intra는 안쪽(Proactive), Inter는 사이(Reactive)입니다. 반대로 외우지 마세요."
+     ],
+     "recap": "Hybrid(ZRP): Intra Zone = Proactive, Inter Zone = Reactive.",
+     "source": "PDF 33쪽"
+    },
+    "quizzes": [
+     [
+      "ZRP에서 Intra Zone 라우팅 방식은?",
+      [
+       "Proactive",
+       "Reactive",
+       "Flooding only"
+      ],
+      "원문: Intra Zone : Proactive."
+     ],
+     [
+      "ZRP에서 Inter Zone 라우팅 방식은?",
+      [
+       "Reactive",
+       "Proactive",
+       "Static"
+      ],
+      "원문: Inter Zone : Reactive."
+     ]
+    ],
+    "image": "pages/dc11-33.jpg",
+    "text": "Routing\n Hybrid protocols\n Application oriented routing\n Zone Routing Protocols (ZRP)\n Intra Zone : Proactive\n Inter Zone : Reactive\nL\nK\nC\nG\nB\ns\ns\nD\nE\nH\ns\nM\ns\nA\nF\nIntra Zone\ns\ns\ns\ns\ns\nI\nInter Zone\ns",
+    "quiz": [
+     "ZRP에서 Intra Zone 라우팅 방식은?",
+     [
+      "Proactive",
+      "Reactive",
+      "Flooding only"
+     ],
+     "원문: Intra Zone : Proactive."
+    ]
+   },
+   {
+    "page": 34,
+    "title": "그 밖의 MANET 라우팅",
+    "explanation": "위치 기반 라우팅(Location based routing)은 GPS 위치 정보와 타이머 동기화를 씁니다(예: LAR, DREAM, Geocast). 에너지 인지 라우팅(Energy-aware routing)은 최단 경로만이 아니라 MANET의 트래픽 균형을 고려합니다. 계층 라우팅(Hierarchical routing)은 클러스터 기반 라우팅으로 cluster head, VBS를 씁니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Location based routing: GPS location info. and timer sync. — LAR, DREAM, Geocast.",
+      "Energy-aware routing: Not just shortest path — Traffic balancing in MANET.",
+      "Hierarchical routing: Cluster-based routing — Cluster head, VBS."
+     ],
+     "analogy": "위치 기반은 내비게이션 좌표로 방향을 정하는 것, 에너지 인지는 지친 사람에게 짐을 덜 맡기는 것, 계층 라우팅은 반장(cluster head)을 통해 반 단위로 연락하는 것입니다.",
+     "examples": [
+      {
+       "title": "같은 목적지, 다른 기준",
+       "code": "최단 경로: 항상 노드 X를 거침 → X의 배터리가 먼저 바닥\n에너지 인지: X 대신 다른 노드로 분산 → 네트워크 수명 연장",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "에너지 인지 라우팅의 의미를 풀어 쓴 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "위치 정보를 쓰면 위치 기반입니다.",
+      "배터리·트래픽 균형을 고려하면 에너지 인지입니다.",
+      "노드를 무리로 묶어 대표가 중계하면 계층 라우팅입니다."
+     ],
+     "trap": [
+      "에너지 인지 라우팅은 최단 경로를 버리는 것이 아니라 \"최단 경로만\" 보지 않는다는 뜻입니다."
+     ],
+     "recap": "기타 라우팅: 위치 기반(GPS; LAR, DREAM, Geocast), 에너지 인지(트래픽 균형), 계층(클러스터, cluster head).",
+     "source": "PDF 34쪽"
+    },
+    "quizzes": [
+     [
+      "GPS 위치 정보를 쓰는 라우팅의 예로 원문이 든 것은?",
+      [
+       "LAR, DREAM, Geocast",
+       "OLSR, TBRPF",
+       "AODV, DSR"
+      ],
+      "원문: Location based routing — LAR, DREAM, Geocast."
+     ],
+     [
+      "클러스터 기반 라우팅에서 무리를 대표하는 노드는?",
+      [
+       "Cluster head",
+       "Root DNS",
+       "Gateway router"
+      ],
+      "원문: Cluster-based routing — Cluster head, VBS."
+     ]
+    ],
+    "image": "pages/dc11-34.jpg",
+    "text": "Routing\n Location based routing\n Using GPS location info. and timer sync.\n LAR, DREAM, Geocast\n Energy-aware routing\n Not just shortest path\n Traffic balancing in MANET\n Hierarchical routing\n Cluster-based routing\n Cluster head, VBS",
+    "quiz": [
+     "GPS 위치 정보를 쓰는 라우팅의 예로 원문이 든 것은?",
+     [
+      "LAR, DREAM, Geocast",
+      "OLSR, TBRPF",
+      "AODV, DSR"
+     ],
+     "원문: Location based routing — LAR, DREAM, Geocast."
+    ]
+   },
+   {
+    "page": 35,
+    "title": "MANET에서의 재경로 설정(Rerouting)",
+    "explanation": "MANET에서 경로를 다시 잡는 일은 어렵습니다. 고정 인프라가 없고, 여유 대역폭과 자원이 제한되며, 환경이 이질적이고(heterogeneous), 토폴로지가 자주 바뀌며, 기존 연구와 통계 데이터가 부족하기 때문입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "No fixed infrastructure.",
+      "Limited spare bandwidth and resources.",
+      "Heterogeneous environments.",
+      "Frequent topology changes.",
+      "Lack of existing works and statistic data."
+     ],
+     "analogy": "도로 공사 중 우회로를 찾아야 하는데, 지도도 없고(인프라 없음), 우회 도로는 좁고(자원 제한), 차종도 제각각이고(이질적), 길이 계속 바뀌는(토폴로지 변화) 상황입니다.",
+     "examples": [
+      {
+       "title": "어려움 분류",
+       "code": "구조적: 인프라 없음, 토폴로지 변화\n자원: 대역폭·자원 부족\n환경: 이질적 기기·망\n연구: 기존 연구·통계 데이터 부족",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "경로가 끊기는 원인(이동·고장)을 확인합니다.",
+      "새 경로를 찾을 자원과 정보가 충분한지 봅니다.",
+      "원문 다섯 가지 어려움에 대응시킵니다."
+     ],
+     "trap": [
+      "\"Lack of existing works\"는 이 분야의 기존 연구(works)가 부족하다는 뜻입니다."
+     ],
+     "recap": "MANET rerouting 어려움: 인프라 없음, 여유 자원 부족, 이질적 환경, 잦은 토폴로지 변화, 연구·통계 부족.",
+     "source": "PDF 35쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 MANET rerouting의 어려움으로 든 것이 아닌 것은?",
+      [
+       "고정 인프라가 너무 많음",
+       "Limited spare bandwidth and resources",
+       "Heterogeneous environments",
+       "Frequent topology changes"
+      ],
+      "원문: No fixed infrastructure(인프라가 없음)."
+     ],
+     [
+      "\"Heterogeneous environments\"의 뜻은?",
+      [
+       "서로 다른 종류의 기기·망이 섞인 환경",
+       "모든 노드가 같은 환경",
+       "유선만 있는 환경"
+      ],
+      "heterogeneous = 이질적인."
+     ]
+    ],
+    "image": "pages/dc11-35.jpg",
+    "text": "Routing\n Rerouting in MANET\n No fixed infrastructure\n Limited spare bandwidth and resources\n Heterogeneous environments\n Frequent topology changes\n Lack of existing works and statistic data",
+    "quiz": [
+     "원문에서 MANET rerouting의 어려움으로 든 것이 아닌 것은?",
+     [
+      "고정 인프라가 너무 많음",
+      "Limited spare bandwidth and resources",
+      "Heterogeneous environments",
+      "Frequent topology changes"
+     ],
+     "원문: No fixed infrastructure(인프라가 없음)."
+    ]
+   },
+   {
+    "page": 36,
+    "title": "그 밖의 과제",
+    "explanation": "원문은 MANET의 남은 과제로 저전력(Low power), 보안(Security), QoS, 응용(Application)을 들고 \"다음 10년의 킬러 애플리케이션은 무엇인가?\"라고 묻습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Low power.",
+      "Security.",
+      "QoS.",
+      "Application — What is the killer application in the next decade?"
+     ],
+     "analogy": "기술이 준비돼도 사람들이 꼭 쓰고 싶어 하는 \"결정적 앱\"이 있어야 널리 퍼집니다.",
+     "examples": [
+      {
+       "title": "질문 정리",
+       "code": "기술 과제: 전력, 보안, QoS\n시장 과제: 킬러 애플리케이션",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "분류는 정리용 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "기술적 과제 세 가지를 기억합니다.",
+      "응용(킬러 앱) 질문을 기억합니다."
+     ],
+     "trap": [
+      "원문은 질문만 던지고 답을 정하지 않습니다."
+     ],
+     "recap": "남은 과제: 저전력, 보안, QoS, 그리고 킬러 애플리케이션.",
+     "source": "PDF 36쪽"
+    },
+    "quizzes": [
+     [
+      "원문 \"Etc.\" 쪽에서 던진 질문은?",
+      [
+       "What is the killer application in the next decade?",
+       "How many IP addresses remain?",
+       "Who invented Bluetooth?"
+      ],
+      "원문 Application 항목의 질문입니다."
+     ],
+     [
+      "원문 \"Etc.\" 쪽 목록에 없는 것은?",
+      [
+       "Fragmentation",
+       "Low power",
+       "Security",
+       "QoS"
+      ],
+      "원문: Low power, Security, QoS, Application."
+     ]
+    ],
+    "image": "pages/dc11-36.jpg",
+    "text": "Etc.\n Low power\n Security\n QoS\n Application\n What is the killer application in the next decade?",
+    "quiz": [
+     "원문 \"Etc.\" 쪽에서 던진 질문은?",
+     [
+      "What is the killer application in the next decade?",
+      "How many IP addresses remain?",
+      "Who invented Bluetooth?"
+     ],
+     "원문 Application 항목의 질문입니다."
+    ]
+   },
+   {
+    "page": 37,
+    "title": "새로운 미디어 환경",
+    "explanation": "원문은 새 미디어 환경을 정리합니다. 많은 미디어가 공존하고(다양한 기기, 종이·TV·인터넷 등, 영상·음성·이미지·텍스트), 정보 교환이 빠르고 즉각적이며(언제 어디서나, 무선으로 직접, 같은 정보의 방송), 부작용도 있습니다(세밀한 관찰·고려 부족, 성급한 대중적 의사결정, 전문성 없는 정보 범람).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Lots of media co-exist: Various types of devices / Paper, TV, Internet + … / Video, Audio, Image, Text.",
+      "Fast and immediate information exchange: Anytime, Anywhere / Directly via wireless communications / Broadcasting of identical information.",
+      "부작용: Lack of detailed observation or consideration / Hasty popularized decision making / Information flooding without professionalism."
+     ],
+     "analogy": "무선 덕분에 누구나 언제 어디서나 정보를 주고받지만, 그만큼 확인 안 된 정보가 빠르게 퍼질 수도 있습니다.",
+     "examples": [
+      {
+       "title": "장점과 부작용",
+       "code": "장점: 언제 어디서나, 무선으로 직접, 빠른 정보 교환\n부작용: 성급한 대중적 결정, 전문성 없는 정보 범람",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "미디어 공존(기기·형식)을 정리합니다.",
+      "빠른 정보 교환의 특징을 정리합니다.",
+      "원문이 지적한 부작용을 정리합니다."
+     ],
+     "trap": [
+      "원문은 기술의 장점만이 아니라 정보 범람(Information flooding) 같은 사회적 부작용도 함께 제시합니다."
+     ],
+     "recap": "새 미디어 환경: 다양한 미디어 공존 + 언제 어디서나 빠른 무선 정보 교환 + 정보 범람·성급한 결정의 부작용.",
+     "source": "PDF 37쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 새 미디어 환경의 부작용으로 든 것은?",
+      [
+       "Information flooding without professionalism",
+       "Limited battery",
+       "Hidden node problem"
+      ],
+      "원문: Information flooding — Without professionalism."
+     ],
+     [
+      "원문의 \"Fast and immediate information exchange\" 항목이 아닌 것은?",
+      [
+       "Paper only",
+       "Anytime, Anywhere",
+       "Directly via wireless communications",
+       "Broadcasting of identical information"
+      ],
+      "\"Paper\"는 공존하는 미디어 예로 나옵니다."
+     ]
+    ],
+    "image": "pages/dc11-37.jpg",
+    "text": "New Media Environment\n Lots of media co-exist\n Various types of devices\n Paper, TV, Internet, + …\n Video, Audio, Image, Text\n Fast and immediate information exchange\n Anytime, Anywhere\n Directly via wireless communications\n Broadcasting of identical information\n Lack of detailed observation or consideration\n Hasty popularized decision making\n Information flooding\n Without professionalism\n37",
+    "quiz": [
+     "원문에서 새 미디어 환경의 부작용으로 든 것은?",
+     [
+      "Information flooding without professionalism",
+      "Limited battery",
+      "Hidden node problem"
+     ],
+     "원문: Information flooding — Without professionalism."
+    ]
+   }
+  ]
  }
 ]);
