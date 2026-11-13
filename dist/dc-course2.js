@@ -7867,5 +7867,7222 @@ window.COURSE_CHAPTERS=(window.COURSE_CHAPTERS||[]).concat([
     ]
    }
   ]
+ },
+ {
+  "id": "dc12",
+  "course": "data-communication",
+  "title": "12주차 · 2장 애플리케이션 계층",
+  "url": "original/DC-12-application-layer.pdf",
+  "startPage": 3,
+  "finalRange": "전체",
+  "quizVersion": "v2",
+  "imageRatio": "4/3",
+  "pages": [
+   {
+    "page": 1,
+    "title": "2장 · 표지",
+    "explanation": "2장 애플리케이션 계층 표지입니다. Kurose·Ross 「Computer Networking: A Top-Down Approach」 7판 슬라이드 한국어판이며 슬라이드 사용 안내 문구가 함께 있습니다. 퀴즈는 없습니다.",
+    "kind": "structure",
+    "role": "표지",
+    "image": "pages/dc12-01.jpg",
+    "text": "Chapter 2\n애플리케이션 계층\nA note on the use of these Powerpoint slides:\nWe’re making these slides freely available to all (faculty, students, readers).\nThey’re in PowerPoint form so you see the animations; and can add, modify,\nand delete slides (including this one) and slide content to suit your needs.\nThey obviously represent a lot of work on our part. In return for use, we only\nask the following:\n If you use these slides (e.g., in a class) that you mention their source\n(after all, we’d like people to use our book!)\n If you post any slides on a www site, that you note that they are adapted\nfrom (or perhaps identical to) our slides, and note our copyright of this\nmaterial.\nThanks and enjoy! JFK/KWR\nAll material copyright 1996-2016\nJ.F Kurose and K.W. Ross, All Rights Reserved\nComputer\nNetworking: A Top\nDown Approach\n7th Edition, Global Edition\nJim Kurose, Keith Ross\nPearson\nApril 2016",
+    "quiz": null
+   },
+   {
+    "page": 2,
+    "title": "2장 개요",
+    "explanation": "2장 차례: 2.1 네트워크 애플리케이션의 원리, 2.2 웹과 HTTP, 2.3 전자메일(SMTP, POP3, IMAP), 2.4 DNS, 2.5 P2P 애플리케이션, 2.6 비디오 스트리밍과 콘텐츠 분배 네트워크, 2.7 UDP·TCP 소켓 프로그래밍.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-02.jpg",
+    "text": "Chapter 2: 개요\n2.1 네트워크\n애플리케이션의 원리\n2.2 Web and HTTP\n2.3 electronic mail\n• SMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 video streaming\nand content\ndistribution\nnetworks\n2.7 socket\nprogramming with\nUDP and TCP",
+    "quiz": null
+   },
+   {
+    "page": 3,
+    "title": "2장의 목표",
+    "explanation": "2장의 목표는 애플리케이션 프로토콜의 개념과 구현을 이해하는 것입니다. 트랜스포트 계층 서비스 모델, client-server 개념, peer-to-peer 개념, 콘텐츠 분배 네트워크를 배우고, 많이 쓰이는 애플리케이션 계층 프로토콜(HTTP, FTP, SMTP/POP3/IMAP, DNS)을 살펴보며, socket API로 응용 프로그램을 작성합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "개념·구현: 트랜스포트 계층 서비스 모델, client-server, peer-to-peer, 콘텐츠 분배 네트워크.",
+      "많이 쓰이는 프로토콜: HTTP, FTP, SMTP / POP3 / IMAP, DNS.",
+      "응용 프로그램 작성: socket API."
+     ],
+     "analogy": "앞 장들이 도로(네트워크·링크 계층)를 배웠다면, 이 장은 그 도로 위를 달리는 서비스(웹, 메일, 이름 찾기)와 그 서비스를 직접 만드는 법(소켓)을 배웁니다.",
+     "examples": [
+      {
+       "title": "이 장의 지도",
+       "code": "원리(2.1) → 웹 HTTP(2.2) → 메일(2.3) → DNS(2.4) → P2P(2.5) → 스트리밍·CDN(2.6) → 소켓(2.7)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "구조(client-server/P2P)를 먼저 이해합니다.",
+      "대표 프로토콜을 하나씩 봅니다.",
+      "마지막에 소켓으로 직접 만들어 봅니다."
+     ],
+     "trap": [
+      "이 장은 4장(네트워크 계층)보다 위 계층 이야기입니다. 애플리케이션은 트랜스포트 계층(TCP/UDP)의 서비스를 이용합니다."
+     ],
+     "recap": "2장: 애플리케이션 원리(구조, 트랜스포트 서비스) + HTTP·메일·DNS·P2P·CDN + 소켓 API.",
+     "source": "PDF 3쪽"
+    },
+    "quizzes": [
+     [
+      "원문 2장 목표에서 \"많이 사용되는 애플리케이션 계층 프로토콜\"에 없는 것은?",
+      [
+       "IP",
+       "HTTP",
+       "SMTP",
+       "DNS"
+      ],
+      "IP는 네트워크 계층 프로토콜입니다."
+     ],
+     [
+      "원문에서 응용 프로그램 작성에 쓰는 API는?",
+      [
+       "socket API",
+       "OpenFlow API",
+       "DHCP API"
+      ],
+      "원문: 응용 프로그램 작성 — socket API."
+     ]
+    ],
+    "image": "pages/dc12-03.jpg",
+    "text": "Chapter 2: application layer\n목표 :\n 애플리케이션\n프로토콜의 개념 및\n구현 측면\n• 트랜스포트 계층\n서비스 모델\n• client-server 개념\n• peer-to-peer 개념\n• 컨텐츠 분배\n네트워크\n 많이 사용되는\n애플리케이션 계층\n프로토콜을 살펴보자\n•\n•\n•\n•\nHTTP\nFTP\nSMTP / POP3 / IMAP\nDNS\n 응용 프로그램 작성\n• socket API",
+    "quiz": [
+     "원문 2장 목표에서 \"많이 사용되는 애플리케이션 계층 프로토콜\"에 없는 것은?",
+     [
+      "IP",
+      "HTTP",
+      "SMTP",
+      "DNS"
+     ],
+     "IP는 네트워크 계층 프로토콜입니다."
+    ]
+   },
+   {
+    "page": 4,
+    "title": "네트워크 응용의 예",
+    "explanation": "네트워크 응용의 예로 전자메일, 웹, 문자 메시징, 원격 login, P2P 파일 공유, 네트워크 게임, 비디오 스트리밍(YouTube, Netflix), voice over IP(예: Skype), 실시간 화상회의, SNS, 검색 등이 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "전자메일, 웹, 문자 메시징, 원격 login, P2P 파일 공유.",
+      "네트워크 게임, 비디오 스트리밍(YouTube, Netflix), VoIP(Skype).",
+      "실시간 화상회의, SNS, 검색 등."
+     ],
+     "analogy": "인터넷으로 하는 거의 모든 일이 \"애플리케이션\"입니다. 각각 필요로 하는 네트워크 성질(신뢰성, 지연, 속도)이 다릅니다(13~14쪽).",
+     "examples": [
+      {
+       "title": "응용 → 이 장의 절",
+       "code": "웹 → 2.2 HTTP\n전자메일 → 2.3 SMTP/POP3/IMAP\nP2P 파일 공유 → 2.5\n비디오 스트리밍(YouTube, Netflix) → 2.6",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "응용이 무엇을 주고받는지 생각합니다.",
+      "이 장에서 다루는 절과 연결합니다."
+     ],
+     "trap": [
+      "Skype 같은 VoIP도 애플리케이션입니다. 다만 프로토콜이 공개되지 않은 비개방형일 수 있습니다(12쪽)."
+     ],
+     "recap": "네트워크 응용: 메일, 웹, 메시징, 원격 로그인, P2P, 게임, 스트리밍, VoIP, 화상회의, SNS, 검색.",
+     "source": "PDF 4쪽"
+    },
+    "quizzes": [
+     [
+      "원문의 네트워크 응용 예에서 비디오 스트리밍의 예로 든 것은?",
+      [
+       "YouTube, Netflix",
+       "Skype",
+       "SMTP"
+      ],
+      "원문: 비디오 스트리밍(YouTube, Netflix)."
+     ],
+     [
+      "원문에서 voice over IP의 예로 든 것은?",
+      [
+       "Skype",
+       "Netflix",
+       "BitTorrent"
+      ],
+      "원문: voice over IP (e.g., Skype)."
+     ]
+    ],
+    "image": "pages/dc12-04.jpg",
+    "text": "네트워크 응용의 예\n 전자메일\n 웹\n 문자 메시징\n 원격 login\n P2P 파일 공유\n 네트워크 게임\n 비디오 스트리밍\n(YouTube, Netflix)\n voice over IP (e.g.,\nSkype)\n 실시간 화상회의\n SNS\n 검색\n …\n …",
+    "quiz": [
+     "원문의 네트워크 응용 예에서 비디오 스트리밍의 예로 든 것은?",
+     [
+      "YouTube, Netflix",
+      "Skype",
+      "SMTP"
+     ],
+     "원문: 비디오 스트리밍(YouTube, Netflix)."
+    ]
+   },
+   {
+    "page": 5,
+    "title": "네트워크 응용 만들기",
+    "explanation": "네트워크 응용 프로그램은 (서로 다른) 종단 시스템에서 실행되며 네트워크를 통해 통신합니다(예: 웹 서버 소프트웨어와 브라우저 소프트웨어). 네트워크 코어 장비(라우터 등)를 위한 소프트웨어를 만들 필요는 없습니다. 코어 장비는 사용자 응용을 실행하지 않기 때문입니다. 응용이 종단 시스템에만 있으므로 빠르게 개발하고 보급할 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "작성할 프로그램은 (서로 다른) 종단 시스템에서 실행되고 네트워크로 통신.",
+      "예: 웹 서버 소프트웨어 ↔ 브라우저 소프트웨어.",
+      "네트워크 코어 장비를 위한 소프트웨어는 만들 필요 없음 — 코어 장비는 사용자 응용을 실행하지 않음.",
+      "응용이 종단 시스템에만 있음 → 신속한 개발과 보급 가능."
+     ],
+     "analogy": "새 앱을 만들 때 전국 도로(라우터)를 고칠 필요 없이 내 가게(서버)와 손님 휴대폰(클라이언트)만 바꾸면 됩니다.",
+     "examples": [
+      {
+       "title": "누가 무엇을 실행하나",
+       "code": "종단 시스템(PC, 휴대폰, 서버): application ~ physical 5계층 → 응용 실행\n라우터(코어): network ~ physical → 응용 없음\n→ 새 응용 = 종단 시스템 소프트웨어만 배포",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "4장 4쪽 그림과 같은 구조",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "응용은 종단 시스템에서 실행됩니다.",
+      "라우터는 응용을 실행하지 않으므로 손대지 않습니다.",
+      "그래서 새 응용을 빨리 퍼뜨릴 수 있습니다."
+     ],
+     "trap": [
+      "라우터에는 애플리케이션 계층이 없습니다(4장 4쪽). 응용 개발자는 라우터 소프트웨어를 작성하지 않습니다."
+     ],
+     "recap": "응용은 종단 시스템에서만 실행 → 코어 장비 수정 불필요 → 빠른 개발·보급.",
+     "source": "PDF 5쪽"
+    },
+    "quizzes": [
+     [
+      "네트워크 응용을 만들 때 소프트웨어를 작성할 필요가 없는 곳은?",
+      [
+       "네트워크 코어 장비(라우터)",
+       "클라이언트 종단 시스템",
+       "서버 종단 시스템"
+      ],
+      "원문: 네트워크 코어 장비를 위한 소프트웨어를 만들 필요는 없다."
+     ],
+     [
+      "응용이 종단 시스템에만 존재해서 얻는 이점은?",
+      [
+       "신속한 개발과 보급",
+       "라우터 처리 속도 향상",
+       "IP 주소 절약"
+      ],
+      "원문: 종단시스템에서만 존재하는 애플리케이션은 신속한 개발과 보급을 가능하게 함."
+     ]
+    ],
+    "image": "pages/dc12-05.jpg",
+    "text": "네트워크 응용 생성\n작성할 프로그램은 :\napplication\ntransport\nnetwork\ndata link\nphysical\n네트워크 코어 장비를 위한\n소프트웨어를 만들\n필요는 없다\napplication\ntransport\nnetwork\ndata link\nphysical\n ( 서로 다른 ) 종단시스템\n에서 실행됨\n 네트워크를 통해 통신\n 예 : 웹 서버 소프트웨어와\n브라우저 소프트웨어\n 코어 장비는 사용자 응용을\n실행하는 것이 아님\n 종단시스템에서만 존재하는\n애플리케이션은 신속한\n개발과 보급을 가능하게 함\napplication\ntransport\nnetwork\ndata link\nphysical",
+    "quiz": [
+     "네트워크 응용을 만들 때 소프트웨어를 작성할 필요가 없는 곳은?",
+     [
+      "네트워크 코어 장비(라우터)",
+      "클라이언트 종단 시스템",
+      "서버 종단 시스템"
+     ],
+     "원문: 네트워크 코어 장비를 위한 소프트웨어를 만들 필요는 없다."
+    ]
+   },
+   {
+    "page": 6,
+    "title": "애플리케이션 구조",
+    "explanation": "애플리케이션에서 가능한 구조는 두 가지입니다: client-server와 peer-to-peer(P2P). 다음 두 쪽에서 각각을 자세히 봅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "client-server 구조.",
+      "peer-to-peer(P2P) 구조."
+     ],
+     "analogy": "식당(client-server: 손님은 주방에 주문만)과 반찬 나눔 모임(P2P: 모두가 나눠 주고 받음)의 차이입니다.",
+     "examples": [
+      {
+       "title": "예로 구분",
+       "code": "웹 서핑(브라우저 ↔ 웹 서버) → client-server\nBitTorrent 파일 공유 → P2P",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "항상 켜진 서버가 중심인지 봅니다(client-server).",
+      "참여자끼리 직접 주고받는지 봅니다(P2P)."
+     ],
+     "trap": [
+      "한 응용이 두 구조를 섞을 수도 있습니다(교재 보충). 여기서는 두 기본 구조를 구분하는 것이 목표입니다."
+     ],
+     "recap": "애플리케이션 구조 = client-server 또는 P2P.",
+     "source": "PDF 6쪽"
+    },
+    "quizzes": [
+     [
+      "원문이 제시한 애플리케이션 구조 두 가지는?",
+      [
+       "client-server, peer-to-peer",
+       "star, mesh",
+       "proactive, reactive"
+      ],
+      "원문: client-server, peer-to-peer (P2P)."
+     ],
+     [
+      "BitTorrent 파일 공유가 따르는 구조는?",
+      [
+       "P2P",
+       "client-server",
+       "SDN"
+      ],
+      "2.5절에서 P2P 파일 분배로 다룹니다."
+     ]
+    ],
+    "image": "pages/dc12-06.jpg",
+    "text": "애플리케이션 구조\n애플리케이션에서 가능한 구조 :\n client-server\n peer-to-peer (P2P)",
+    "quiz": [
+     "원문이 제시한 애플리케이션 구조 두 가지는?",
+     [
+      "client-server, peer-to-peer",
+      "star, mesh",
+      "proactive, reactive"
+     ],
+     "원문: client-server, peer-to-peer (P2P)."
+    ]
+   },
+   {
+    "page": 7,
+    "title": "Client-server 구조",
+    "explanation": "서버는 항상 켜져 있고 고정 IP 주소를 가지며, 확장성을 위해 데이터 센터에 둡니다. 클라이언트는 서버와 통신하고, 간헐적으로 접속할 수 있으며, 유동 IP 주소일 수 있습니다. 클라이언트끼리는 직접 통신하지 않습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "server: 항상 켜져 있음, 고정 IP 주소, 확장성을 위해 데이터 센터에.",
+      "client: 서버와 통신, 간헐적으로 접속, 유동 IP 주소일 수 있음.",
+      "클라이언트끼리 직접 통신하지 않는다."
+     ],
+     "analogy": "은행 본점(서버)은 늘 같은 주소에서 문을 열고, 손님(클라이언트)들은 필요할 때 찾아오지만 손님끼리 직접 거래하지 않습니다.",
+     "examples": [
+      {
+       "title": "특징 표",
+       "code": "            항상 켜짐   IP 주소   서로 직접 통신\n서버        예          고정       -\n클라이언트  아니오      유동 가능  아니오(서버를 거침)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "항상 켜져 있고 주소가 고정된 쪽이 서버입니다.",
+      "필요할 때 접속하는 쪽이 클라이언트입니다.",
+      "클라이언트 간 통신은 서버를 거칩니다."
+     ],
+     "trap": [
+      "클라이언트의 IP 주소는 바뀔 수 있습니다(유동). 그래서 서버 주소가 고정되어 있어야 클라이언트가 찾아갈 수 있습니다."
+     ],
+     "recap": "Client-server: 서버(항상 켜짐·고정 IP·데이터 센터) ↔ 클라이언트(간헐적·유동 IP). 클라이언트끼리 직접 통신 안 함.",
+     "source": "PDF 7쪽"
+    },
+    "quizzes": [
+     [
+      "Client-server 구조에서 서버의 특징이 아닌 것은?",
+      [
+       "유동 IP 주소를 쓴다",
+       "항상 켜져 있다",
+       "고정 IP 주소를 가진다"
+      ],
+      "유동 IP 주소일 수 있는 것은 클라이언트입니다."
+     ],
+     [
+      "Client-server 구조에서 클라이언트끼리는?",
+      [
+       "직접 통신하지 않는다",
+       "항상 직접 통신한다",
+       "서버 없이 통신한다"
+      ],
+      "원문: 클라이언트끼리 직접 통신하지는 않는다."
+     ]
+    ],
+    "image": "pages/dc12-07.jpg",
+    "text": "Client-server 구조\n서버 (server):\n 항상 켜져 있음\n 고정 IP 주소\n 확장성을 위해 데이터\n센터에\n클라이언트 (client):\nclient/server\n 서버와 통신\n 간헐적으로 접속할 수 있음\n 유동 IP 주소일 수 있음\n 클라이언트끼리 직접\n통신하지는 않는다 .",
+    "quiz": [
+     "Client-server 구조에서 서버의 특징이 아닌 것은?",
+     [
+      "유동 IP 주소를 쓴다",
+      "항상 켜져 있다",
+      "고정 IP 주소를 가진다"
+     ],
+     "유동 IP 주소일 수 있는 것은 클라이언트입니다."
+    ]
+   },
+   {
+    "page": 8,
+    "title": "P2P 구조",
+    "explanation": "P2P 구조에는 항상 켜진 서버가 없거나 최소한으로만 의존합니다. 임의의 종단 시스템끼리 직접 통신하고, peer는 다른 peer에게 서비스를 요청하면서 동시에 제공합니다. 그래서 자가 확장성(self scalability)이 있습니다: 새 peer는 서비스 요청과 동시에 서비스 능력도 추가합니다. 대신 peer들은 간헐적으로 연결되고 IP 주소가 바뀌어 관리가 복잡합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "항상 켜진 서버가 없음(또는 최소한으로 의존).",
+      "임의의 종단 시스템끼리 직접 통신.",
+      "peer는 다른 peer에게 서비스를 요청하고 제공함.",
+      "자가 확장성(self scalability): 새 peer = 새 요청 + 새 서비스 능력.",
+      "peer는 간헐적으로 연결, IP 주소 유동적 → 관리가 복잡."
+     ],
+     "analogy": "반찬 나눔 모임은 사람이 늘수록 먹는 사람도 늘지만 반찬을 가져오는 사람도 늘어 저절로 커집니다. 다만 누가 언제 올지 몰라 관리가 어렵습니다.",
+     "examples": [
+      {
+       "title": "자가 확장성",
+       "code": "client-server: 사용자 10배 → 서버 부담 10배, 서버 능력은 그대로\nP2P: peer 10배 → 요청 10배, 업로드 능력도 10배\n→ 75쪽 P2P 파일 배포 시간 계산에서 확인",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "서버가 중심인지 봅니다(없거나 최소).",
+      "peer가 요청과 제공을 동시에 하는지 봅니다.",
+      "참여자가 늘 때 처리 능력도 느는지(자가 확장성) 확인합니다."
+     ],
+     "trap": [
+      "P2P의 단점은 관리 복잡성입니다(간헐적 연결, 유동 IP)."
+     ],
+     "recap": "P2P: 서버 최소, peer끼리 직접, 요청과 제공을 동시에 → 자가 확장성, 대신 관리가 복잡.",
+     "source": "PDF 8쪽"
+    },
+    "quizzes": [
+     [
+      "P2P 구조의 자가 확장성(self scalability)의 뜻은?",
+      [
+       "새 peer가 서비스 요청과 동시에 서비스 능력도 추가한다",
+       "서버가 스스로 증설된다",
+       "IP 주소가 자동으로 고정된다"
+      ],
+      "원문: 새 peer는 서비스 요청을 함과 동시에 서비스 능력을 추가로 제공."
+     ],
+     [
+      "원문이 든 P2P 구조의 단점은?",
+      [
+       "관리가 복잡하다",
+       "항상 켜진 서버가 필요하다",
+       "peer끼리 통신할 수 없다"
+      ],
+      "원문: peer들은 간헐적으로 연결되고 IP 주소가 유동적 — 관리가 복잡함."
+     ]
+    ],
+    "image": "pages/dc12-08.jpg",
+    "text": "P2P 구조\n 항상 켜진 서버가 없음 ( 또는\n최소한으로 의존 )\n 임의의 종단 시스템끼리 직접\n통신\n Peer 는 다른 peer 에게\n서비스를 요청하고 제공함\n• 자가확장성 (self\nscalability) – 새 peer 는\n서비스 요청을 함과 동시에\n서비스 능력을 추가로 제공\n Peer 들은 간헐적으로 연결되고\nIP 주소가 유동적\n• 관리가 복잡함\npeer-peer",
+    "quiz": [
+     "P2P 구조의 자가 확장성(self scalability)의 뜻은?",
+     [
+      "새 peer가 서비스 요청과 동시에 서비스 능력도 추가한다",
+      "서버가 스스로 증설된다",
+      "IP 주소가 자동으로 고정된다"
+     ],
+     "원문: 새 peer는 서비스 요청을 함과 동시에 서비스 능력을 추가로 제공."
+    ]
+   },
+   {
+    "page": 9,
+    "title": "프로세스 간 통신",
+    "explanation": "프로세스는 호스트에서 실행되는 프로그램입니다. 같은 호스트 안의 두 프로세스는 OS가 정의한 IPC(inter-process communication)로 통신하고, 다른 호스트의 프로세스들은 메시지를 교환해 통신합니다. 통신을 시작하는 쪽이 client process, 접속을 기다리는 쪽이 server process이며, P2P 응용에서는 한 프로세스가 클라이언트와 서버 역할을 모두 할 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "process: 호스트에서 실행되는 프로그램.",
+      "같은 호스트: IPC(OS가 정의)로 통신. 다른 호스트: 메시지(messages) 교환.",
+      "client process: 통신을 초기화(시작)하는 프로세스.",
+      "server process: 접속을 기다리는 프로세스.",
+      "P2P: 한 프로세스가 클라이언트·서버 역할을 모두 수행 가능."
+     ],
+     "analogy": "전화를 거는 쪽이 클라이언트, 받는 쪽이 서버입니다. P2P에서는 같은 사람이 어떤 통화는 걸고 어떤 통화는 받습니다.",
+     "examples": [
+      {
+       "title": "누가 client인가?",
+       "code": "브라우저가 웹 서버에 먼저 연결 요청 → 브라우저 = client process\n웹 서버는 80번 포트에서 대기 → server process\nBitTorrent peer: 내려받을 땐 client, 올려 줄 땐 server",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "같은 호스트인지 다른 호스트인지 봅니다(IPC vs 메시지).",
+      "먼저 통신을 시작하는 쪽이 client process입니다.",
+      "기다리는 쪽이 server process입니다."
+     ],
+     "trap": [
+      "client/server는 장치가 아니라 프로세스의 역할입니다. P2P에서는 한 프로세스가 둘 다 될 수 있습니다."
+     ],
+     "recap": "프로세스: 같은 호스트는 IPC, 다른 호스트는 메시지. 시작하는 쪽 = client, 기다리는 쪽 = server.",
+     "source": "PDF 9쪽"
+    },
+    "quizzes": [
+     [
+      "client process의 정의는?",
+      [
+       "통신을 초기화하는 프로세스",
+       "접속을 기다리는 프로세스",
+       "라우터에서 실행되는 프로세스"
+      ],
+      "원문: client process — 통신을 초기화하는 프로세스."
+     ],
+     [
+      "다른 호스트에 있는 프로세스들이 통신하는 방법은?",
+      [
+       "메시지를 교환한다",
+       "IPC를 쓴다",
+       "공유 메모리를 쓴다"
+      ],
+      "원문: 다른 호스트에 있는 프로세스들은 메시지를 교환함으로써 통신."
+     ]
+    ],
+    "image": "pages/dc12-09.jpg",
+    "text": "프로세스간 통신\nprocess: 호스트에서\n실행되는 프로그램\nclients, servers\nclient process: 통신을\n 한 호스트 내에서 , 두\n초기화하는 프로세스\n프로세스는 IPC(interserver process:\nprocess communication,\n접속을 기다리는\nOS 가 정의 ) 를 통해 통신\n프로세스\n함.\n 다른 호스트에 있는\n프로세스들은 메시지\n(messages) 를\n교환함으로써 통신함 .\n 반면 P2P 응용에서는 한\n프로세스가 클라이언트 ,\n서버 양쪽 역할을 다 수행할\n수 있다 .",
+    "quiz": [
+     "client process의 정의는?",
+     [
+      "통신을 초기화하는 프로세스",
+      "접속을 기다리는 프로세스",
+      "라우터에서 실행되는 프로세스"
+     ],
+     "원문: client process — 통신을 초기화하는 프로세스."
+    ]
+   },
+   {
+    "page": 10,
+    "title": "소켓(Socket)",
+    "explanation": "프로세스는 소켓을 통해 메시지를 주고받습니다. 소켓은 문(출입구)에 비유됩니다. 보내는 프로세스는 문 밖으로 메시지를 밀어내고, 문 밖의 전송 하부구조(트랜스포트 이하)에 의존해 받는 프로세스의 소켓까지 메시지를 전달합니다. 소켓 위(응용 프로세스)는 앱 개발자가, 소켓 아래(transport, network, link, physical)는 운영체제가 제어합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "프로세스는 소켓을 통해 메시지를 송수신.",
+      "비유: 소켓 = 문(출입구).",
+      "보내는 프로세스는 메시지를 문 밖으로 밀어내고, 전송 하부구조가 받는 쪽 소켓까지 전달.",
+      "앱 개발자가 제어: application process. 운영체제가 제어: transport 이하."
+     ],
+     "analogy": "집 현관문(소켓) 앞에 편지를 내놓으면 우편 시스템(OS의 TCP/IP)이 상대 집 현관까지 가져다줍니다. 개발자는 문 안쪽(응용)만 신경 씁니다.",
+     "examples": [
+      {
+       "title": "경계 나누기",
+       "code": "앱 개발자: 무엇을 보낼지, 받은 메시지를 어떻게 처리할지 (application)\n──────────── 소켓 ────────────\n운영체제: TCP/UDP, IP, 링크, 물리 (transport ~ physical)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "응용이 소켓에 메시지를 씁니다.",
+      "OS가 트랜스포트·네트워크 계층을 거쳐 보냅니다.",
+      "받는 쪽 OS가 상대 소켓으로 전달하고, 응용이 읽습니다."
+     ],
+     "trap": [
+      "소켓은 애플리케이션 계층과 트랜스포트 계층 사이의 경계(인터페이스)입니다. 개발자는 소켓 아래를 직접 제어하지 않습니다."
+     ],
+     "recap": "소켓 = 프로세스의 문. 위는 앱 개발자, 아래(트랜스포트 이하)는 OS가 제어.",
+     "source": "PDF 10쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 소켓을 비유한 것은?",
+      [
+       "문(출입구)",
+       "우체통 열쇠",
+       "라우터"
+      ],
+      "원문: 소켓은 문(출입구)에 비유할 수 있다."
+     ],
+     [
+      "소켓 아래의 트랜스포트 계층을 제어하는 주체는?",
+      [
+       "운영체제",
+       "앱 개발자",
+       "웹 서버 관리자"
+      ],
+      "원문 그림: 운영체제가 제어."
+     ]
+    ],
+    "image": "pages/dc12-10.jpg",
+    "text": "소켓 (Sockets)\n 프로세스는 소켓을 통해 메시지를 주고 받는다 .\n 소켓은 문 ( 출입구 ) 에 비유할 수 있다 .\n• 보내는 프로세스는 문 밖으로 메시지를 밀어낸다 .\n• 보내는 프로세스는 문 밖에 있는 전송 하부구조에 의존해\n받는 프로세스의 소켓에 메시지를 전달한다 .\napplication\nprocess\n소켓\napplication\nprocess\ntransport\ntransport\nnetwork\nnetwork\nlink\nphysical\nInternet\nlink\n앱 개발자가\n제어\n운영체제가\n제어\nphysical",
+    "quiz": [
+     "원문에서 소켓을 비유한 것은?",
+     [
+      "문(출입구)",
+      "우체통 열쇠",
+      "라우터"
+     ],
+     "원문: 소켓은 문(출입구)에 비유할 수 있다."
+    ]
+   },
+   {
+    "page": 11,
+    "title": "프로세스 주소 지정: IP 주소 + 포트 번호",
+    "explanation": "메시지를 받으려면 프로세스에 식별자가 필요합니다. 호스트는 고유한 32비트 IP 주소를 갖지만, 한 호스트에 많은 프로세스가 실행될 수 있으므로 IP 주소만으로는 프로세스를 식별할 수 없습니다. 식별자는 IP 주소와 프로세스에 연관된 포트 번호로 구성됩니다. 예: HTTP 서버 80, 메일 서버 25. gaia.cs.umass.edu 웹 서버에 HTTP 메시지를 보내려면 IP 128.119.245.12, 포트 80.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "프로세스 식별자 = IP 주소 + 포트 번호.",
+      "IP 주소만으로는 부족: 한 호스트에 여러 프로세스.",
+      "포트 번호 예: HTTP server 80, mail server 25.",
+      "예: gaia.cs.umass.edu 웹 서버 — 128.119.245.12, 포트 80."
+     ],
+     "analogy": "아파트 주소(IP)만으로는 어느 집(프로세스)인지 모르니 호수(포트)까지 적어야 편지가 제대로 갑니다.",
+     "examples": [
+      {
+       "title": "식별자 만들기",
+       "code": "목적지: gaia.cs.umass.edu의 웹 서버 프로세스\nIP 주소: 128.119.245.12\n포트: 80 (HTTP)\n→ (128.119.245.12, 80)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호스트를 IP 주소로 찾습니다.",
+      "그 호스트 안의 프로세스를 포트 번호로 찾습니다.",
+      "잘 알려진 서비스는 정해진 포트(HTTP 80, 메일 25)를 씁니다."
+     ],
+     "trap": [
+      "포트 번호는 호스트가 아니라 프로세스를 구분합니다(4장 63쪽 NAT 논란과 연결)."
+     ],
+     "recap": "프로세스 식별 = IP 주소 + 포트 번호. HTTP 80, mail 25.",
+     "source": "PDF 11쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 HTTP 서버의 포트 번호는?",
+      [
+       "80",
+       "25",
+       "53"
+      ],
+      "원문: HTTP server: 80, mail server: 25."
+     ],
+     [
+      "IP 주소만으로 호스트 안의 프로세스를 식별할 수 없는 이유는?",
+      [
+       "한 호스트에 많은 프로세스가 실행될 수 있어서",
+       "IP 주소가 32비트라서",
+       "IP 주소가 자주 바뀌어서"
+      ],
+      "원문: A: 아니오. 한 호스트에 많은 프로세스들이 실행될 수 있음."
+     ],
+     [
+      "원문에서 메일 서버의 포트 번호는?",
+      [
+       "25",
+       "80",
+       "110"
+      ],
+      "원문: mail server: 25."
+     ]
+    ],
+    "image": "pages/dc12-11.jpg",
+    "text": "프로세스 주소 배정\n 메시지를 받기 위해\n프로세스는 식별자\n(identifier) 가 필요하다\n 호스트는 고유의 32-bit IP\n주소를 가짐\n Q: IP 주소만으로 호스트\n내에서 실행되는\n프로세스를 식별할 수\n있는가 ?\n A: 아니오 . 한\n호스트에 많은\n프로세스들이 실행될 수\n있음 .\n 식별자는 IP 주소와\n프로세스와 연관된 포트번호\n(port numbers) 로\n구성된다 .\n 포트 번호의 예 :\n• HTTP server: 80\n• mail server: 25\n gaia.cs.umass.edu 웹\n서버에 HTTP 메시지를\n보내려면 :\n• IP address: 128.119.245.12\n• port number: 80\n 자세한 것은 나중에…",
+    "quiz": [
+     "원문에서 HTTP 서버의 포트 번호는?",
+     [
+      "80",
+      "25",
+      "53"
+     ],
+     "원문: HTTP server: 80, mail server: 25."
+    ]
+   },
+   {
+    "page": 12,
+    "title": "애플리케이션 계층 프로토콜이 정의하는 것",
+    "explanation": "애플리케이션 계층 프로토콜은 교환되는 메시지의 타입(예: request, response), 메시지의 문법(필드와 그 구분), 메시지의 의미(필드 정보의 의미), 프로세스가 메시지를 언제·어떻게 보내고 응답할지의 규칙을 정의합니다. 공개(open) 프로토콜은 RFC에 정의되어 상호 호환성을 주고(예: HTTP, SMTP), 비개방(proprietary) 프로토콜도 있습니다(예: Skype).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "메시지 타입: request, response 등.",
+      "메시지 문법: 메시지 내 필드와 구분.",
+      "메시지 의미: 필드 정보의 의미.",
+      "규칙: 언제, 어떻게 보내고 응답할지.",
+      "공개 프로토콜: RFC에 정의, 상호 호환성 — HTTP, SMTP. 비개방(proprietary): Skype."
+     ],
+     "analogy": "편지 양식(문법), 각 칸의 뜻(의미), 언제 답장할지(규칙)를 정한 것이 프로토콜입니다. 공개 양식은 누구나 써서 서로 호환되고, 비공개 양식은 그 회사 프로그램끼리만 통합니다.",
+     "examples": [
+      {
+       "title": "HTTP에 대입",
+       "code": "타입: GET 요청, 200 OK 응답\n문법: 요청 라인 \"방식 sp URL sp 버전 cr lf\" (28쪽)\n의미: 상태 코드 404 = 문서 없음 (32쪽)\n규칙: 요청을 받으면 응답을 보낸다",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "메시지 종류를 정합니다.",
+      "각 메시지의 필드 형식(문법)을 정합니다.",
+      "각 필드 값의 뜻(의미)을 정합니다.",
+      "주고받는 순서·조건(규칙)을 정합니다."
+     ],
+     "trap": [
+      "Skype는 비개방(proprietary) 프로토콜의 예입니다. HTTP, SMTP는 RFC로 공개되어 있습니다."
+     ],
+     "recap": "응용 프로토콜 = 메시지 타입·문법·의미·송수신 규칙. 공개(RFC, HTTP·SMTP) vs 비개방(Skype).",
+     "source": "PDF 12쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 비개방(proprietary) 프로토콜의 예는?",
+      [
+       "Skype",
+       "HTTP",
+       "SMTP"
+      ],
+      "원문: 비개방 프로토콜 — 예, Skype."
+     ],
+     [
+      "공개(open) 프로토콜이 정의되는 문서는?",
+      [
+       "RFC",
+       "ICANN 계약서",
+       "TCAM"
+      ],
+      "원문: RFC에 정의됨, 상호호환성 제공."
+     ],
+     [
+      "필드 정보가 무엇을 뜻하는지 정하는 것은?",
+      [
+       "메시지의 의미",
+       "메시지의 문법",
+       "메시지의 타입"
+      ],
+      "원문: 메시지의 의미 — 필드 내 정보의 의미."
+     ]
+    ],
+    "image": "pages/dc12-12.jpg",
+    "text": "애플리케이션 계층 프로토콜이 정의하는 것\n 교환되는 메시지의 타입\n• 예 ) request,\nresponse\n 메시지의 문법 :\n• 메시지내 필드 (field)\n들과 구별\n 메시지의 의미 :\n• 필드 내 정보의 의미\n 프로세스가 메시지를 언제 ,\n어떻게 보내고 응답할지에\n대한 규칙\n공개 (open) 프로토콜 :\n RFC 에 정의됨\n 상호호환성 제공\n 예 , HTTP, SMTP\n비개방 (proprietary) 프로토\n콜:\n 예 , Skype",
+    "quiz": [
+     "원문에서 비개방(proprietary) 프로토콜의 예는?",
+     [
+      "Skype",
+      "HTTP",
+      "SMTP"
+     ],
+     "원문: 비개방 프로토콜 — 예, Skype."
+    ]
+   },
+   {
+    "page": 13,
+    "title": "애플리케이션이 필요로 하는 트랜스포트 서비스",
+    "explanation": "응용마다 트랜스포트 서비스에 바라는 것이 다릅니다. 데이터 신뢰성(data integrity): 파일 전송·웹은 100% 신뢰성이 필요하고, 오디오는 약간의 손실을 허용합니다. 시간(timing): 인터넷 전화·다자간 게임은 낮은 지연에서만 효과적입니다. 처리율(throughput): 멀티미디어는 최소 처리율이 필요하고, \"탄력적 응용\"은 쓸 수 있는 만큼만 씁니다. 보안: 암호화, 데이터 무결성 등.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "데이터 신뢰성: 파일 전송·웹 → 100% 신뢰성 / 오디오 → 약간의 손실 허용.",
+      "시간: 인터넷 전화·다자간 게임 → 낮은 지연에서만 효과적.",
+      "처리율: 멀티미디어 → 최소 처리율 필요 / 탄력적 응용(elastic) → 가능한 만큼 사용.",
+      "security: 암호화, 데이터 무결성 등."
+     ],
+     "analogy": "택배를 고를 때 \"깨지면 안 됨(신뢰성)\", \"오늘 도착(시간)\", \"큰 짐(처리율)\", \"봉인(보안)\" 중 무엇이 중요한지가 물건마다 다른 것과 같습니다.",
+     "examples": [
+      {
+       "title": "응용별 요구",
+       "code": "파일 다운로드: 신뢰성 100%, 시간 덜 중요, 탄력적\n화상 통화: 약간 손실 OK, 지연 매우 중요, 최소 처리율 필요\n이메일: 신뢰성 100%, 시간 덜 중요",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "손실을 허용하는지 봅니다(신뢰성).",
+      "지연이 중요한지 봅니다(시간).",
+      "최소 속도가 필요한지, 있는 만큼 쓰는지 봅니다(처리율).",
+      "보안 요구를 봅니다."
+     ],
+     "trap": [
+      "\"탄력적 응용\"은 처리율 보장이 필요 없는 응용(파일 전송, 메일 등)입니다."
+     ],
+     "recap": "응용의 트랜스포트 요구 4가지: 데이터 신뢰성, 시간, 처리율(최소 vs 탄력적), 보안.",
+     "source": "PDF 13쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 약간의 손실을 허용하는 응용의 예는?",
+      [
+       "오디오",
+       "파일 전송",
+       "웹 작업"
+      ],
+      "원문: 다른 응용은(예: 오디오) 약간의 손실을 허용한다."
+     ],
+     [
+      "사용 가능한 처리율만 사용하는 응용을 원문은 무엇이라 부르는가?",
+      [
+       "탄력적 응용",
+       "실시간 응용",
+       "비지속 응용"
+      ],
+      "원문: \"탄력적 응용\"은 사용가능한 처리율만 사용한다."
+     ],
+     [
+      "낮은 지연에서만 효과적인 응용의 예로 원문이 든 것은?",
+      [
+       "인터넷 전화, 다자간 게임",
+       "전자메일",
+       "파일 전송"
+      ],
+      "원문: 시간(timing) — 인터넷 전화, 다자간게임."
+     ]
+    ],
+    "image": "pages/dc12-13.jpg",
+    "text": "애플리케이션을 위한 트랜스포트 서비스\n데이터신뢰성 (data\nintegrity)\n 어떤 응용은 ( 예 : 파일전송 ,\n웹 작업 ) 100% 신뢰성 있는\n데이터 전송을 요구한다 .\n 다른 응용은 ( 예 : 오디오 )\n약간의 손실을 허용한다 .\n시간 (timing)\n 어떤 응용은 ( 예 : 인터넷\n전화 , 다자간게임 ) 낮은\n지연시간에서만\n효과적이다 .\n처리율 (throughput)\n 어떤 응용은 ( 예 ,\n멀티미디어 ) 최소한의\n처리율이 충족되어야\n효과적이다 .\n 어떤 응용은 (“ 탄력적\n응용” ) 사용가능한\n처리율만 사용한다 .\nsecurity\n 암호화 , 데이터 무결성 ,\n…",
+    "quiz": [
+     "원문에서 약간의 손실을 허용하는 응용의 예는?",
+     [
+      "오디오",
+      "파일 전송",
+      "웹 작업"
+     ],
+     "원문: 다른 응용은(예: 오디오) 약간의 손실을 허용한다."
+    ]
+   },
+   {
+    "page": 14,
+    "title": "응용별 트랜스포트 서비스 요구사항",
+    "explanation": "원문 표는 응용별로 데이터 손실, 대역폭, 시간 민감도를 정리합니다. 파일 전송·전자메일·웹 문서: 비손실, 가변적(탄력적), 시간 민감 아니오. 실시간 오디오/비디오: 손실 허용, 오디오 5 kbps~1 Mbps·비디오 10 kbps~5 Mbps, 예(수백 msec). 저장 오디오/비디오: 손실 허용, 위와 같음, 예(수 초). 상호작용 게임: 손실 허용, 수 kbps 이상, 예(수백 msec). 문자 메시징: 비손실, 가변적, 예 또는 아니오.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "파일 전송, 전자메일, 웹 문서: 비손실 / 가변적 / 시간 민감 아니오.",
+      "실시간 오디오·비디오: 손실허용 / 오디오 5kbps-1Mbps, 비디오 10kbps-5Mbps / 예, 수백 msec.",
+      "저장 오디오·비디오: 손실허용 / 위와 같음 / 예, 수 초.",
+      "상호작용 게임: 손실허용 / 수 kbps 이상 / 예, 수백 msec.",
+      "문자 메시징: 비손실 / 가변적 / 예 또는 아니오."
+     ],
+     "analogy": "저장된 영상(넷플릭스)은 미리 버퍼에 쌓아 둘 수 있어 수 초 지연도 괜찮지만, 실시간 통화는 수백 msec만 늦어도 대화가 어색해집니다.",
+     "examples": [
+      {
+       "title": "표 읽기",
+       "code": "실시간 화상 회의 → 손실허용, 비디오 10 kbps~5 Mbps, 수백 msec 이내\n넷플릭스(저장 비디오) → 손실허용, 같은 대역폭, 수 초까지 허용\n이메일 → 비손실, 가변적, 시간 민감하지 않음",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "응용이 손실을 허용하는지 봅니다.",
+      "필요한 대역폭이 정해져 있는지(가변적인지) 봅니다.",
+      "시간 민감도(수백 msec / 수 초 / 아니오)를 봅니다."
+     ],
+     "trap": [
+      "실시간과 저장 오디오/비디오의 차이는 대역폭이 아니라 시간 민감도(수백 msec vs 수 초)입니다."
+     ],
+     "recap": "비손실·가변·시간 무관: 파일·메일·웹 / 손실허용·대역폭 필요·시간 민감: 실시간 AV(수백 ms), 저장 AV(수 초), 게임(수백 ms).",
+     "source": "PDF 14쪽"
+    },
+    "quizzes": [
+     [
+      "원문 표에서 저장 오디오/비디오의 시간 요구는?",
+      [
+       "예, 수 초",
+       "예, 수백 msec",
+       "아니오"
+      ],
+      "원문 표: 저장 오디오/비디오 — 예, 수초."
+     ],
+     [
+      "원문 표에서 실시간 비디오의 대역폭은?",
+      [
+       "10 kbps~5 Mbps",
+       "5 kbps~1 Mbps",
+       "가변적"
+      ],
+      "원문 표: 비디오 10kbps-5Mbps."
+     ],
+     [
+      "원문 표에서 데이터 손실을 허용하지 않는 응용은?",
+      [
+       "전자메일",
+       "실시간 오디오",
+       "상호작용 게임"
+      ],
+      "전자메일은 비손실입니다."
+     ]
+    ],
+    "image": "pages/dc12-14.jpg",
+    "text": "트랜스포트 서비스 요구사항\n응용\n데이터 손실 대역폭\n파일 전송\n전자메일\n웹 문서\n실시간 오디오 / 비디오\n비손실\n비손실\n비손실\n손실허용\n저장 오디오 / 비디오\n상호작용 게임\n문자 메시징\n손실허용\n손실허용\n비손실\n가변적\n가변적\n가변적\n오디오 : 5kbps-1Mbps\n비디오 :10kbps-5Mbps\n위와 같음\n수 kbps 이상\n가변적\ntime sensitive\n아니오\n아니오\n아니오\n예 , 수백 msec\n예, 수초\n예 , 수백 msec\n예 또는 아니오",
+    "quiz": [
+     "원문 표에서 저장 오디오/비디오의 시간 요구는?",
+     [
+      "예, 수 초",
+      "예, 수백 msec",
+      "아니오"
+     ],
+     "원문 표: 저장 오디오/비디오 — 예, 수초."
+    ]
+   },
+   {
+    "page": 15,
+    "title": "인터넷 트랜스포트 프로토콜의 서비스: TCP와 UDP",
+    "explanation": "TCP는 송수신 프로세스 간 신뢰성 있는 전송, 흐름 제어(수신측이 처리할 수 있는 속도에 맞춰 송신), 혼잡 제어(망이 혼잡하면 송신 속도를 낮춤), 연결 지향(클라이언트–서버 간 연결 설정 필요)을 제공합니다. 시간 보장, 처리율 보장, 보안은 제공하지 않습니다. UDP는 비신뢰적 전송이며 신뢰성, 흐름 제어, 혼잡 제어, 시간 보장, 처리율 보장, 보안, 연결 설정을 모두 제공하지 않습니다. 원문은 \"UDP가 존재하는 이유?\"를 묻습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "TCP: 신뢰성 있는 전송, 흐름 제어, 혼잡 제어, 연결 지향(connection-oriented).",
+      "TCP가 제공하지 않는 것: 시간 보장, 처리율 보장, 보안.",
+      "UDP: 비신뢰적 전송.",
+      "UDP가 제공하지 않는 것: 신뢰성, 흐름 제어, 혼잡 제어, 시간 보장, 처리율 보장, 보안, 연결 설정.",
+      "질문: UDP가 존재하는 이유?"
+     ],
+     "analogy": "TCP는 등기 우편(도착 확인, 속도 조절)이지만 \"몇 시까지 도착\"이나 \"봉인\"은 약속하지 않습니다. UDP는 일반 엽서로, 아무것도 약속하지 않는 대신 절차가 없어 가볍습니다.",
+     "examples": [
+      {
+       "title": "흐름 제어 vs 혼잡 제어",
+       "code": "흐름 제어: 받는 사람(수신측)이 감당할 속도에 맞춤\n혼잡 제어: 길(망)이 막히면 보내는 속도를 줄임",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      },
+      {
+       "title": "UDP가 존재하는 이유(교재 보충)",
+       "code": "연결 설정 지연 없음, 헤더 작음, 속도 조절에 묶이지 않음\n→ 실시간 응용, DNS 질의처럼 짧은 요청에 유리",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "원문은 질문만 던집니다. 답은 Kurose 교재 3장 내용을 요약한 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "신뢰성·흐름 제어·혼잡 제어·연결이 필요하면 TCP.",
+      "그런 것 없이 가볍게 보내면 UDP.",
+      "시간·처리율·보안 보장은 둘 다 제공하지 않습니다."
+     ],
+     "trap": [
+      "TCP도 시간·처리율·보안은 보장하지 않습니다. 보안은 SSL(17쪽)로 보강합니다."
+     ],
+     "recap": "TCP: 신뢰성·흐름 제어·혼잡 제어·연결 지향 / UDP: 비신뢰, 아무것도 보장 안 함. 둘 다 시간·처리율·보안 미보장.",
+     "source": "PDF 15쪽"
+    },
+    "quizzes": [
+     [
+      "TCP가 제공하지 않는 서비스는?",
+      [
+       "처리율 보장",
+       "흐름 제어",
+       "혼잡 제어",
+       "신뢰성 있는 전송"
+      ],
+      "원문: 제공하지 않는 것 — 시간 보장, 처리율 보장, 보안."
+     ],
+     [
+      "수신측이 처리할 수 있는 속도에 맞춰 송신하는 TCP 기능은?",
+      [
+       "흐름 제어",
+       "혼잡 제어",
+       "연결 설정"
+      ],
+      "원문: 흐름제어(flow control)."
+     ],
+     [
+      "망이 혼잡해지면 송신측 속도를 낮추는 TCP 기능은?",
+      [
+       "혼잡 제어",
+       "흐름 제어",
+       "단편화"
+      ],
+      "원문: 혼잡제어(congestion control)."
+     ]
+    ],
+    "image": "pages/dc12-15.jpg",
+    "text": "인터넷 트랜스포트 프로토콜의 서비스\nTCP 서비스 :\nUDP 서비스 :\n신뢰성 있는 전송\n 흐름제어 (flow control):\n비신뢰적 전송\n 제공하지 않는 것 :\n 송수신 프로세스 간의\n수신측이 처리할 수 있는\n속도에 맞춰 송신\n 혼잡제어 (congestion\ncontrol): 망이 혼잡해지면\n송신측 속도를 낮춤\n 제공하지 않는 것 : 시간\n보장 , 처리율 보장 , 보안\n 연결지향형 (connectionoriented): 클라이언트 서버간 연결 설정 필요\n 송수신 프로세스 간의\n신뢰성 , 흐름 제어 ,\n혼잡 제어 , 시간보장 ,\n처리율 보장 , 보안 ,\n연결 설정\nQ: UDP 가 존재하는 이유 ?",
+    "quiz": [
+     "TCP가 제공하지 않는 서비스는?",
+     [
+      "처리율 보장",
+      "흐름 제어",
+      "혼잡 제어",
+      "신뢰성 있는 전송"
+     ],
+     "원문: 제공하지 않는 것 — 시간 보장, 처리율 보장, 보안."
+    ]
+   },
+   {
+    "page": 16,
+    "title": "인터넷 응용과 트랜스포트 프로토콜",
+    "explanation": "원문 표는 응용별 애플리케이션 계층 프로토콜과 하위 트랜스포트 프로토콜을 정리합니다. 전자메일 SMTP[RFC 2821] – TCP, 원격 터미널 접속 Telnet[RFC 854] – TCP, 웹 HTTP[RFC 2616] – TCP, 파일 전송 FTP[RFC 959] – TCP, 멀티미디어 스트리밍 HTTP(예: YouTube), RTP[RFC 1889] – TCP 또는 UDP, 인터넷 전화 SIP, RTP, 사설 프로토콜(예: Skype) – TCP 또는 UDP.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "전자메일: SMTP [RFC 2821] / TCP.",
+      "원격터미널접속: Telnet [RFC 854] / TCP.",
+      "웹: HTTP [RFC 2616] / TCP.",
+      "파일전송: FTP [RFC 959] / TCP.",
+      "멀티미디어 스트리밍: HTTP(예: YouTube), RTP [RFC 1889] / TCP 또는 UDP.",
+      "인터넷 전화: SIP, RTP, 사설 프로토콜(예: Skype) / TCP 또는 UDP."
+     ],
+     "analogy": "잃어버리면 안 되는 것(메일, 웹, 파일)은 모두 TCP를 탑니다. 시간이 중요한 멀티미디어·전화는 상황에 따라 UDP도 씁니다.",
+     "examples": [
+      {
+       "title": "표에서 규칙 찾기",
+       "code": "비손실이 필요한 응용(메일, Telnet, 웹, FTP) → 모두 TCP\n손실 허용·시간 민감(스트리밍, 전화) → TCP 또는 UDP",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "14쪽 요구사항과 연결",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "응용을 찾습니다.",
+      "애플리케이션 계층 프로토콜과 RFC 번호를 봅니다.",
+      "트랜스포트 프로토콜(TCP/UDP)을 봅니다."
+     ],
+     "trap": [
+      "YouTube 같은 스트리밍은 HTTP(그래서 TCP)를 쓸 수 있습니다. \"스트리밍 = UDP\"로만 외우면 틀립니다."
+     ],
+     "recap": "메일 SMTP·Telnet·웹 HTTP·FTP = TCP / 스트리밍·인터넷 전화 = TCP 또는 UDP.",
+     "source": "PDF 16쪽"
+    },
+    "quizzes": [
+     [
+      "원문 표에서 웹(HTTP)의 하위 트랜스포트 프로토콜은?",
+      [
+       "TCP",
+       "UDP",
+       "TCP 또는 UDP"
+      ],
+      "원문: 웹 HTTP [RFC 2616] — TCP."
+     ],
+     [
+      "원문 표에서 TCP 또는 UDP를 쓰는 응용은?",
+      [
+       "인터넷 전화",
+       "전자메일",
+       "파일전송"
+      ],
+      "원문: 인터넷 전화 — SIP, RTP, 사설프로토콜 — TCP 또는 UDP."
+     ],
+     [
+      "원문 표에서 FTP의 RFC 번호는?",
+      [
+       "959",
+       "2616",
+       "854"
+      ],
+      "원문: FTP [RFC 959]."
+     ]
+    ],
+    "image": "pages/dc12-16.jpg",
+    "text": "인터넷 응용들과 트랜스포트 프로토콜\n응용\n전자메일\n원격터미널접속\n웹\n파일전송\n멀티미디어 스트리밍\n인터넷 전화\n애플리케이션\n계층 프로토콜\n하위 트랜스포트\n프로토콜\nSMTP [RFC 2821]\nTelnet [RFC 854]\nHTTP [RFC 2616]\nFTP [RFC 959]\nHTTP ( 예 , YouTube),\nRTP [RFC 1889]\nSIP, RTP, 사설프로토콜\n( 예 , Skype)\nTCP\nTCP\nTCP\nTCP\nTCP 또는 UDP\nTCP 또는 UDP",
+    "quiz": [
+     "원문 표에서 웹(HTTP)의 하위 트랜스포트 프로토콜은?",
+     [
+      "TCP",
+      "UDP",
+      "TCP 또는 UDP"
+     ],
+     "원문: 웹 HTTP [RFC 2616] — TCP."
+    ]
+   },
+   {
+    "page": 17,
+    "title": "TCP의 보안 강화: SSL",
+    "explanation": "TCP와 UDP는 암호화를 제공하지 않아 패스워드가 그대로 인터넷으로 보내집니다. SSL(secured sockets layer)은 암호화된 TCP 연결, 데이터 무결성, 종단간 인증을 제공합니다. SSL은 애플리케이션 계층에 있고, 응용은 SSL 라이브러리를 통해 TCP와 대화합니다(SSL socket API). 그러면 패스워드가 암호화되어 보내집니다. 자세한 내용은 8장입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "TCP & UDP: 암호화 없음 → 패스워드가 평문으로 전송.",
+      "SSL: 암호화된 TCP 연결, 데이터 무결성, 종단간 인증(authentication).",
+      "SSL은 애플리케이션 계층에 위치 — 응용은 SSL 라이브러리를 통해 TCP와 대화.",
+      "SSL socket API → 패스워드가 암호화되어 전송.",
+      "8장 참조."
+     ],
+     "analogy": "TCP는 내용이 보이는 투명 봉투입니다. SSL은 그 봉투 안에 잠금 상자를 넣어, 우편 시스템(TCP)은 그대로 쓰면서 내용만 숨깁니다.",
+     "examples": [
+      {
+       "title": "계층 위치",
+       "code": "응용 (예: 웹 브라우저)\n  ↓ SSL 라이브러리 (애플리케이션 계층)\n  ↓ TCP\n  ↓ IP ...\n→ 응용은 SSL socket API를 호출",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "응용이 SSL socket API로 데이터를 보냅니다.",
+      "SSL이 암호화·무결성 정보를 붙입니다.",
+      "TCP가 그것을 일반 데이터처럼 전송합니다."
+     ],
+     "trap": [
+      "SSL은 트랜스포트 계층이 아니라 애플리케이션 계층에 있습니다(원문). TCP 자체가 바뀌는 것이 아닙니다."
+     ],
+     "recap": "TCP/UDP는 암호화 없음 → SSL(애플리케이션 계층 라이브러리): 암호화된 TCP 연결 + 무결성 + 종단간 인증.",
+     "source": "PDF 17쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 SSL이 위치하는 계층은?",
+      [
+       "애플리케이션 계층",
+       "트랜스포트 계층",
+       "네트워크 계층"
+      ],
+      "원문: SSL은 애플리케이션 계층에 위치함."
+     ],
+     [
+      "SSL이 제공하는 것이 아닌 것은?",
+      [
+       "처리율 보장",
+       "암호화된 TCP 연결",
+       "데이터 무결성",
+       "종단간 인증"
+      ],
+      "원문 SSL 항목: 암호화된 TCP 연결, 데이터 무결성, 종단간 인증."
+     ]
+    ],
+    "image": "pages/dc12-17.jpg",
+    "text": "TCP 의 보안 강화\nTCP & UDP\n 암호화 제공 없음\n 패스워드가 그대로 인터넷을\n통해 보내어짐\nSSL(secured sockets\nlayer)\n 암호화된 TCP 연결 제공\n 데이터 무결성\n 종단간 인증\n(authentication)\nSSL 은 애플리케이션\n계층에 위치함\n 응용은 SSL\n라이브러리를 통해 TCP\n와 대화\nSSL socket API\n 패스워드가 암호화되어\n인터넷으로 보내어짐\n 8 장 참조",
+    "quiz": [
+     "원문에서 SSL이 위치하는 계층은?",
+     [
+      "애플리케이션 계층",
+      "트랜스포트 계층",
+      "네트워크 계층"
+     ],
+     "원문: SSL은 애플리케이션 계층에 위치함."
+    ]
+   },
+   {
+    "page": 18,
+    "title": "2장 개요 · 2.2 웹과 HTTP",
+    "explanation": "차례 쪽입니다. 이제 2.2 웹과 HTTP(객체와 URL, HTTP 연결, 메시지 형식, 쿠키, 웹 캐시, 조건부 GET)를 봅니다.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-18.jpg",
+    "text": "Chapter 2: outline\n2.1 principles of\nnetwork\napplications\n2.2 웹과 HTTP\n2.3 electronic mail\n• SMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 video streaming\nand content\ndistribution\nnetworks\n2.7 socket\nprogramming with\nUDP and TCP",
+    "quiz": null
+   },
+   {
+    "page": 19,
+    "title": "웹 페이지와 URL",
+    "explanation": "웹 페이지는 객체(object)들로 구성됩니다. 객체는 HTML 파일, JPEG 이미지, Java applet, 오디오 파일 등입니다. 웹 페이지는 보통 여러 참조 객체를 포함한 기본 HTML 파일이며, 각 객체는 URL로 참조합니다. 예: www.someschool.edu/someDept/pic.gif에서 www.someschool.edu는 호스트 이름, /someDept/pic.gif는 경로 이름입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "웹 페이지 = 객체(objects)들로 구성.",
+      "객체: HTML 파일, JPEG 이미지, Java applet, 오디오 파일 등.",
+      "보통 기본 HTML 파일 + 그 안에서 참조하는 객체들.",
+      "각 객체는 URL로 참조: 호스트 이름 + 경로 이름."
+     ],
+     "analogy": "웹 페이지는 조립 설명서(기본 HTML)와 부품들(이미지 등)로 이뤄진 상자입니다. 설명서에는 부품마다 어디서 가져올지(URL)가 적혀 있습니다.",
+     "examples": [
+      {
+       "title": "URL 나누기",
+       "code": "www.someschool.edu/someDept/pic.gif\n호스트 이름: www.someschool.edu\n경로 이름:   /someDept/pic.gif",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      },
+      {
+       "title": "객체 수 세기",
+       "code": "기본 HTML 1개 + JPEG 이미지 10개를 참조하는 페이지\n→ 객체 11개 (23~24쪽 예)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "11개",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "기본 HTML 파일을 받습니다.",
+      "HTML 안의 참조(URL)를 찾습니다.",
+      "각 URL의 호스트에서 해당 경로의 객체를 받습니다."
+     ],
+     "trap": [
+      "페이지 하나 = 객체 하나가 아닙니다. 이미지마다 별도의 객체이고 별도의 요청이 필요합니다."
+     ],
+     "recap": "웹 페이지 = 기본 HTML + 참조 객체들. URL = 호스트 이름 + 경로 이름.",
+     "source": "PDF 19쪽"
+    },
+    "quizzes": [
+     [
+      "URL www.someschool.edu/someDept/pic.gif의 호스트 이름은?",
+      [
+       "www.someschool.edu",
+       "/someDept/pic.gif",
+       "pic.gif"
+      ],
+      "원문: 호스트 이름 / 경로 이름 구분."
+     ],
+     [
+      "기본 HTML 파일이 JPEG 이미지 10개를 참조하는 페이지의 객체 수는?",
+      [
+       "11",
+       "10",
+       "1"
+      ],
+      "HTML 1 + JPEG 10."
+     ]
+    ],
+    "image": "pages/dc12-19.jpg",
+    "text": "웹과 HTTP\n일단 기초적인 것들부터…\n 웹페이지는 객체 (objects) 들로 구성된다 .\n 객체는 HTML 파일 , JPEG 이미지 , Java\napplet, 오디오 파일 등이다\n 웹페이지는 보통 참조 객체들이 포함된 기본\nHTML 파일이다 .\n 각 객체는 URL 로 참조한다 . 예 :\nwww.someschool.edu/someDept/pic.gif\n호스트 이름\n경로 이름",
+    "quiz": [
+     "URL www.someschool.edu/someDept/pic.gif의 호스트 이름은?",
+     [
+      "www.someschool.edu",
+      "/someDept/pic.gif",
+      "pic.gif"
+     ],
+     "원문: 호스트 이름 / 경로 이름 구분."
+    ]
+   },
+   {
+    "page": 20,
+    "title": "HTTP 개요",
+    "explanation": "HTTP(hypertext transfer protocol)는 웹의 애플리케이션 계층 프로토콜이며 client/server 모델을 씁니다. 클라이언트는 객체를 HTTP로 요청하고 받아 \"표시\"하는 브라우저이고, 서버는 요청에 따라 객체를 HTTP로 보내 주는 웹 서버입니다. 원문 그림: Apache 웹 서버를 실행하는 서버에 Firefox를 실행하는 PC와 Safari를 실행하는 iPhone이 HTTP request/response를 주고받습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "HTTP: hypertext transfer protocol — 웹의 애플리케이션 계층 프로토콜.",
+      "client/server 모델.",
+      "client: 객체를 요청·수신·\"표시\"하는 브라우저.",
+      "server: 요청에 따라 객체를 보내는 웹 서버.",
+      "그림: Apache 서버 ↔ Firefox(PC), Safari(iPhone) — HTTP request / response."
+     ],
+     "analogy": "브라우저는 손님, 웹 서버는 서점 직원입니다. 손님이 \"이 책 주세요(request)\" 하면 직원이 책을 건넵니다(response).",
+     "examples": [
+      {
+       "title": "요청과 응답",
+       "code": "브라우저 → 서버: HTTP request \"GET /index.html\"\n서버 → 브라우저: HTTP response \"200 OK + HTML 파일\"\n브라우저: 받은 HTML을 화면에 표시",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "브라우저가 HTTP request를 보냅니다.",
+      "웹 서버가 HTTP response로 객체를 보냅니다.",
+      "브라우저가 객체를 표시합니다."
+     ],
+     "trap": [
+      "HTTP의 클라이언트는 사람이 아니라 브라우저(프로그램)입니다."
+     ],
+     "recap": "HTTP = 웹의 응용 계층 프로토콜, client(브라우저 요청·표시) / server(웹 서버 응답).",
+     "source": "PDF 20쪽"
+    },
+    "quizzes": [
+     [
+      "HTTP의 풀이는?",
+      [
+       "hypertext transfer protocol",
+       "host transfer protocol",
+       "hyper terminal protocol"
+      ],
+      "원문: HTTP: hypertext transfer protocol."
+     ],
+     [
+      "원문 그림에서 웹 서버 소프트웨어로 든 것은?",
+      [
+       "Apache",
+       "Firefox",
+       "Safari"
+      ],
+      "원문: Apache 웹 서버를 실행하는 서버."
+     ]
+    ],
+    "image": "pages/dc12-20.jpg",
+    "text": "HTTP 개요\nHTTP: hypertext\ntransfer protocol\n 웹의 애플리케이션 계층\n프로토콜\n client/server 모델\n• client: 객체를\n(HTTP 프로토콜로 )\n요청하고 받고 “표시”\n하는 브라우저\n• server: 요청에 의해\n객체를 (HTTP\n프로토콜로 ) 보내주는\n웹 서버\nApache 웹 서버를\n실행하는 서버\nHT\nTP\nr\nequ\nest\nFirefox 브라우저를 H\nTTP\n실행하는 PC\nr es\npon\nse\nTP\nT\nH\nt\nes\nu\nr eq\nTP\nT\nH\ne\nns\no\np\nres\nSafari 브라우저를\n실행하는 iPhone",
+    "quiz": [
+     "HTTP의 풀이는?",
+     [
+      "hypertext transfer protocol",
+      "host transfer protocol",
+      "hyper terminal protocol"
+     ],
+     "원문: HTTP: hypertext transfer protocol."
+    ]
+   },
+   {
+    "page": 21,
+    "title": "HTTP는 TCP를 쓰고 비상태(stateless)다",
+    "explanation": "HTTP는 TCP를 씁니다. 클라이언트가 소켓을 만들고 서버 80번 포트에 TCP 연결을 요청하면, 서버가 수락하고, 브라우저와 웹 서버 사이에 HTTP 메시지를 교환한 뒤 TCP 연결을 닫습니다. HTTP는 \"비상태(stateless)\" 프로토콜로, 서버는 클라이언트의 과거 요청 정보를 유지하지 않습니다. 상태를 유지하는 프로토콜은 과거 이력을 관리해야 하고, 서버나 클라이언트가 다운되면 상태 정보가 일관성을 잃어 복잡합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "TCP 사용: 클라이언트 소켓 생성 → 서버 80번 포트로 TCP 연결 요청 → 서버 수락 → HTTP 메시지 교환 → TCP 연결 닫음.",
+      "HTTP는 \"비상태(stateless)\": 서버가 클라이언트의 과거 요청 정보를 유지하지 않음.",
+      "참고: 상태를 유지하는 프로토콜은 복잡 — 과거 이력 관리 필요, 다운 시 상태 일관성 문제."
+     ],
+     "analogy": "비상태 서버는 손님을 기억하지 않는 자판기입니다. 매번 처음 보는 손님처럼 대합니다. 손님을 기억하려면 쿠키(34쪽)라는 별도 장치를 씁니다.",
+     "examples": [
+      {
+       "title": "비상태의 의미",
+       "code": "요청 1: GET /a.html → 응답\n요청 2: GET /b.html → 응답\n서버는 요청 2를 처리할 때 요청 1을 기억하지 않음",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "클라이언트가 TCP 연결을 엽니다(80번 포트).",
+      "HTTP 요청·응답을 교환합니다.",
+      "연결을 닫습니다. 서버는 이 클라이언트에 대한 상태를 남기지 않습니다."
+     ],
+     "trap": [
+      "HTTP가 비상태라는 것은 TCP 연결이 없다는 뜻이 아닙니다. TCP 연결은 쓰지만 서버가 요청 이력을 기억하지 않는다는 뜻입니다."
+     ],
+     "recap": "HTTP: TCP(80번 포트) 위에서 요청·응답. 비상태 — 서버는 과거 요청을 기억하지 않음.",
+     "source": "PDF 21쪽"
+    },
+    "quizzes": [
+     [
+      "HTTP가 \"비상태(stateless)\"라는 것의 의미는?",
+      [
+       "서버가 클라이언트의 과거 요청 정보를 유지하지 않는다",
+       "TCP 연결을 쓰지 않는다",
+       "응답에 상태 코드가 없다"
+      ],
+      "원문: 서버는 클라이언트의 과거 요청에 대한 정보를 유지하지 않는다."
+     ],
+     [
+      "HTTP 클라이언트가 TCP 연결을 요청하는 서버 포트는?",
+      [
+       "80",
+       "25",
+       "67"
+      ],
+      "원문: 서버 80번 포트에 TCP 연결 요청."
+     ]
+    ],
+    "image": "pages/dc12-21.jpg",
+    "text": "HTTP 개요 (continued)\nTCP 를 사용 :\n 클라이언트가 ( 소켓을\n만들고 ) 서버 80 번\n포트에 TCP 연결 요청\n 서버는 TCP 연결 요청을\n수락\n 브라우저 (HTTP\n클라이언트 ) 와 웹서버\n(HTTP 서버 ) 사이에\nHTTP 메시지 (\n애플리케이션 계층\n프로토콜 메시지 ) 교환\n TCP 연결을 닫음\nHTTP 는 “비상태\n(stateless)”\n 서버는 클라이언트의 과거\n요청에 대한 정보를 유지하지\n않는다\n참고\n“ 상태 (state)” 를 유지하는\n프로토콜은 복잡하다 !\n 과거 이력 ( 상태 ) 관리 필요\n 서버나 클라이언트가 다운되면\n상태에 대한 정보가 일관성을\n잃게 됨",
+    "quiz": [
+     "HTTP가 \"비상태(stateless)\"라는 것의 의미는?",
+     [
+      "서버가 클라이언트의 과거 요청 정보를 유지하지 않는다",
+      "TCP 연결을 쓰지 않는다",
+      "응답에 상태 코드가 없다"
+     ],
+     "원문: 서버는 클라이언트의 과거 요청에 대한 정보를 유지하지 않는다."
+    ]
+   },
+   {
+    "page": 22,
+    "title": "HTTP 연결: 비지속과 지속",
+    "explanation": "비지속(non-persistent) HTTP는 한 TCP 연결로 최대 한 객체만 보내고 연결을 끊습니다. 그래서 여러 객체를 받으려면 여러 연결이 필요합니다. 지속(persistent) HTTP는 한 TCP 연결로 여러 객체를 보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "비지속연결: TCP 연결 하나에 최대 한 객체, 전송 후 연결 해제 → 여러 객체면 여러 연결.",
+      "지속연결: TCP 연결 하나로 여러 객체 전송."
+     ],
+     "analogy": "비지속은 책 한 권 빌릴 때마다 도서관 출입증을 새로 발급받는 것, 지속은 출입증 하나로 여러 권을 빌리는 것입니다.",
+     "examples": [
+      {
+       "title": "연결 수 비교",
+       "code": "페이지: HTML 1 + 이미지 10 = 객체 11개\n비지속: TCP 연결 11번\n지속: TCP 연결 1번으로 11개",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "11번 vs 1번",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "객체 수를 셉니다.",
+      "비지속이면 객체마다 연결을 엽니다.",
+      "지속이면 한 연결을 재사용합니다."
+     ],
+     "trap": [
+      "비지속에서 \"최대\" 한 객체입니다. 한 연결로 두 객체를 보내지 않습니다."
+     ],
+     "recap": "비지속 HTTP: 연결당 객체 1개 / 지속 HTTP: 연결 하나로 여러 객체.",
+     "source": "PDF 22쪽"
+    },
+    "quizzes": [
+     [
+      "비지속 HTTP에서 한 TCP 연결로 보내는 객체 수는?",
+      [
+       "최대 1개",
+       "여러 개",
+       "0개"
+      ],
+      "원문: 한 TCP 연결을 통해 최대 한 객체만 전송."
+     ],
+     [
+      "HTML 1개와 이미지 10개를 비지속 HTTP로 받을 때 필요한 TCP 연결 수는?",
+      [
+       "11",
+       "1",
+       "10"
+      ],
+      "객체마다 연결 하나."
+     ]
+    ],
+    "image": "pages/dc12-22.jpg",
+    "text": "HTTP 연결\n비지속연결 (non-persistent)\n지속연결\nHTTP(persistent)\n 한 TCP 연결을 통해 최대 HTTP\n한 객체만 전송\n 한 TCP 연결을 통해\n• 그리고 연결 해제\n객체를\n전송\n 여러 객체를 받으려면 여러 여러\n연결이\n필요하다",
+    "quiz": [
+     "비지속 HTTP에서 한 TCP 연결로 보내는 객체 수는?",
+     [
+      "최대 1개",
+      "여러 개",
+      "0개"
+     ],
+     "원문: 한 TCP 연결을 통해 최대 한 객체만 전송."
+    ]
+   },
+   {
+    "page": 23,
+    "title": "비지속 HTTP 따라가기 (1)",
+    "explanation": "사용자가 www.someSchool.edu/someDepartment/home.index를 입력하면(문자열과 10개의 jpeg 이미지 참조 포함): 1a. HTTP 클라이언트가 www.someSchool.edu의 80번 포트 HTTP 서버에 TCP 연결을 요청합니다. 1b. 서버는 80번 포트에서 기다리다 연결을 수락하고 클라이언트에 알립니다. 2. 클라이언트가 TCP 소켓으로 HTTP 요청 메시지(URL 포함)를 보내 someDepartment/home.index 객체가 필요함을 알립니다. 3. 서버는 요청을 받고 응답 메시지에 객체를 담아 소켓으로 보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "1a. 클라이언트 → 서버 80번 포트: TCP 연결 요청.",
+      "1b. 서버: 80번 포트에서 대기, 연결 수락, 클라이언트에 알림.",
+      "2. 클라이언트: TCP 소켓으로 HTTP 요청(URL 포함) — someDepartment/home.index 필요.",
+      "3. 서버: 응답 메시지에 객체를 담아 전송.",
+      "페이지에는 문자열과 10개 jpeg 이미지 참조가 있음."
+     ],
+     "analogy": "가게에 전화 연결(1a·1b) → \"메뉴판 주세요\"(2) → 메뉴판 전달(3) 순서입니다.",
+     "examples": [
+      {
+       "title": "메시지 순서",
+       "code": "1a  클라이언트 → 서버 : TCP 연결 요청 (포트 80)\n1b  서버 → 클라이언트 : 연결 수락\n2   클라이언트 → 서버 : HTTP 요청 GET /someDepartment/home.index\n3   서버 → 클라이언트 : HTTP 응답 (home.index 객체)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "TCP 연결을 먼저 엽니다.",
+      "그 연결로 HTTP 요청을 보냅니다.",
+      "서버가 객체를 담은 응답을 보냅니다."
+     ],
+     "trap": [
+      "HTTP 요청은 TCP 연결이 열린 뒤에 보냅니다. 연결 없이 요청부터 보내지 않습니다."
+     ],
+     "recap": "비지속 HTTP 1~3단계: TCP 연결(1a·1b) → HTTP 요청(2) → 객체를 담은 응답(3).",
+     "source": "PDF 23쪽"
+    },
+    "quizzes": [
+     [
+      "비지속 HTTP 예에서 가장 먼저 일어나는 일은?",
+      [
+       "클라이언트가 서버 80번 포트에 TCP 연결 요청",
+       "서버가 jpeg 이미지 전송",
+       "클라이언트가 HTML 해석"
+      ],
+      "원문 1a."
+     ],
+     [
+      "HTTP 요청 메시지에 포함되어 필요한 객체를 알려 주는 것은?",
+      [
+       "URL",
+       "TTL",
+       "포트 번호만"
+      ],
+      "원문 2: HTTP 요청 메시지(URL 포함)."
+     ]
+    ],
+    "image": "pages/dc12-23.jpg",
+    "text": "비지속연결 HTTP\n사용자가 다음 URL 을 입력하면 :\nwww.someSchool.edu/someDepartment/home.index\n1a. HTTP 클라이언트는\nwww.someSchool.edu\n호스트의 80 번 포트의 HTTP\n서버에 대해 TCP 연결을\n요청함\n시간\n2. HTTP 클라이언트는 TCP\n소켓을 통해 HTTP 요청\n메시지 (URL 포함 ) 를 보낸\n다 . 이 메시지는 클라이언트가\nsomeDepartment/home.ind\nex 라는 객체를 필요로 함을\n알려준다 .\n( 문자열과 10 개의\nJpeg 이미지에\n대한 참조가 있음 )\n1b. www.someSchool.edu\n호스트의 HTTP 서버는 80 번\n포트에서 TCP 연결을\n기다린다 . 연결을 “수락하고”\n클라이언트에 알림\n3. HTTP 서버는 요청 메시지를\n받고 , 응답 메시지에 요청된\n객체를 담아서 소켓으로 보낸\n다.",
+    "quiz": [
+     "비지속 HTTP 예에서 가장 먼저 일어나는 일은?",
+     [
+      "클라이언트가 서버 80번 포트에 TCP 연결 요청",
+      "서버가 jpeg 이미지 전송",
+      "클라이언트가 HTML 해석"
+     ],
+     "원문 1a."
+    ]
+   },
+   {
+    "page": 24,
+    "title": "비지속 HTTP 따라가기 (2)",
+    "explanation": "4. HTTP 서버가 TCP 연결을 닫습니다. 5. HTTP 클라이언트는 html 파일이 담긴 응답을 받아 표시하고, html을 해석해 10개의 jpeg 이미지가 참조됨을 알게 됩니다. 6. 1~5 과정이 10개의 jpeg 객체 각각에 대해 수행됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "4. 서버가 TCP 연결을 닫음.",
+      "5. 클라이언트가 응답(html)을 받아 표시, 해석해 10개 jpeg 참조를 발견.",
+      "6. 1~5 과정을 jpeg 10개 각각에 대해 반복."
+     ],
+     "analogy": "메뉴판을 받고 전화를 끊은 뒤, 메뉴판에 사진 10장이 있다는 걸 알고 사진마다 다시 전화를 거는 셈입니다.",
+     "examples": [
+      {
+       "title": "총 연결 수",
+       "code": "home.index: 연결 1번\njpeg 10개: 연결 10번\n합계: TCP 연결 11번 (비지속)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "11번",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "서버가 응답 후 연결을 닫습니다.",
+      "클라이언트가 HTML을 해석해 참조 객체를 찾습니다.",
+      "참조 객체마다 1~5를 반복합니다."
+     ],
+     "trap": [
+      "연결을 닫는 쪽은 원문에서 서버입니다(4. HTTP 서버는 TCP 연결을 닫는다)."
+     ],
+     "recap": "비지속 HTTP 4~6단계: 서버가 연결 닫음 → HTML 해석 → 참조 객체마다 처음부터 반복.",
+     "source": "PDF 24쪽"
+    },
+    "quizzes": [
+     [
+      "비지속 HTTP 예에서 TCP 연결을 닫는 쪽은?",
+      [
+       "HTTP 서버",
+       "HTTP 클라이언트",
+       "라우터"
+      ],
+      "원문 4: HTTP 서버는 TCP 연결을 닫는다."
+     ],
+     [
+      "원문 예에서 1~5 과정이 반복되는 횟수(jpeg 객체에 대해)는?",
+      [
+       "10번",
+       "1번",
+       "11번"
+      ],
+      "원문 6: 1-5 과정이 10개의 jpeg 객체에 대해 각각 수행."
+     ]
+    ],
+    "image": "pages/dc12-24.jpg",
+    "text": "비지속연결 HTTP (cont.)\n5. HTTP 클라이언트는 html 파일이\n4. HTTP 서버는 TCP 연결을\n닫는다 .\n포함된 응답 메시지를 받아서\nhtml 을 표시한다 . html 파일을\n해석하여 10 개의 jpeg 이미지가\n참조됨을 알게 된다 .\n시간\n6. 1-5 과정이 10 개의 jpeg\n객체에 대해 각각 수행된다 .",
+    "quiz": [
+     "비지속 HTTP 예에서 TCP 연결을 닫는 쪽은?",
+     [
+      "HTTP 서버",
+      "HTTP 클라이언트",
+      "라우터"
+     ],
+     "원문 4: HTTP 서버는 TCP 연결을 닫는다."
+    ]
+   },
+   {
+    "page": 25,
+    "title": "비지속 HTTP 응답시간",
+    "explanation": "RTT(round-trip time)는 작은 패킷이 클라이언트에서 서버까지 갔다가 돌아오는 시간입니다. 비지속 HTTP 응답시간은 TCP 연결 설정에 RTT 하나, HTTP 요청을 보내고 응답의 처음 몇 바이트가 돌아오는 데 RTT 하나, 그리고 파일 전송 시간입니다. 그래서 비지속 HTTP 응답시간 = 2RTT + 파일 전송 시간입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "RTT: 작은 패킷이 클라이언트 → 서버 → 클라이언트로 왕복하는 시간.",
+      "TCP 연결 설정: 1 RTT.",
+      "HTTP 요청 + 응답의 처음 몇 바이트: 1 RTT.",
+      "+ 파일 전송 시간.",
+      "비지속 HTTP 응답시간 = 2RTT + 파일 전송 시간."
+     ],
+     "analogy": "전화를 걸어 연결되기까지 한 번 왕복, \"메뉴판 주세요\"–\"네, 보냅니다\"에 또 한 번 왕복, 그다음 메뉴판을 읽어 주는 시간이 듭니다.",
+     "examples": [
+      {
+       "title": "객체 하나",
+       "code": "RTT = 100 ms, 파일 전송 시간 = 20 ms\n응답시간 = 2 × 100 + 20 = 220 ms",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "220 ms",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      },
+      {
+       "title": "객체 11개(비지속, 하나씩 순서대로)",
+       "code": "객체당 2 RTT + 전송\n11 × (2 × 100 + 전송 시간) → 전송 시간을 무시하면 약 2,200 ms",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "약 2.2 s",
+       "note": "병렬 연결 없이 하나씩 받는다고 가정한 계산 예",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "TCP 연결 설정에 RTT 1개를 더합니다.",
+      "요청–응답 첫 바이트에 RTT 1개를 더합니다.",
+      "파일 전송 시간을 더합니다."
+     ],
+     "trap": [
+      "비지속 HTTP는 객체마다 2RTT가 듭니다. 객체가 많으면 RTT가 쌓여 느려집니다(26쪽 지속 연결의 이유)."
+     ],
+     "recap": "비지속 HTTP 응답시간 = 2RTT(연결 1 + 요청·응답 1) + 파일 전송 시간.",
+     "source": "PDF 25쪽"
+    },
+    "quizzes": [
+     [
+      "비지속 HTTP의 객체 하나 응답시간은?",
+      [
+       "2RTT + 파일 전송 시간",
+       "RTT + 파일 전송 시간",
+       "3RTT"
+      ],
+      "원문: 비지속연결 HTTP 응답시간 = 2RTT + 파일 전송 시간."
+     ],
+     [
+      "RTT 50 ms, 파일 전송 시간 10 ms일 때 비지속 HTTP 응답시간은?",
+      [
+       "110 ms",
+       "60 ms",
+       "160 ms"
+      ],
+      "2 × 50 + 10 = 110 ms."
+     ],
+     [
+      "RTT의 정의는?",
+      [
+       "작은 패킷이 클라이언트에서 서버까지 갔다가 돌아오는 시간",
+       "파일 전체를 보내는 시간",
+       "TCP 연결을 끊는 시간"
+      ],
+      "원문 정의입니다."
+     ]
+    ],
+    "image": "pages/dc12-25.jpg",
+    "text": "비지속연결 HTTP: 응답시간 (response\ntime)\nRTT (round-trip time): 작은\n패킷이 클라이언트에서\n서버까지 갔다가 돌아오는\n데에 걸리는 시간\nTCP 연결\nHTTP 응답시간 :\n TCP 연결 설립에 RTT 걸림 설립\nRTT\n HTTP 요청과 HTTP\n파일\n응답의 처음 몇바이트가\n요청\n돌아오는 데에 RTT 만큼\nRTT\n걸림\n파일\n 파일 전송 시간\n수신\n 비지속연결 HTTP 응답시간\n= 2RTT+ 파일 전송 시간\n클라이언트의\n시간\n파일전송\n시간\n서버의\n시간",
+    "quiz": [
+     "비지속 HTTP의 객체 하나 응답시간은?",
+     [
+      "2RTT + 파일 전송 시간",
+      "RTT + 파일 전송 시간",
+      "3RTT"
+     ],
+     "원문: 비지속연결 HTTP 응답시간 = 2RTT + 파일 전송 시간."
+    ]
+   },
+   {
+    "page": 26,
+    "title": "지속 연결(persistent) HTTP",
+    "explanation": "비지속 HTTP는 객체당 2 RTT가 필요하고, TCP 연결마다 OS 부담이 생기며, 그래서 브라우저는 참조 객체를 가져오려고 TCP 연결 여러 개를 병렬로 엽니다. 지속 HTTP에서는 서버가 응답을 보낸 뒤에도 연결을 닫지 않고, 같은 클라이언트–서버 사이의 이후 HTTP 메시지는 이 연결로 보냅니다. 클라이언트는 참조 객체를 발견하면 바로 요청하므로, 모든 참조 객체에 대해 RTT 정도만 필요합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "비지속 HTTP: 객체당 2 RTT / 연결마다 OS 과부하 / 브라우저가 TCP 연결을 병렬로 여럿 엶.",
+      "지속 HTTP: 서버가 응답 후에도 연결 유지.",
+      "이후 메시지는 같은 연결로 전송.",
+      "클라이언트는 참조 객체를 발견하면 바로 요청 → 모든 참조 객체에 대해 RTT 정도만 필요."
+     ],
+     "analogy": "출입증을 매번 새로 발급받는 대신 하나로 계속 드나들면, 발급 대기 시간(연결 설정 RTT)이 한 번만 듭니다.",
+     "examples": [
+      {
+       "title": "객체 11개 비교(RTT = 100 ms, 전송 시간 무시)",
+       "code": "비지속(하나씩): 11 × 2 RTT = 22 RTT = 2.2 s\n지속: 연결 1 RTT + HTML 요청 1 RTT + 이미지 10개를 바로 요청 → 약 1 RTT\n   ≈ 3 RTT = 0.3 s",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "2.2 s vs 약 0.3 s",
+       "note": "지속 연결에서 참조 객체를 한꺼번에 요청한다고 가정한 계산 예",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "연결을 한 번만 엽니다.",
+      "기본 HTML을 받습니다.",
+      "참조 객체들을 같은 연결로 곧바로 요청합니다."
+     ],
+     "trap": [
+      "원문의 \"모든 참조 객체들에 대해 RTT 정도만 필요\"는 객체마다 2RTT씩 들지 않는다는 뜻입니다."
+     ],
+     "recap": "지속 HTTP: 연결 유지·재사용 → 객체마다 2RTT가 아니라 전체에 RTT 정도. 비지속은 OS 부담·병렬 연결.",
+     "source": "PDF 26쪽"
+    },
+    "quizzes": [
+     [
+      "지속 HTTP에서 서버는 응답을 보낸 뒤?",
+      [
+       "연결을 닫지 않는다",
+       "즉시 연결을 닫는다",
+       "새 포트로 다시 연결한다"
+      ],
+      "원문: 서버는 응답을 보내고도 연결을 닫지 않는다."
+     ],
+     [
+      "비지속 HTTP의 단점으로 원문이 든 것이 아닌 것은?",
+      [
+       "서버가 상태를 기억해야 한다",
+       "객체당 2 RTT 필요",
+       "각 TCP 연결에 따른 OS 과부하"
+      ],
+      "HTTP는 어느 방식이든 비상태입니다."
+     ],
+     [
+      "비지속 HTTP에서 브라우저가 지연을 줄이려고 하는 일은?",
+      [
+       "TCP 연결 여러 개를 병렬로 연다",
+       "UDP로 바꾼다",
+       "RTT를 0으로 만든다"
+      ],
+      "원문: 브라우저는 TCP 연결 여러 개를 병렬적으로 열 수 있다."
+     ]
+    ],
+    "image": "pages/dc12-26.jpg",
+    "text": "지속연결 (Persistent) HTTP\n비지속연결 HTTP 는 :\n 객체당 2 RTT 필요\n 각 TCP 연결에 따른 OS\n의 과부하\n 브라우저는 참조된\n객체들을 가져오기 위해\nTCP 연결 여러 개를\n병렬적으로 열 수 있다 .\n지속연결 HTTP:\n 서버는 응답을 보내고도\n연결을 닫지 않는다 .\n 같은 클라이언트 / 서버\n사이의 이후의 HTTP\n메시지들은 이 연결을 통해\n전송한다\n 클라이언트는 참조된\n객체를 발견하면 바로\n요청한다\n 모든 참조 객체들에 대해\nRTT 정도만 필요",
+    "quiz": [
+     "지속 HTTP에서 서버는 응답을 보낸 뒤?",
+     [
+      "연결을 닫지 않는다",
+      "즉시 연결을 닫는다",
+      "새 포트로 다시 연결한다"
+     ],
+     "원문: 서버는 응답을 보내고도 연결을 닫지 않는다."
+    ]
+   },
+   {
+    "page": 27,
+    "title": "HTTP 요청 메시지",
+    "explanation": "HTTP 메시지는 요청(request)과 응답(response) 두 종류이며, 사람이 읽을 수 있는 ASCII 형식입니다. 요청 메시지 예: 요청 라인 \"GET /index.html HTTP/1.1\\r\\n\"(GET, POST, HEAD 명령), 그 뒤 헤더 라인들(Host: www-net.cs.umass.edu, User-Agent: Firefox/3.6.10, Accept, Accept-Language, Accept-Encoding, Accept-Charset, Keep-Alive: 115, Connection: keep-alive). 줄 시작에 carriage return(\\r)과 line feed(\\n)만 오면 헤더 라인의 끝입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "HTTP 메시지 두 종류: 요청(request), 응답(response).",
+      "ASCII — 사람이 읽을 수 있는 형식.",
+      "요청 라인: GET /index.html HTTP/1.1\\r\\n (방식: GET, POST, HEAD).",
+      "헤더 라인: Host, User-Agent, Accept, Accept-Language, Accept-Encoding, Accept-Charset, Keep-Alive, Connection.",
+      "빈 줄(\\r\\n)이 헤더 라인의 끝."
+     ],
+     "analogy": "주문서 첫 줄은 \"무엇을 어떤 방식으로\"(요청 라인), 그 아래는 배송지·선호 사항(헤더), 빈 줄로 끝을 표시합니다.",
+     "examples": [
+      {
+       "title": "요청 라인 나누기",
+       "code": "GET /index.html HTTP/1.1\n방식: GET\nURL: /index.html\n버전: HTTP/1.1",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      },
+      {
+       "title": "헤더 몇 줄의 뜻",
+       "code": "Host: www-net.cs.umass.edu  → 요청 대상 호스트\nUser-Agent: Firefox/3.6.10  → 브라우저 종류\nConnection: keep-alive      → 지속 연결 희망",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "헤더 의미 설명은 교재 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "첫 줄(요청 라인)에서 방식·URL·버전을 읽습니다.",
+      "이어지는 헤더 라인을 읽습니다.",
+      "빈 줄이 나오면 헤더가 끝납니다."
+     ],
+     "trap": [
+      "cr(\\r)은 carriage return, lf(\\n)은 line feed입니다. 각 줄 끝과 헤더 끝 빈 줄에 쓰입니다."
+     ],
+     "recap": "HTTP 요청 = 요청 라인(방식 URL 버전) + 헤더 라인들 + 빈 줄(\\r\\n). ASCII.",
+     "source": "PDF 27쪽"
+    },
+    "quizzes": [
+     [
+      "원문 요청 메시지 \"GET /index.html HTTP/1.1\"에서 방식은?",
+      [
+       "GET",
+       "/index.html",
+       "HTTP/1.1"
+      ],
+      "요청 라인: 방식 sp URL sp 버전."
+     ],
+     [
+      "HTTP 헤더 라인의 끝을 나타내는 것은?",
+      [
+       "줄 시작에 오는 carriage return, line feed(빈 줄)",
+       "마침표",
+       "Host 헤더"
+      ],
+      "원문: 라인 시작 위치에 carriage return, line feed가 오면 헤더라인의 끝."
+     ],
+     [
+      "HTTP 메시지의 형식은?",
+      [
+       "ASCII (사람이 읽을 수 있음)",
+       "이진 압축 형식",
+       "암호화된 형식"
+      ],
+      "원문: ASCII (사람이 읽을 수 있는 포맷임)."
+     ]
+    ],
+    "image": "pages/dc12-27.jpg",
+    "text": "HTTP 요청 메시지\n 두 종류의 HTTP 메시지 : 요청 (request), 응답\n(response)\n HTTP 요청 메시지 :\n• ASCII ( 사람이 읽을 수 있는 포맷임 )\ncarriage return 문자\nline-feed 문자\n요청라인 (request line)\n(GET, POST,\nGET /index.html HTTP/1.1\\r\\n\nHost: www-net.cs.umass.edu\\r\\n\nHEAD 명령 )\nUser-Agent: Firefox/3.6.10\\r\\n\n헤더라인Accept: text/html,application/xhtml+xml\\r\\n\n(header lines)Accept-Language: en-us,en;q=0.5\\r\\n\nAccept-Encoding: gzip,deflate\\r\\n\nAccept-Charset: ISO-8859-1,utf-8;q=0.7\\r\\n\n라인 시작 위치에\nKeep-Alive: 115\\r\\n\ncarriage return,\nline feed 가 오면 Connection: keep-alive\\r\\n\n\\r\\n\n헤더라인의 끝임\n* Check out the online interactive exercises for more\nexamples: http://gaia.cs.umass.edu/kurose_ross/interactive/",
+    "quiz": [
+     "원문 요청 메시지 \"GET /index.html HTTP/1.1\"에서 방식은?",
+     [
+      "GET",
+      "/index.html",
+      "HTTP/1.1"
+     ],
+     "요청 라인: 방식 sp URL sp 버전."
+    ]
+   },
+   {
+    "page": 28,
+    "title": "HTTP 요청 메시지의 일반 형식",
+    "explanation": "요청 라인은 \"방식 sp URL sp 버전 cr lf\"입니다(sp = 공백). 헤더 라인은 \"헤더 필드 이름: 값 cr lf\"의 반복이고, 빈 줄(cr lf) 뒤에 개체 몸체(entity body)가 옵니다. 몸체는 POST에서 사용합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "요청 라인: 방식 | sp | URL | sp | 버전 | cr | lf.",
+      "헤더 라인: 헤더 필드 이름 | 값 | cr | lf (여러 줄).",
+      "빈 줄: cr | lf.",
+      "개체 몸체(entity body): POST에서 사용."
+     ],
+     "analogy": "주문서 양식: 첫 줄 \"주문 방식 / 상품 / 양식 버전\", 아래 \"항목: 값\" 줄들, 빈 줄, 그리고 필요하면 첨부 서류(몸체).",
+     "examples": [
+      {
+       "title": "POST 요청 예(보충)",
+       "code": "POST /search HTTP/1.1\\r\\n\nHost: www.somesite.com\\r\\n\n\\r\\n\nanimal=monkeys&food=banana   ← 개체 몸체",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "형식을 보여 주는 보충 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "요청 라인을 씁니다.",
+      "헤더 라인을 씁니다.",
+      "빈 줄을 넣습니다.",
+      "POST라면 몸체에 데이터를 넣습니다."
+     ],
+     "trap": [
+      "GET 요청은 보통 몸체가 비어 있습니다. 몸체는 POST에서 씁니다(원문)."
+     ],
+     "recap": "요청 형식: [방식 sp URL sp 버전 crlf] [헤더 이름: 값 crlf]* [crlf] [몸체(POST)].",
+     "source": "PDF 28쪽"
+    },
+    "quizzes": [
+     [
+      "HTTP 요청에서 개체 몸체(entity body)를 사용하는 방식은?",
+      [
+       "POST",
+       "GET",
+       "HEAD"
+      ],
+      "원문: 몸체(POST에서 사용)."
+     ],
+     [
+      "요청 라인의 순서로 옳은 것은?",
+      [
+       "방식 → URL → 버전",
+       "URL → 방식 → 버전",
+       "버전 → 방식 → URL"
+      ],
+      "원문: 방식 sp URL sp 버전 cr lf."
+     ]
+    ],
+    "image": "pages/dc12-28.jpg",
+    "text": "HTTP 요청 메시지 : 일반 포맷\n방식\nsp\n헤더 필드 이름\nURL\nsp\n버전\n값\ncr\n~\n~\n헤더 필드 이름\ncr\n값\ncr\nlf\n요청 라인\nlf\n~\n~\n~\n~\ncr\n헤더 라인\nlf\nlf\n개체 몸체 (entity body)\n~\n~\n몸체\n(POST 에서 사용 )",
+    "quiz": [
+     "HTTP 요청에서 개체 몸체(entity body)를 사용하는 방식은?",
+     [
+      "POST",
+      "GET",
+      "HEAD"
+     ],
+     "원문: 몸체(POST에서 사용)."
+    ]
+   },
+   {
+    "page": 29,
+    "title": "서식 입력 업로드: POST와 URL 방식",
+    "explanation": "웹 페이지에는 종종 서식 입력이 있습니다. POST 방식은 입력을 개체 몸체로 서버에 올립니다. URL 방식은 GET을 쓰며 입력을 요청 라인의 URL 필드로 올립니다. 예: www.somesite.com/animalsearch?monkeys&banana.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "POST 방식: 서식 입력을 개체 몸체로 업로드.",
+      "URL 방식: GET 사용, 입력을 요청 라인의 URL 필드로 업로드.",
+      "예: www.somesite.com/animalsearch?monkeys&banana."
+     ],
+     "analogy": "POST는 입력 내용을 봉투 안(몸체)에 넣어 보내는 것, URL 방식은 봉투 겉면 주소(URL)에 적어 보내는 것입니다.",
+     "examples": [
+      {
+       "title": "같은 입력, 두 방식",
+       "code": "URL 방식(GET):\n  GET /animalsearch?monkeys&banana HTTP/1.1\nPOST 방식:\n  POST /animalsearch HTTP/1.1 ... (빈 줄) monkeys&banana",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "POST 몸체 형식은 보충 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "입력이 URL의 ? 뒤에 붙으면 URL 방식(GET).",
+      "입력이 빈 줄 뒤 몸체에 있으면 POST."
+     ],
+     "trap": [
+      "URL 방식은 입력이 URL에 그대로 보이므로 주소창·기록에 남을 수 있습니다(교재 보충)."
+     ],
+     "recap": "서식 입력: POST(몸체) 또는 URL 방식(GET, URL에 ?로 붙임).",
+     "source": "PDF 29쪽"
+    },
+    "quizzes": [
+     [
+      "URL 방식으로 서식 입력을 올릴 때 쓰는 HTTP 방식은?",
+      [
+       "GET",
+       "POST",
+       "DELETE"
+      ],
+      "원문: URL 방식 — GET 방식을 사용한다."
+     ],
+     [
+      "www.somesite.com/animalsearch?monkeys&banana에서 입력값이 담긴 곳은?",
+      [
+       "요청 라인의 URL 필드",
+       "개체 몸체",
+       "Host 헤더"
+      ],
+      "원문: 입력은 요청라인의 URL 필드를 통해 업로드."
+     ]
+    ],
+    "image": "pages/dc12-29.jpg",
+    "text": "서식 입력의 업로드\nPOST 방식 :\n 웹페이지에는 종종 서식\n입력이 포함되어 있다 .\n 입력은 개체 몸체를 통해\n서버로 업로드된다 .\nURL 방식 :\n GET 방식을 사용한다\n 입력은 요청라인의 URL\n필드를 통해 업로드된다 :\nwww.somesite.com/animalsearch?monkeys&banana",
+    "quiz": [
+     "URL 방식으로 서식 입력을 올릴 때 쓰는 HTTP 방식은?",
+     [
+      "GET",
+      "POST",
+      "DELETE"
+     ],
+     "원문: URL 방식 — GET 방식을 사용한다."
+    ]
+   },
+   {
+    "page": 30,
+    "title": "HTTP 방식의 종류",
+    "explanation": "HTTP/1.0의 방식은 GET, POST, HEAD입니다. HEAD는 요청한 객체를 응답에서 빼도록 합니다. HTTP/1.1은 GET, POST, HEAD에 더해 PUT(객체 몸체의 파일을 URL 필드에 지정한 경로에 업로드)과 DELETE(URL 필드에 지정한 파일을 지움)를 둡니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "HTTP/1.0: GET, POST, HEAD.",
+      "HEAD: 요청된 객체를 응답에서 제외(헤더만 받음).",
+      "HTTP/1.1: GET, POST, HEAD + PUT, DELETE.",
+      "PUT: 객체 몸체의 파일을 URL 필드의 경로에 업로드.",
+      "DELETE: URL 필드에 지정된 파일 삭제."
+     ],
+     "analogy": "HEAD는 \"상품은 말고 상품 정보 라벨만 보여 주세요\", PUT은 \"이 파일을 이 자리에 올려 주세요\", DELETE는 \"이 파일을 지워 주세요\"입니다.",
+     "examples": [
+      {
+       "title": "방식 고르기",
+       "code": "페이지 받기 → GET\n객체 내용 없이 헤더만 확인 → HEAD\n서버에 파일 올리기(경로 지정) → PUT\n서버 파일 삭제 → DELETE",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "원하는 동작을 정합니다.",
+      "HTTP 버전에서 그 방식이 지원되는지 확인합니다(PUT·DELETE는 1.1)."
+     ],
+     "trap": [
+      "PUT과 DELETE는 HTTP/1.1에서 추가된 방식입니다. HTTP/1.0에는 없습니다."
+     ],
+     "recap": "HTTP/1.0: GET·POST·HEAD(객체 제외) / HTTP/1.1: + PUT(업로드)·DELETE(삭제).",
+     "source": "PDF 30쪽"
+    },
+    "quizzes": [
+     [
+      "요청한 객체를 응답에서 제외하도록 하는 방식은?",
+      [
+       "HEAD",
+       "GET",
+       "PUT"
+      ],
+      "원문: HEAD — 요청된 객체는 응답에서 제외하도록 함."
+     ],
+     [
+      "HTTP/1.1에서 추가된 방식은?",
+      [
+       "PUT, DELETE",
+       "GET, POST",
+       "HEAD"
+      ],
+      "원문: HTTP/1.1 — GET, POST, HEAD, PUT, DELETE."
+     ],
+     [
+      "URL 필드에 지정된 파일을 지우는 방식은?",
+      [
+       "DELETE",
+       "HEAD",
+       "POST"
+      ],
+      "원문: DELETE — URL 필드에 지정된 파일을 지움."
+     ]
+    ],
+    "image": "pages/dc12-30.jpg",
+    "text": "방식의 종류\nHTTP/1.0:\n GET\n POST\n HEAD\n• 요청된 객체는\n응답에서 제외하도록\n함\nHTTP/1.1:\n GET, POST, HEAD\n PUT\n• 객체 몸체의 파일을\nURL 필드에 지정한\n경로에 업로드함\n DELETE\n• URL 필드에 지정된\n파일을 지움",
+    "quiz": [
+     "요청한 객체를 응답에서 제외하도록 하는 방식은?",
+     [
+      "HEAD",
+      "GET",
+      "PUT"
+     ],
+     "원문: HEAD — 요청된 객체는 응답에서 제외하도록 함."
+    ]
+   },
+   {
+    "page": 31,
+    "title": "HTTP 응답 메시지",
+    "explanation": "HTTP 응답은 상태 라인(프로토콜, 상태 코드, 상태 문장), 헤더 라인들, 빈 줄, 데이터(예: 요청된 HTML 파일)로 이루어집니다. 원문 예: \"HTTP/1.1 200 OK\", Date, Server: Apache/2.0.52 (CentOS), Last-Modified, ETag, Accept-Ranges: bytes, Content-Length: 2652, Keep-Alive: timeout=10, max=100, Connection: Keep-Alive, Content-Type: text/html; charset=ISO-8859-1, 그 뒤 data.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "상태 라인: 프로토콜 | 상태 코드 | 상태 문장 — 예: HTTP/1.1 200 OK.",
+      "헤더 라인: Date, Server, Last-Modified, ETag, Accept-Ranges, Content-Length, Keep-Alive, Connection, Content-Type.",
+      "빈 줄 뒤 데이터(요청된 HTML 파일 등)."
+     ],
+     "analogy": "택배 송장 첫 줄 \"배송 성공(200 OK)\", 아래에 보낸 날짜·업체·무게(Content-Length)·내용물 종류(Content-Type), 그다음 상자 내용물(데이터).",
+     "examples": [
+      {
+       "title": "헤더 읽기",
+       "code": "Content-Length: 2652  → 데이터 2652바이트\nContent-Type: text/html → HTML 문서\nLast-Modified: Tue, 30 Oct 2007 → 객체 마지막 수정 시각(43쪽 조건부 GET과 연결)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "상태 라인에서 성공 여부(상태 코드)를 봅니다.",
+      "헤더에서 길이·형식·수정 시각을 봅니다.",
+      "빈 줄 뒤 데이터를 읽습니다."
+     ],
+     "trap": [
+      "응답의 첫 줄은 요청 라인이 아니라 상태 라인입니다(버전이 맨 앞)."
+     ],
+     "recap": "HTTP 응답 = 상태 라인(버전 코드 문장) + 헤더(Date, Server, Content-Length, Content-Type…) + 빈 줄 + 데이터.",
+     "source": "PDF 31쪽"
+    },
+    "quizzes": [
+     [
+      "원문 응답 예의 상태 라인은?",
+      [
+       "HTTP/1.1 200 OK",
+       "GET /index.html HTTP/1.1",
+       "Content-Length: 2652"
+      ],
+      "원문: 상태라인(프로토콜, 상태코드, 상태문장)."
+     ],
+     [
+      "원문 응답에서 데이터 길이를 알려 주는 헤더는?",
+      [
+       "Content-Length",
+       "Content-Type",
+       "ETag"
+      ],
+      "Content-Length: 2652."
+     ]
+    ],
+    "image": "pages/dc12-31.jpg",
+    "text": "HTTP 응답 메시지\n상태라인 (status line)\n( 프로토콜 , 상태코드 , 상태문장 )\n헤더라인\n(header lines)\n데이터 ,\n예 : 요청된\nHTML 파일\nHTTP/1.1 200 OK\\r\\n\nDate: Sun, 26 Sep 2010 20:09:20 GMT\\r\\n\nServer: Apache/2.0.52 (CentOS)\\r\\n\nLast-Modified: Tue, 30 Oct 2007 17:00:02\nGMT\\r\\n\nETag: \"17dc6-a5c-bf716880\"\\r\\n\nAccept-Ranges: bytes\\r\\n\nContent-Length: 2652\\r\\n\nKeep-Alive: timeout=10, max=100\\r\\n\nConnection: Keep-Alive\\r\\n\nContent-Type: text/html; charset=ISO-8859-1\\\nr\\n\n\\r\\n\ndata data data data data ...\n* Check out the online interactive exercises for more\nexamples: http://gaia.cs.umass.edu/kurose_ross/interactive/",
+    "quiz": [
+     "원문 응답 예의 상태 라인은?",
+     [
+      "HTTP/1.1 200 OK",
+      "GET /index.html HTTP/1.1",
+      "Content-Length: 2652"
+     ],
+     "원문: 상태라인(프로토콜, 상태코드, 상태문장)."
+    ]
+   },
+   {
+    "page": 32,
+    "title": "HTTP 응답 상태 코드",
+    "explanation": "상태 코드는 서버가 보내는 응답 메시지의 첫 줄에 표시됩니다. 예: 200 OK(요청 성공, 요청한 객체가 뒤에 옴), 301 Moved Permanently(객체가 이동, 새 위치는 Location:에 표시), 400 Bad Request(서버가 요청을 이해할 수 없음), 404 Not Found(요청한 문서가 서버에 없음), 505 HTTP Version Not Supported.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "200 OK: 요청 성공, 요청한 객체가 이 메시지 뒤에.",
+      "301 Moved Permanently: 객체가 이동, 새 위치는 Location: 헤더에.",
+      "400 Bad Request: 서버가 요청을 이해할 수 없음.",
+      "404 Not Found: 요청한 문서가 서버에 없음.",
+      "505 HTTP Version Not Supported."
+     ],
+     "analogy": "200은 \"여기 있어요\", 301은 \"이사 갔어요, 새 주소는…\", 400은 \"무슨 말인지 모르겠어요\", 404는 \"그런 문서 없어요\", 505는 \"그 버전 말투는 못 알아들어요\"입니다.",
+     "examples": [
+      {
+       "title": "상황 → 코드",
+       "code": "정상 페이지 → 200\n주소가 바뀐 페이지 → 301 + Location: 새 주소\n오타로 없는 파일 요청 → 404\n요청 형식이 깨짐 → 400",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "응답 첫 줄의 숫자를 봅니다.",
+      "2xx 성공, 3xx 이동, 4xx 클라이언트 요청 문제, 5xx 서버 쪽 문제로 나눕니다(교재 보충)."
+     ],
+     "trap": [
+      "301에서 새 위치는 응답 헤더 Location:에 들어 있습니다."
+     ],
+     "recap": "상태 코드: 200 OK, 301 Moved Permanently(Location:), 400 Bad Request, 404 Not Found, 505 Version Not Supported.",
+     "source": "PDF 32쪽"
+    },
+    "quizzes": [
+     [
+      "요청한 문서가 서버에 없을 때의 상태 코드는?",
+      [
+       "404",
+       "400",
+       "301"
+      ],
+      "원문: 404 Not Found."
+     ],
+     [
+      "301 Moved Permanently 응답에서 새 위치가 표시되는 헤더는?",
+      [
+       "Location:",
+       "Host:",
+       "Content-Type:"
+      ],
+      "원문: 새 위치는 이 메시지 뒤에 표시되어 있다(Location:)."
+     ],
+     [
+      "서버가 요청을 이해할 수 없을 때의 상태 코드는?",
+      [
+       "400",
+       "404",
+       "505"
+      ],
+      "원문: 400 Bad Request."
+     ]
+    ],
+    "image": "pages/dc12-32.jpg",
+    "text": "HTTP 응답의 상태 코드\n 상태 코드가 서버에서 클라이언트로의 응답 메시지\n첫번째 줄에 표시된다 .\n 코드의 예 :\n200 OK\n• 요청이 성공했고 , 요청된 객체가 이 메시지 뒤에 보내진다\n301 Moved Permanently\n• 요청된 객체가 이동되었고 , 새 위치는 이 메시지 뒤에 표시되어\n있다 (Location:)\n400 Bad Request\n• 서버가 요청을 이해할 수 없다\n404 Not Found\n• 요청한 문서가 서버에 없다\n505 HTTP Version Not Supported",
+    "quiz": [
+     "요청한 문서가 서버에 없을 때의 상태 코드는?",
+     [
+      "404",
+      "400",
+      "301"
+     ],
+     "원문: 404 Not Found."
+    ]
+   },
+   {
+    "page": 33,
+    "title": "HTTP 직접 시도해 보기",
+    "explanation": "1. telnet gaia.cs.umass.edu 80으로 웹 서버 80번 포트(HTTP 기본 포트)에 TCP 연결을 엽니다. 입력하는 것은 그 포트로 보내집니다. 2. GET 요청을 입력합니다: \"GET /kurose_ross/interactive/index.php HTTP/1.1\", \"Host: gaia.cs.umass.edu\", 그리고 Enter를 두 번 눌러 최소한의(그러나 완전한) GET 요청을 보냅니다. 3. 서버의 응답 메시지를 봅니다(또는 Wireshark로 캡처).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "1. telnet gaia.cs.umass.edu 80 — 80번 포트에 TCP 연결.",
+      "2. GET /kurose_ross/interactive/index.php HTTP/1.1 + Host: gaia.cs.umass.edu + Enter 두 번.",
+      "3. 서버 응답 확인(또는 Wireshark)."
+     ],
+     "analogy": "HTTP가 사람이 읽을 수 있는 글자(ASCII)라서, 브라우저 없이도 키보드로 직접 주문서를 써 보낼 수 있습니다.",
+     "examples": [
+      {
+       "title": "입력 순서",
+       "code": "$ telnet gaia.cs.umass.edu 80\nGET /kurose_ross/interactive/index.php HTTP/1.1\nHost: gaia.cs.umass.edu\n(Enter)\n(Enter)  ← 빈 줄 = 헤더 끝\n→ HTTP/1.1 200 OK ... 응답 표시",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "telnet으로 80번 포트에 TCP 연결을 엽니다.",
+      "요청 라인과 Host 헤더를 입력합니다.",
+      "빈 줄(Enter 두 번)로 요청을 끝냅니다.",
+      "응답을 읽습니다."
+     ],
+     "trap": [
+      "Enter를 두 번 누르는 이유는 빈 줄이 헤더의 끝이기 때문입니다(27쪽)."
+     ],
+     "recap": "telnet 호스트 80 → GET 요청 라인 + Host 헤더 + 빈 줄 → 서버 응답 확인.",
+     "source": "PDF 33쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 HTTP 서버에 직접 접속할 때 쓰는 명령은?",
+      [
+       "telnet gaia.cs.umass.edu 80",
+       "ping gaia.cs.umass.edu",
+       "ftp gaia.cs.umass.edu"
+      ],
+      "원문 1단계."
+     ],
+     [
+      "GET 요청을 입력한 뒤 Enter를 두 번 누르는 이유는?",
+      [
+       "빈 줄로 헤더의 끝을 알리기 위해",
+       "연결을 끊기 위해",
+       "포트 번호를 바꾸기 위해"
+      ],
+      "27쪽: 빈 줄(\\r\\n)이 헤더 라인의 끝."
+     ]
+    ],
+    "image": "pages/dc12-33.jpg",
+    "text": "직접 HTTP ( 클라이언트측 ) 시도해 보기\n1. Telnet 을 이용해 원하는 웹서버에 접속 :\ntelnet gaia.cs.umass.edu 80\ngaia.cs.umass.edu 호스트의\n80 번 포트 (HTTP 디폴트 포트 ) 에\nTCP 연결을 설립한다 .\n타이핑하는 것은 gaia.cs.umass.edu 의\n80 번 포트로 보내어진다 .\n2. GET HTTP 요청을 타이핑 :\nGET /kurose_ross/interactive/index.php HTTP/1.1\nHost: gaia.cs.umass.edu\n이것을 타이핑하면 ( 마지막에\nEnter 를 두번 입력 ), 이 최소한의\n( 그러나 완전한 ) GET 요청을\nHTTP 서버로 보내게 된다 .\n3. HTTP 서버가 보내주는 응답 메시지를 보자 !\n(or use Wireshark to look at captured HTTP request/response)",
+    "quiz": [
+     "원문에서 HTTP 서버에 직접 접속할 때 쓰는 명령은?",
+     [
+      "telnet gaia.cs.umass.edu 80",
+      "ping gaia.cs.umass.edu",
+      "ftp gaia.cs.umass.edu"
+     ],
+     "원문 1단계."
+    ]
+   },
+   {
+    "page": 34,
+    "title": "쿠키(cookies)",
+    "explanation": "많은 웹사이트가 쿠키를 씁니다. 쿠키의 네 요소: 1) HTTP 응답 메시지의 쿠키 헤더 라인(set-cookie), 2) 다음 HTTP 요청 메시지의 쿠키 헤더 라인(cookie), 3) 사용자 호스트에 저장된 쿠키 파일(브라우저가 관리), 4) 웹사이트 백엔드 데이터베이스. 예: Susan이 PC로 특정 전자상거래 사이트에 처음 접속하면, 첫 HTTP 요청이 도착할 때 웹사이트가 고유 ID와 그 ID에 대한 백엔드 데이터베이스 항목을 만듭니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "① HTTP 응답의 쿠키 헤더 라인(set-cookie).",
+      "② 다음 HTTP 요청의 쿠키 헤더 라인(cookie).",
+      "③ 사용자 호스트의 쿠키 파일(브라우저 관리).",
+      "④ 웹사이트 백엔드 데이터베이스.",
+      "예: Susan의 첫 접속 → 사이트가 고유 ID + 백엔드 DB 항목 생성."
+     ],
+     "analogy": "비상태 자판기(HTTP)에 손님 번호표(쿠키)를 도입한 것입니다. 처음 온 손님에게 번호표를 주고(set-cookie), 다음에 번호표를 보여 주면(cookie) 장부(DB)에서 기록을 찾습니다.",
+     "examples": [
+      {
+       "title": "네 요소 짝짓기",
+       "code": "서버 → 브라우저: set-cookie: 1678       (①)\n브라우저: 쿠키 파일에 \"amazon 1678\" 저장 (③)\n브라우저 → 서버: cookie: 1678           (②)\n서버: DB에서 1678 기록 조회             (④)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "첫 요청이 오면 서버가 고유 ID를 만듭니다.",
+      "응답의 set-cookie로 ID를 보냅니다.",
+      "브라우저가 쿠키 파일에 저장합니다.",
+      "이후 요청마다 cookie 헤더로 ID를 보내고, 서버는 DB에서 찾습니다."
+     ],
+     "trap": [
+      "쿠키는 HTTP를 상태 있는 프로토콜로 바꾸는 것이 아닙니다. HTTP는 여전히 비상태이고, 쿠키 헤더로 상태 정보를 실어 나르는 것입니다."
+     ],
+     "recap": "쿠키 4요소: 응답의 set-cookie, 요청의 cookie, 브라우저의 쿠키 파일, 사이트 백엔드 DB.",
+     "source": "PDF 34쪽"
+    },
+    "quizzes": [
+     [
+      "쿠키의 네 요소가 아닌 것은?",
+      [
+       "라우터의 포워딩 테이블",
+       "HTTP 응답의 쿠키 헤더 라인",
+       "사용자 호스트의 쿠키 파일",
+       "웹사이트 백엔드 데이터베이스"
+      ],
+      "원문 네 가지 요소에 포워딩 테이블은 없습니다."
+     ],
+     [
+      "사용자 호스트의 쿠키 파일을 관리하는 것은?",
+      [
+       "브라우저",
+       "웹 서버",
+       "DNS 서버"
+      ],
+      "원문: 사용자 호스트에 저장된 쿠키 파일(브라우저가 관리)."
+     ]
+    ],
+    "image": "pages/dc12-34.jpg",
+    "text": "사용자 - 서버 상태 : 쿠키\n(cookies)\n많은 웹사이트에서 쿠키를\n사용한다\n네 가지 요소 :\n1) HTTP 응답 메시지의\n쿠키 헤더 라인\n2) 다음 HTTP 요청\n메시지의 쿠키 헤더\n라인\n3) 사용자 호스트에\n저장된 쿠키 파일 (\n브라우저가 관리 )\n4) 웹사이트 백엔드의\n데이터베이스\n예:\n Susan 은 항상 PC 에서\n인터넷에 접속한다\n 특정 전자상거래 사이트에\n처음으로 접속한다\n 최초의 HTTP 요청이\n도착하면 , 웹사이트는\n다음을 생성한다 :\n• 고유 ID\n• 이 ID 에 대한 백엔드\n데이터베이스의 엔트리",
+    "quiz": [
+     "쿠키의 네 요소가 아닌 것은?",
+     [
+      "라우터의 포워딩 테이블",
+      "HTTP 응답의 쿠키 헤더 라인",
+      "사용자 호스트의 쿠키 파일",
+      "웹사이트 백엔드 데이터베이스"
+     ],
+     "원문 네 가지 요소에 포워딩 테이블은 없습니다."
+    ]
+   },
+   {
+    "page": 35,
+    "title": "쿠키로 상태 유지하기",
+    "explanation": "원문 그림: 클라이언트의 쿠키 파일에는 이미 \"ebay 8734\"가 있습니다. Amazon에 처음 일반 HTTP 요청을 보내면 Amazon 서버가 사용자 ID 1678을 만들고 백엔드 DB에 항목을 생성한 뒤, 응답에 \"set-cookie: 1678\"을 넣습니다. 쿠키 파일은 \"ebay 8734, amazon 1678\"이 됩니다. 이후 요청에는 \"cookie: 1678\"이 붙고, 서버는 DB에 접속해 쿠키에 해당하는 동작을 합니다. 1주일 후에도 같은 쿠키로 같은 동작을 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "초기 쿠키 파일: ebay 8734.",
+      "Amazon 첫 요청 → 서버가 ID 1678 생성, 백엔드 DB 항목 생성 → 응답에 set-cookie: 1678.",
+      "쿠키 파일: ebay 8734, amazon 1678.",
+      "다음 요청: cookie: 1678 → 서버가 DB 접속 → 쿠키에 해당하는 동작.",
+      "1주일 후: 같은 cookie: 1678로 같은 사용자로 인식."
+     ],
+     "analogy": "가게마다 다른 회원 번호(ebay 8734, amazon 1678)를 지갑(쿠키 파일)에 넣어 두고, 그 가게에 갈 때 해당 번호를 내미는 것입니다.",
+     "examples": [
+      {
+       "title": "메시지 흐름",
+       "code": "요청 1: (cookie 없음) → 응답: set-cookie: 1678\n요청 2: cookie: 1678 → 서버: 1678의 장바구니·추천 정보 사용\n1주일 후 요청: cookie: 1678 → 같은 사용자로 인식",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "첫 방문 응답에서 set-cookie를 받습니다.",
+      "브라우저가 사이트별로 쿠키를 저장합니다.",
+      "같은 사이트에 요청할 때 해당 cookie를 보냅니다."
+     ],
+     "trap": [
+      "Amazon에 보낼 때는 amazon의 쿠키(1678)만 보냅니다. ebay 쿠키(8734)는 ebay에 보낼 때 씁니다."
+     ],
+     "recap": "쿠키 흐름: 첫 응답 set-cookie: ID → 쿠키 파일 저장 → 이후 요청 cookie: ID → 서버가 DB로 사용자 식별.",
+     "source": "PDF 35쪽"
+    },
+    "quizzes": [
+     [
+      "원문 그림에서 Amazon 서버가 만든 사용자 ID는?",
+      [
+       "1678",
+       "8734",
+       "80"
+      ],
+      "원문: Amazon 서버가 사용자를 위해 ID 1678 생성."
+     ],
+     [
+      "서버가 쿠키 ID를 처음 알려 줄 때 쓰는 응답 헤더는?",
+      [
+       "set-cookie",
+       "cookie",
+       "Location"
+      ],
+      "원문: set-cookie: 1678."
+     ]
+    ],
+    "image": "pages/dc12-35.jpg",
+    "text": "쿠키 : “ 상태”를 유지한다 (cont.)\nclient\nebay 8734\n쿠키 파일\nebay 8734\namazon 1678\nserver\n일반적 http 요청 메시지\n일반적 http 응답\nset-cookie: 1678\n일반적 http 요청 메시지\ncookie: 1678\n일반적 http 응답 메시지\nAmazon 서버가\n사용자를 위해\nID 1678 생성\n쿠키에\n해당하는\n동작\n1 주일 후 :\nebay 8734\namazon 1678\n일반적 http 요청 메시지\ncookie: 1678\n일반적 http 응답 메시지\n백엔드\n엔트리\n데이터베이스\n생성\n접속\n접속\n쿠키에\n해당하는\n동작",
+    "quiz": [
+     "원문 그림에서 Amazon 서버가 만든 사용자 ID는?",
+     [
+      "1678",
+      "8734",
+      "80"
+     ],
+     "원문: Amazon 서버가 사용자를 위해 ID 1678 생성."
+    ]
+   },
+   {
+    "page": 36,
+    "title": "쿠키의 용도와 사생활",
+    "explanation": "쿠키의 용도: 권한 확인, 쇼핑카트, 추천, 사용자 세션 상태(웹 기반 전자메일). 쿠키와 사생활 침해: 쿠키를 통해 웹사이트는 사용자 정보를 많이 수집할 수 있고 개인 정보를 제3자에게 팔 수도 있습니다. \"상태\"를 유지하는 방법은 프로토콜 양단이 여러 트랜잭션에 걸쳐 상태를 유지하는 것과, 쿠키처럼 HTTP 메시지로 상태를 전달하는 것이 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "용도: 권한 확인, 쇼핑카트, 추천, 사용자 세션 상태(웹 메일).",
+      "사생활: 웹사이트가 사용자 정보를 많이 수집 가능, 제3자에게 팔 수도 있음.",
+      "상태 유지 방법 ① 프로토콜 양단이 여러 트랜잭션에 걸쳐 송수신측 상태 유지.",
+      "상태 유지 방법 ② 쿠키 — HTTP 메시지로 상태 전달."
+     ],
+     "analogy": "회원 번호 덕분에 장바구니가 유지되고 추천도 받지만, 가게가 내 구매 기록을 모아 다른 곳에 넘길 수도 있습니다.",
+     "examples": [
+      {
+       "title": "용도별 예",
+       "code": "로그인 상태 유지 → 권한 확인 / 세션 상태\n장바구니 담기 → 쇼핑카트\n\"이 상품을 본 사람이 산 상품\" → 추천",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "쿠키가 해결하는 문제(비상태 HTTP에서 사용자 구분)를 떠올립니다.",
+      "용도 네 가지를 정리합니다.",
+      "사생활 문제를 함께 기억합니다."
+     ],
+     "trap": [
+      "쿠키는 편리함과 사생활 침해 가능성을 함께 가집니다(원문 \"참고\")."
+     ],
+     "recap": "쿠키 용도: 권한·장바구니·추천·세션. 단점: 정보 수집·제3자 판매 우려.",
+     "source": "PDF 36쪽"
+    },
+    "quizzes": [
+     [
+      "원문이 든 쿠키의 용도가 아닌 것은?",
+      [
+       "IP 주소 할당",
+       "권한 확인",
+       "쇼핑카트",
+       "추천"
+      ],
+      "원문 용도: 권한 확인, 쇼핑카트, 추천, 사용자 세션 상태."
+     ],
+     [
+      "원문에서 쿠키와 관련해 지적한 문제는?",
+      [
+       "사생활 침해(정보 수집, 제3자 판매)",
+       "라우터 과부하",
+       "DNS 캐시 오염"
+      ],
+      "원문: 쿠키와 사생활 침해."
+     ]
+    ],
+    "image": "pages/dc12-36.jpg",
+    "text": "쿠키 (cont.)\n쿠키의 용도 :\n 권한 확인\n 쇼핑카트\n 추천\n 사용자 세션 상태 ( 웹\n기반의 전자메일 )\n쿠키와 사생활 침해 :\n참고\n 쿠키를 통해 웹사이트는\n사용자 정보를 많이\n수집할 수 있다\n 개인 정보를 제 3 자에게\n팔 수도 있다 .\n“ 상태”를 유지하는 방법 :\n 프로토콜의 양단 : 다수의 트랜잭션에\n걸쳐서 송수신측에 상태를 유지함\n 쿠키 : http 메시지를 통해 상태 전달",
+    "quiz": [
+     "원문이 든 쿠키의 용도가 아닌 것은?",
+     [
+      "IP 주소 할당",
+      "권한 확인",
+      "쇼핑카트",
+      "추천"
+     ],
+     "원문 용도: 권한 확인, 쇼핑카트, 추천, 사용자 세션 상태."
+    ]
+   },
+   {
+    "page": 37,
+    "title": "웹 캐시(proxy server)",
+    "explanation": "웹 캐시의 목표는 기점 서버(origin server)의 개입 없이 클라이언트의 요구를 처리하는 것입니다. 브라우저가 캐시를 쓰도록 설정하면 모든 HTTP 요청을 캐시로 보냅니다. 캐시에 객체가 있으면 그것을 보내고, 없으면 캐시가 기점 서버에 객체를 요청해 받은 뒤 클라이언트에 돌려줍니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "목표: 기점 서버 개입 없이 클라이언트 요구 서비스.",
+      "브라우저가 캐시를 사용하도록 설정 → 모든 HTTP 요청을 캐시로.",
+      "캐시에 객체 있음 → 바로 전송.",
+      "없음 → 캐시가 기점 서버에 요청 → 받은 객체를 클라이언트에 전달(그리고 보관)."
+     ],
+     "analogy": "동네 도서관(캐시)에 책이 있으면 바로 빌리고, 없으면 도서관이 본관(기점 서버)에서 가져와 빌려주면서 한 권 비치해 둡니다.",
+     "examples": [
+      {
+       "title": "두 경우",
+       "code": "적중(hit): 브라우저 → 캐시 → (보관된 객체) → 브라우저\n실패(miss): 브라우저 → 캐시 → 기점 서버 → 캐시 → 브라우저",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "브라우저가 캐시에 요청합니다.",
+      "캐시에 있으면 바로 응답합니다.",
+      "없으면 기점 서버에서 받아 응답합니다."
+     ],
+     "trap": [
+      "웹 캐시는 브라우저 안의 캐시가 아니라 네트워크에 있는 proxy server입니다(원문 제목)."
+     ],
+     "recap": "웹 캐시(proxy): 있으면 바로, 없으면 기점 서버에서 받아 전달.",
+     "source": "PDF 37쪽"
+    },
+    "quizzes": [
+     [
+      "웹 캐시에 요청한 객체가 없을 때 캐시가 하는 일은?",
+      [
+       "기점 서버에 객체를 요청하고 받아서 클라이언트에 돌려준다",
+       "404를 보낸다",
+       "클라이언트에게 기점 서버로 직접 가라고 한다"
+      ],
+      "원문: 없으면 캐시가 기점서버에 객체를 요청하고, 그것을 클라이언트에 돌려줌."
+     ],
+     [
+      "웹 캐시의 다른 이름은?",
+      [
+       "proxy server",
+       "origin server",
+       "DNS server"
+      ],
+      "원문 제목: 웹 캐시(Web caches, proxy server)."
+     ]
+    ],
+    "image": "pages/dc12-37.jpg",
+    "text": "웹 캐시 (Web caches, proxy\nserver)\n목표 : 기점서버의 개입 없이 클라이언트의 요구를 서비스\n 브라우저가 캐시를\n사용하도록 설정\n 브라우저는 모든 HTTP\n요청을 캐시로 보냄\n• 캐시에 객체가 있으면 :\n그걸 전송\n• 없으면 캐시가\n기점서버에 객체를\n요청하고 , 그것을\n클라이언트에 돌려줌\nHT\nTP\nr\n웹 캐시\n(proxy server)\nequ\nest\nesp\nons\ne\nt\ns\nue\nq\ne\ne\nPr\nns\nT\no\nT\np\nH\nes\nr\nTP\nT\nH\nH\nclient TTP\nr\nclient\nst\ne\nu\nr eq\nP\nT\nse\nn\no\nHT\np\n기점서버\nr es\nP\nT\n(origin\nHT\nServer)\norigin\nserver",
+    "quiz": [
+     "웹 캐시에 요청한 객체가 없을 때 캐시가 하는 일은?",
+     [
+      "기점 서버에 객체를 요청하고 받아서 클라이언트에 돌려준다",
+      "404를 보낸다",
+      "클라이언트에게 기점 서버로 직접 가라고 한다"
+     ],
+     "원문: 없으면 캐시가 기점서버에 객체를 요청하고, 그것을 클라이언트에 돌려줌."
+    ]
+   },
+   {
+    "page": 38,
+    "title": "웹 캐시의 역할과 사용 이유",
+    "explanation": "캐시는 서버와 클라이언트 역할을 동시에 합니다. 원래 요청한 클라이언트에게는 서버이고, 기점 서버에게는 클라이언트입니다. 캐시는 주로 ISP(대학, 기업, 가정 ISP)가 설치합니다. 사용 이유는 클라이언트 요청의 응답 시간 감소, 기관 접속 링크의 트래픽 감소, 그리고 인터넷에 캐시가 많이 쓰여 \"가난한\" 콘텐츠 제공자도 효과적으로 전달할 수 있다는 점입니다(P2P 파일 공유도 비슷).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "캐시 = 클라이언트에게는 서버, 기점 서버에게는 클라이언트.",
+      "주로 ISP가 설치(대학, 기업, 가정 ISP).",
+      "이유 ① 응답 시간 감소.",
+      "이유 ② 기관 접속 링크 트래픽 감소.",
+      "이유 ③ \"가난한\" 콘텐츠 제공자의 효과적 전달(P2P 파일 공유와 비슷)."
+     ],
+     "analogy": "동네 도서관은 주민에게는 책을 빌려주는 곳(서버), 본관에게는 책을 빌리는 손님(클라이언트)입니다.",
+     "examples": [
+      {
+       "title": "역할 전환",
+       "code": "브라우저 ──요청──▶ 캐시   (캐시 = 서버 역할)\n캐시 ──요청──▶ 기점 서버 (캐시 = 클라이언트 역할)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "캐시가 누구와 통신하는지에 따라 역할을 정합니다.",
+      "사용 이유를 지연·트래픽·콘텐츠 제공자 관점으로 정리합니다."
+     ],
+     "trap": [
+      "캐시는 보통 콘텐츠 제공자가 아니라 ISP(대학·기업·가정 ISP)가 설치합니다(원문)."
+     ],
+     "recap": "웹 캐시: 서버이자 클라이언트, ISP가 설치. 이유: 응답 시간↓, 접속 링크 트래픽↓, 작은 제공자도 효율적 전달.",
+     "source": "PDF 38쪽"
+    },
+    "quizzes": [
+     [
+      "웹 캐시가 기점 서버에 대해 하는 역할은?",
+      [
+       "클라이언트",
+       "서버",
+       "DNS 리졸버"
+      ],
+      "원문: 기점 서버에게는 클라이언트."
+     ],
+     [
+      "원문이 든 웹 캐시 사용 이유가 아닌 것은?",
+      [
+       "기점 서버의 IP 주소를 숨기기 위해",
+       "클라이언트 요청에 대한 응답 시간 감소",
+       "기관 접속 링크의 트래픽 감소"
+      ],
+      "원문 이유: 응답 시간 감소, 접속 링크 트래픽 감소, 가난한 콘텐츠 제공자 지원."
+     ]
+    ],
+    "image": "pages/dc12-38.jpg",
+    "text": "웹 캐시 (cont.)\n 캐시는 서버와\n클라이언트 역할을\n동시에 수행\n• 원래 요청한\n클라이언트에게는 서버\n• 기점 서버에게는\n클라이언트\n 캐시는 주로 ISP 에\n의해 설치된다 . ( 대\n학 , 기업 , 가정 ISP)\n웹 캐시 사용 이유 ?\n 클라이언트 요청에 대한\n응답 시간 감소\n 기관 접속 링크의 트래픽\n감소\n 인터넷에서 캐시가 많이\n사용됨 : “ 가난한”\n컨텐츠 제공자가\n효과적으로 전달할 수\n있도록 (P2P 파일\n공유도 비슷함 )",
+    "quiz": [
+     "웹 캐시가 기점 서버에 대해 하는 역할은?",
+     [
+      "클라이언트",
+      "서버",
+      "DNS 리졸버"
+     ],
+     "원문: 기점 서버에게는 클라이언트."
+    ]
+   },
+   {
+    "page": 39,
+    "title": "웹 캐시 예: 캐시가 없을 때",
+    "explanation": "가정: 평균 객체 크기 1 Mbits, 브라우저의 기점 서버 요청률 15/sec, 평균 데이터율 15 Mbps, 기관 라우터에서 기점 서버까지 RTT 2 sec, 접속 링크 속도 15 Mbps, 기관 LAN 100 Mbps. 결과: LAN 사용률 15%, 접속 링크 사용률 100%(문제!), 총 지연 = 인터넷 지연 + 접속 지연 + LAN 지연 = 2 sec + minutes + usecs.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "가정: 객체 1 Mbits, 요청률 15/sec → 데이터율 15 Mbps.",
+      "RTT(기관 라우터 ↔ 기점 서버): 2 sec.",
+      "접속 링크 15 Mbps, LAN 100 Mbps.",
+      "LAN 사용률 = 15/100 = 15%.",
+      "접속 링크 사용률 = 15/15 = 100% → problem!",
+      "총 지연 = 2 sec + minutes + usecs (접속 링크 큐잉 지연이 분 단위)."
+     ],
+     "analogy": "15차선 분량의 차가 15차선 다리(접속 링크)에 몰리면 다리 사용률이 100%가 되어 끝없이 밀립니다(1장 트래픽 강도 La/R ≈ 1).",
+     "examples": [
+      {
+       "title": "사용률 계산",
+       "code": "데이터율 = 15 요청/s × 1 Mbit = 15 Mbps\nLAN 사용률 = 15 / 100 = 0.15 (15%)\n접속 링크 사용률 = 15 / 15 = 1 (100%)\n→ 트래픽 강도 ≈ 1 → 큐잉 지연이 매우 커짐(분 단위)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "LAN 15%, 접속 링크 100%",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "데이터율 = 요청률 × 객체 크기.",
+      "각 링크의 사용률 = 데이터율 / 링크 속도.",
+      "사용률이 1에 가까운 링크에서 지연이 폭증합니다."
+     ],
+     "trap": [
+      "문제는 LAN(15%)이 아니라 접속 링크(100%)입니다."
+     ],
+     "recap": "캐시 없음: 데이터율 15 Mbps → LAN 15%, 접속 링크 100% → 총 지연 2 s + 분 단위.",
+     "source": "PDF 39쪽"
+    },
+    "quizzes": [
+     [
+      "원문 예에서 접속 링크 사용률은?",
+      [
+       "100%",
+       "15%",
+       "60%"
+      ],
+      "15 Mbps / 15 Mbps = 100%."
+     ],
+     [
+      "원문 예에서 LAN 사용률은?",
+      [
+       "15%",
+       "100%",
+       "1.5%"
+      ],
+      "15 Mbps / 100 Mbps = 15%."
+     ],
+     [
+      "원문 예의 평균 데이터율 15 Mbps는 어떻게 나오는가?",
+      [
+       "요청률 15/sec × 객체 크기 1 Mbits",
+       "RTT 2 sec × 7.5",
+       "LAN 100 Mbps × 0.15만"
+      ],
+      "데이터율 = 요청률 × 객체 크기."
+     ]
+    ],
+    "image": "pages/dc12-39.jpg",
+    "text": "웹 캐시 예\n가정 :\n 평균 객체 크기 : 1Mbits\n 브라우저에서 기점 서버에 대한 평균\n요청율 :15/sec\n 평균데이터율 : 15 Mbps\n 기관 라우터에서 임의의\n기점서버까지 RTT: 2 sec\n 접속 링크 속도 : 15 Mbps\npublic\nInternet\n15 Mbps\n접속 링크\n결과 :\n LAN 사용률 : 15% problem!\n 접속 링크 사용률 = 100%\n 총 지연시간 = 인터넷 지연 +\n접속지연 + LAN 지연\n= 2 sec + minutes + usecs\norigin\nservers\ninstitutional\nnetwork\n100 Mbps LAN",
+    "quiz": [
+     "원문 예에서 접속 링크 사용률은?",
+     [
+      "100%",
+      "15%",
+      "60%"
+     ],
+     "15 Mbps / 15 Mbps = 100%."
+    ]
+   },
+   {
+    "page": 40,
+    "title": "해결책 1: 접속 링크 증설",
+    "explanation": "같은 가정에서 접속 링크를 15 Mbps에서 100 Mbps로 늘리면 LAN 사용률 15%, 접속 링크 사용률 15%가 되고, 총 지연 = 2 sec + msecs + usecs로 줄어듭니다. 대신 접속 링크 증설 비용이 비쌉니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "접속 링크 15 Mbps → 100 Mbps.",
+      "LAN 사용률 15%, 접속 링크 사용률 15/100 = 15%.",
+      "총 지연 = 2 sec + msecs + usecs.",
+      "비용: 접속 링크 증설 비용(비싸다!)."
+     ],
+     "analogy": "막히는 다리를 15차선에서 100차선으로 넓히는 공사입니다. 효과는 확실하지만 공사비가 큽니다.",
+     "examples": [
+      {
+       "title": "증설 후",
+       "code": "접속 링크 사용률 = 15 / 100 = 0.15\n→ 큐잉 지연이 분 단위에서 msec 단위로 감소\n총 지연 ≈ 2 sec (인터넷 RTT가 대부분)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "약 2 s",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "접속 링크 속도를 바꿉니다.",
+      "사용률을 다시 계산합니다.",
+      "지연 항목 중 접속 지연이 msec로 줄었는지 확인합니다."
+     ],
+     "trap": [
+      "증설해도 인터넷 쪽 RTT 2 sec는 그대로 남습니다."
+     ],
+     "recap": "접속 링크 100 Mbps 증설: 사용률 15%, 지연 ≈ 2 s + msecs. 단점: 비싸다.",
+     "source": "PDF 40쪽"
+    },
+    "quizzes": [
+     [
+      "접속 링크를 100 Mbps로 증설하면 접속 링크 사용률은?",
+      [
+       "15%",
+       "100%",
+       "60%"
+      ],
+      "15 / 100 = 15%."
+     ],
+     [
+      "원문이 지적한 접속 링크 증설의 단점은?",
+      [
+       "비용이 비싸다",
+       "LAN 사용률이 100%가 된다",
+       "RTT가 늘어난다"
+      ],
+      "원문: 비용: 접속 링크 증설 비용(비싸다!)."
+     ]
+    ],
+    "image": "pages/dc12-40.jpg",
+    "text": "웹 캐시 예 : 접속링크 용량 증설\n가정 :\n 평균 객체 크기 : 1Mbits\n 브라우저에서 기점 서버에 대한 평균\n요청율 :15/sec\n 평균데이터율 : 15 Mbps\n 기관 라우터에서 임의의\n기점서버까지 RTT: 2 sec\n 접속 링크 속도 : 15 Mbps\n100\n결과 :\nMbps\n\n\n\nLAN 사용률 : 15%\n접속 링크 사용률 = 100%\n15%\n총 지연시간 = 인터넷 지연 +\n접속지연 + LAN 지연\n= 2 sec + minutes + usecs\npublic\nInternet\norigin\nservers\n15 Mbps\n100 Mbps\n접속 링크\ninstitutional\nnetwork\n100 Mbps LAN\nmsecs\n비용 : 접속 링크 증설 비용 ( 비싸다 !)",
+    "quiz": [
+     "접속 링크를 100 Mbps로 증설하면 접속 링크 사용률은?",
+     [
+      "15%",
+      "100%",
+      "60%"
+     ],
+     "15 / 100 = 15%."
+    ]
+   },
+   {
+    "page": 41,
+    "title": "해결책 2: 지역 웹 캐시 설치",
+    "explanation": "같은 가정(접속 링크 15 Mbps)에서 기관 네트워크에 지역 웹 캐시를 설치합니다. 비용은 웹 캐시 설치비로 싸다는 점이 장점입니다. 이때 접속 링크 사용률과 총 지연을 어떻게 계산할지 묻고, 다음 쪽에서 답합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "접속 링크 15 Mbps 유지 + 기관 네트워크에 local web cache 설치.",
+      "비용: 웹 캐시 설치비(싸다!).",
+      "질문: 접속 링크 사용률과 총 지연은? → 다음 쪽(캐시 적중률 가정)."
+     ],
+     "analogy": "다리를 넓히는 대신, 다리 이쪽에 창고(캐시)를 지어 자주 찾는 물건은 다리를 건너지 않게 하는 방법입니다.",
+     "examples": [
+      {
+       "title": "무엇이 달라지나",
+       "code": "캐시 적중 요청 → 기관 안에서 처리(접속 링크 사용 안 함)\n캐시 실패 요청 → 접속 링크를 거쳐 기점 서버로\n→ 접속 링크에 실리는 트래픽 = 실패 비율 × 15 Mbps",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "다음 쪽에서 계산",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "적중률(캐시가 처리하는 비율)을 정합니다.",
+      "접속 링크로 나가는 비율 = 1 − 적중률.",
+      "그 비율로 사용률과 지연을 계산합니다."
+     ],
+     "trap": [
+      "캐시를 설치해도 접속 링크 속도는 15 Mbps 그대로입니다. 줄어드는 것은 링크에 실리는 트래픽입니다."
+     ],
+     "recap": "지역 캐시: 접속 링크는 그대로, 링크로 나가는 트래픽을 줄인다. 비용이 싸다.",
+     "source": "PDF 41쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 지역 웹 캐시 설치의 비용 평가는?",
+      [
+       "싸다",
+       "비싸다",
+       "무료다"
+      ],
+      "원문: 비용: 웹 캐시 설치비(싸다!)."
+     ],
+     [
+      "지역 캐시를 설치하면 접속 링크 속도는?",
+      [
+       "15 Mbps 그대로",
+       "100 Mbps로 증가",
+       "0이 된다"
+      ],
+      "원문 가정: 접속 링크 속도 15 Mbps."
+     ]
+    ],
+    "image": "pages/dc12-41.jpg",
+    "text": "웹 캐시 예 : 지역 캐시 설치\n가정 :\n 평균 객체 크기 : 1Mbits\n 브라우저에서 기점 서버에 대한 평균\n요청율 :15/sec\n 평균데이터율 : 15 Mbps\n 기관 라우터에서 임의의\n기점서버까지 RTT: 2 sec\n 접속 링크 속도 : 15 Mbps\npublic\nInternet\n15 Mbps\n접속 링크\n결과 :\n\n\n\nLAN 사용률 : 15%\n접속 링크 사용률 ?\n=\n총 지연시간? = Internet delay +\naccess delay + LAN delay\n링크\n사용률과\n지연을\n= 2 sec\n+ minutes\n+ usecs\n어떻게 계산할 것인가 ?\norigin\nservers\ninstitutional\nnetwork\n100 Mbps LAN\nlocal web\ncache\n비용 : 웹 캐시 설치비 ( 싸다 !)",
+    "quiz": [
+     "원문에서 지역 웹 캐시 설치의 비용 평가는?",
+     [
+      "싸다",
+      "비싸다",
+      "무료다"
+     ],
+     "원문: 비용: 웹 캐시 설치비(싸다!)."
+    ]
+   },
+   {
+    "page": 42,
+    "title": "지역 캐시의 효과 계산",
+    "explanation": "캐시 적중률을 0.4라고 가정하면, 요청의 40%는 캐시에서, 나머지 60%는 기점 서버에서 처리됩니다. 접속 링크 데이터율 = 0.6 × 15 Mbps = 9 Mbps, 사용률 = 9/15 = 0.6. 총 지연 = 0.6 × (기점 서버로부터 지연) + 0.4 × (캐시로부터 지연) = 0.6 × 2.01 + 0.4 × (~msecs) ≈ 1.2 sec. 100 Mbps 링크 증설보다 지연이 적고, 게다가 쌉니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "가정: 캐시 적중률 0.4 → 40% 캐시, 60% 기점 서버.",
+      "접속 링크 데이터율 = 0.6 × 15 Mbps = 9 Mbps.",
+      "접속 링크 사용률 = 9 / 15 = 0.6.",
+      "총 지연 = 0.6 × 2.01 + 0.4 × (~msecs) ≈ 1.2 secs.",
+      "결론: 100 Mbps 링크 증설(≈ 2 s)보다 지연이 적고 싸다."
+     ],
+     "analogy": "자주 찾는 물건 40%를 창고에서 바로 내주면 다리 통행량이 60%로 줄어 정체가 풀리고, 평균 대기 시간도 짧아집니다.",
+     "examples": [
+      {
+       "title": "원문 계산 따라가기",
+       "code": "접속 링크: 0.6 × 15 = 9 Mbps → 사용률 9/15 = 0.6\n지연: 0.6 × 2.01 s + 0.4 × (수 ms) ≈ 1.206 s + 0 ≈ 1.2 s",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "사용률 0.6, 지연 약 1.2 s",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      },
+      {
+       "title": "적중률이 0.5라면?",
+       "code": "접속 링크: 0.5 × 15 = 7.5 Mbps → 사용률 0.5\n지연 ≈ 0.5 × 2.01 = 1.005 s ≈ 1.0 s",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "사용률 0.5, 약 1.0 s",
+       "note": "적중률을 바꾼 계산 연습",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "실패 비율 = 1 − 적중률.",
+      "접속 링크 데이터율 = 실패 비율 × 전체 데이터율.",
+      "사용률 = 그 데이터율 / 링크 속도.",
+      "총 지연 = 실패 비율 × 기점 지연 + 적중률 × 캐시 지연."
+     ],
+     "trap": [
+      "기점 서버 지연 2.01 s는 RTT 2 s에 접속·LAN 지연(약 0.01 s)을 더한 값입니다.",
+      "캐시 쪽 지연(msecs)은 거의 0으로 보고 계산합니다."
+     ],
+     "recap": "적중률 0.4 → 접속 링크 9 Mbps(사용률 0.6), 총 지연 ≈ 0.6 × 2.01 ≈ 1.2 s. 증설보다 빠르고 싸다.",
+     "source": "PDF 42쪽"
+    },
+    "quizzes": [
+     [
+      "캐시 적중률 0.4일 때 접속 링크 데이터율은?",
+      [
+       "9 Mbps",
+       "6 Mbps",
+       "15 Mbps"
+      ],
+      "0.6 × 15 = 9 Mbps."
+     ],
+     [
+      "원문 계산에서 캐시 사용 시 총 지연은 약 얼마인가?",
+      [
+       "약 1.2 sec",
+       "약 2 sec",
+       "수 분"
+      ],
+      "0.6 × 2.01 + 0.4 × (~msecs) ≈ 1.2 secs."
+     ],
+     [
+      "적중률이 0.6이라면 접속 링크 사용률은?",
+      [
+       "0.4",
+       "0.6",
+       "1.0"
+      ],
+      "실패 비율 0.4 × 15 = 6 Mbps → 6/15 = 0.4."
+     ]
+    ],
+    "image": "pages/dc12-42.jpg",
+    "text": "웹 캐시 예 : 지역 캐시 설치\n(cont.)\n캐시 사용시 접속 링크\n사용률과 지연 계산 :\norigin\nservers\n 캐시 적중률이 0.4 라고 가정\n• 요청의 40% 는 캐시에서 처리 ,\n나머지 60% 는 기점 서버에서\npublic\nInternet\n 접속 링크 사용률 :\n 요청의 60% 가 접속 링크를 사용함\n 접속 링크의 데이터율\n= 0.6*15 Mbps = 9 Mbps\n 사용률 = 9/15 = 0.6\n 총 지연시간\n = 0.6 * ( 기점서버로부터 지연 ) +0.4 *\n( 캐시로부터의 지연 )\n = 0.6 (2.01) + 0.4 (~msecs) = ~ 1.2\nsecs\n 100 Mbps 링크 증설시보다 적다 (\n게다가 싸다 !)\n15 Mbps\n접속 링크\ninstitutional\nnetwork\n100 Mbps LAN\nlocal web\ncache",
+    "quiz": [
+     "캐시 적중률 0.4일 때 접속 링크 데이터율은?",
+     [
+      "9 Mbps",
+      "6 Mbps",
+      "15 Mbps"
+     ],
+     "0.6 × 15 = 9 Mbps."
+    ]
+   },
+   {
+    "page": 43,
+    "title": "조건부 GET",
+    "explanation": "조건부 GET의 목표는 캐시의 객체가 최신이면 객체를 다시 보내지 않는 것입니다(객체 전송 지연 없음, 링크 사용률 감소). 캐시는 HTTP 요청에 캐시된 객체의 날짜를 \"If-modified-since: <date>\"로 명시합니다. 서버는 그 날짜 이후 객체가 바뀌지 않았으면 객체 없이 \"HTTP/1.0 304 Not Modified\"로 응답하고, 바뀌었으면 \"HTTP/1.0 200 OK\"와 함께 데이터를 보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "목표: 캐시의 객체가 최신이면 객체를 보내지 않음 — 전송 지연 없음, 링크 사용률 감소.",
+      "캐시: 요청에 If-modified-since: <date> (캐시된 객체의 날짜).",
+      "서버: <date> 이후 변화 없음 → HTTP/1.0 304 Not Modified (객체 없음).",
+      "서버: <date> 이후 변화 있음 → HTTP/1.0 200 OK + <data>."
+     ],
+     "analogy": "도서관이 본관에 \"이 책, 지난달 판 이후로 개정됐나요?\"라고 묻고, 안 바뀌었으면 \"그대로예요(304)\"라는 짧은 답만 받습니다.",
+     "examples": [
+      {
+       "title": "두 경우",
+       "code": "요청: GET /pic.gif + If-modified-since: Wed, 9 Sep 2015\n객체가 그 뒤 안 바뀜 → 304 Not Modified (본문 없음)\n객체가 그 뒤 바뀜 → 200 OK + 새 객체",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "날짜 값은 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "캐시가 가진 객체의 날짜를 If-modified-since에 넣습니다.",
+      "서버가 그 날짜 이후 수정 여부를 확인합니다.",
+      "안 바뀌었으면 304(객체 없음), 바뀌었으면 200 + 객체."
+     ],
+     "trap": [
+      "304 응답에는 객체가 없습니다. 캐시에 있는 것을 그대로 쓰라는 뜻입니다."
+     ],
+     "recap": "조건부 GET: If-modified-since: <date> → 변화 없으면 304 Not Modified(객체 없음), 있으면 200 OK + 데이터.",
+     "source": "PDF 43쪽"
+    },
+    "quizzes": [
+     [
+      "조건부 GET에서 캐시가 요청에 넣는 헤더는?",
+      [
+       "If-modified-since: <date>",
+       "Set-cookie: <id>",
+       "Location: <url>"
+      ],
+      "원문: 캐시된 객체의 날짜를 HTTP 요청에 명시 — If-modified-since."
+     ],
+     [
+      "객체가 바뀌지 않았을 때 서버의 응답은?",
+      [
+       "304 Not Modified",
+       "200 OK + 데이터",
+       "404 Not Found"
+      ],
+      "원문: HTTP/1.0 304 Not Modified."
+     ],
+     [
+      "조건부 GET의 목표로 원문이 든 것은?",
+      [
+       "캐시의 객체가 최신이면 객체를 보내지 않는다",
+       "모든 요청을 기점 서버로 보낸다",
+       "쿠키를 삭제한다"
+      ],
+      "원문: 목표 — 캐시의 객체가 최신이면 객체를 보내지 말라."
+     ]
+    ],
+    "image": "pages/dc12-43.jpg",
+    "text": "조건부 GET\n 목표 : 캐시의 객체가\n최신이면 객체를 보내지\n말라\n• 객체 전송 지연 없음\n• 링크 사용률 감소\nserver\nclient\n 캐시 : 캐시된 객체의\n날짜를 HTTP 요청에 명시\nHTTP 요청 메시지\nIf-modified-since: <date>\nHTTP 응답\nHTTP/1.0\n304 Not Modified\n<date>\n이후에\n객체에\n변화없음\nIf-modified-since:\n<date>\n 서버 : 캐시의 객체가\n최신이면 응답에 객체를\n보내지 않음 :\nHTTP/1.0 304 Not\nModified\nHTTP 요청 메시지\nIf-modified-since: <date>\nHTTP 응답\nHTTP/1.0 200 OK\n<date>\n이후에\n객체에\n변화있음\n<data>",
+    "quiz": [
+     "조건부 GET에서 캐시가 요청에 넣는 헤더는?",
+     [
+      "If-modified-since: <date>",
+      "Set-cookie: <id>",
+      "Location: <url>"
+     ],
+     "원문: 캐시된 객체의 날짜를 HTTP 요청에 명시 — If-modified-since."
+    ]
+   },
+   {
+    "page": 44,
+    "title": "2장 개요 · 2.3 전자메일",
+    "explanation": "차례 쪽입니다. 이제 2.3 전자메일(SMTP, POP3, IMAP)을 봅니다.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-44.jpg",
+    "text": "Chapter 2: outline\n2.1 principles of\nnetwork\napplications\n2.2 Web and HTTP\n2.3 전자메일\n• SMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 video streaming\nand content\ndistribution\nnetworks\n2.7 socket\nprogramming with\nUDP and TCP",
+    "quiz": null
+   },
+   {
+    "page": 45,
+    "title": "전자메일의 세 요소",
+    "explanation": "전자메일의 세 가지 주요 요소는 사용자 에이전트(user agent), 메일 서버, SMTP(simple mail transfer protocol)입니다. 사용자 에이전트는 \"mail reader\"라고도 하며 메시지 쓰기·편집·읽기를 합니다(예: Outlook, Thunderbird, iPhone mail client). 보낼 메시지와 받은 메시지는 서버에 저장됩니다. 그림에는 메일 서버마다 user mailbox와 outgoing message queue가 있고, 서버끼리는 SMTP로 연결됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "세 요소: 사용자 에이전트, 메일 서버, SMTP.",
+      "사용자 에이전트(UA) = \"mail reader\": 메시지 쓰기, 편집, 읽기 — Outlook, Thunderbird, iPhone mail client.",
+      "보낼 메시지와 받은 메시지는 서버에 저장.",
+      "그림: 메일 서버 = user mailbox + outgoing message queue, 서버 간 SMTP."
+     ],
+     "analogy": "사용자 에이전트는 편지를 쓰고 읽는 책상, 메일 서버는 동네 우체국(받은 편지함 + 보낼 편지 대기함), SMTP는 우체국끼리 편지를 옮기는 규칙입니다.",
+     "examples": [
+      {
+       "title": "누가 누구에게",
+       "code": "Alice의 UA → Alice의 메일 서버 → (SMTP) → Bob의 메일 서버 → Bob의 UA\n서버의 message queue: 아직 못 보낸 메일\n서버의 mailbox: 사용자에게 온 메일",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "UA로 메일을 씁니다.",
+      "내 메일 서버의 보낼 메시지 큐에 들어갑니다.",
+      "SMTP로 상대 메일 서버에 전달합니다.",
+      "상대 서버의 mailbox에 저장됩니다."
+     ],
+     "trap": [
+      "Outlook 같은 프로그램은 메일 서버가 아니라 사용자 에이전트입니다."
+     ],
+     "recap": "전자메일 = 사용자 에이전트(작성·읽기) + 메일 서버(mailbox·message queue) + SMTP(서버 간 전송).",
+     "source": "PDF 45쪽"
+    },
+    "quizzes": [
+     [
+      "원문이 든 전자메일의 세 가지 주요 요소가 아닌 것은?",
+      [
+       "DNS 서버",
+       "사용자 에이전트",
+       "메일 서버",
+       "SMTP"
+      ],
+      "원문: 사용자 에이전트, 메일 서버, SMTP."
+     ],
+     [
+      "Outlook, Thunderbird는 무엇의 예인가?",
+      [
+       "사용자 에이전트",
+       "메일 서버",
+       "메일 접속 프로토콜"
+      ],
+      "원문: 사용자 에이전트 — 예: Outlook, Thunderbird, iPhone mail client."
+     ]
+    ],
+    "image": "pages/dc12-45.jpg",
+    "text": "전자메일\noutgoing\nmessage queue\n세 가지 주요요소 :\n 사용자 에이전트\n 메일 서버\n SMTP (simple mail\ntransfer protocol)\n사용자 에이전트\n 별칭 “ mail reader”\n 메시지 쓰기 , 편집 , 읽기\n 예 : Outlook,\nThunderbird, iPhone\nmail client\n 보낼 메시지와 받은\n메시지는 서버에 저장됨\nuser\nagent\nuser mailbox\nmail\nserver\nuser\nagent\nSMTP\nmail\nserver\nuser\nagent\nSMTP\nSMTP\nmail\nserver\nuser\nagent\nuser\nagent\nuser\nagent",
+    "quiz": [
+     "원문이 든 전자메일의 세 가지 주요 요소가 아닌 것은?",
+     [
+      "DNS 서버",
+      "사용자 에이전트",
+      "메일 서버",
+      "SMTP"
+     ],
+     "원문: 사용자 에이전트, 메일 서버, SMTP."
+    ]
+   },
+   {
+    "page": 46,
+    "title": "메일 서버",
+    "explanation": "메일 서버의 mailbox에는 사용자에게 온 메일이 저장되고, message queue에는 보낼 메일 메시지가 들어 있습니다. SMTP 프로토콜은 메일 서버 사이에서 메일 메시지를 전송합니다. 이때 메일을 보내는 쪽 메일 서버가 client, 받는 쪽 메일 서버가 \"server\" 역할을 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "mailbox: 사용자에게 온 메일 저장.",
+      "message queue: 보낼 메일 메시지.",
+      "SMTP: 메일 서버 간 메일 전송 프로토콜.",
+      "client = 메일을 보내는 측 메일 서버, \"server\" = 메일을 받는 측 메일 서버."
+     ],
+     "analogy": "같은 우체국이 보낼 때는 손님(client)이 되어 상대 우체국에 맡기고, 받을 때는 창구(server)가 됩니다.",
+     "examples": [
+      {
+       "title": "역할 바꾸기",
+       "code": "Alice 서버 → Bob 서버로 전송: Alice 서버 = SMTP client, Bob 서버 = SMTP server\nBob 서버 → Alice 서버로 답장 전송: 역할이 반대",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "보내는 서버가 SMTP client입니다.",
+      "받는 서버가 SMTP server입니다.",
+      "한 메일 서버가 상황에 따라 두 역할을 모두 합니다."
+     ],
+     "trap": [
+      "SMTP의 client는 사용자 에이전트가 아니라 \"보내는 측 메일 서버\"입니다(원문 정의)."
+     ],
+     "recap": "메일 서버: mailbox(받은 메일) + message queue(보낼 메일). SMTP에서 보내는 서버 = client, 받는 서버 = server.",
+     "source": "PDF 46쪽"
+    },
+    "quizzes": [
+     [
+      "SMTP 전송에서 client 역할을 하는 것은?",
+      [
+       "메일을 보내는 측 메일 서버",
+       "메일을 읽는 사용자 에이전트",
+       "받는 측 메일 서버"
+      ],
+      "원문: client — 메일을 보내는 측 메일 서버."
+     ],
+     [
+      "메일 서버에서 보낼 메일 메시지를 담는 곳은?",
+      [
+       "message queue",
+       "mailbox",
+       "cookie file"
+      ],
+      "원문: message queue는 보낼 메일 메시지를 담고 있음."
+     ]
+    ],
+    "image": "pages/dc12-46.jpg",
+    "text": "전자메일 : 메일 서버\n메일 서버 :\n mailbox 에는 사용자에게\n온 메일이 저장됨\n message queue 는 보낼\n메일 메시지를 담고 있음\n SMTP protocol 메일\n서버간에 메일 메시지를\n전송하기 위한 프로토콜\n• client: 메일을 보내는\n측 메일 서버\n• “server”: 메일을\n수신하는 측 메일 서버\nuser\nagent\nmail\nserver\nuser\nagent\nSMTP\nmail\nserver\nuser\nagent\nSMTP\nSMTP\nmail\nserver\nuser\nagent\nuser\nagent\nuser\nagent",
+    "quiz": [
+     "SMTP 전송에서 client 역할을 하는 것은?",
+     [
+      "메일을 보내는 측 메일 서버",
+      "메일을 읽는 사용자 에이전트",
+      "받는 측 메일 서버"
+     ],
+     "원문: client — 메일을 보내는 측 메일 서버."
+    ]
+   },
+   {
+    "page": 47,
+    "title": "SMTP [RFC 5321]",
+    "explanation": "SMTP는 전자메일을 신뢰성 있게 전송하려고 TCP를 쓰고, 25번 포트를 사용합니다. 송신측 서버에서 수신측 서버로 직접 전송하며, 전송은 handshaking(인사), 메시지 전송, 닫기의 세 단계입니다. HTTP처럼 명령/응답 상호작용을 하며, 명령은 ASCII 텍스트, 응답은 상태 코드와 문장입니다. 메시지는 7-bit ASCII여야 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "TCP 사용(신뢰성), 25번 포트.",
+      "직접 전송: 송신측 서버 → 수신측 서버.",
+      "세 단계: handshaking(인사) → 메시지 전송 → 닫기.",
+      "명령/응답 상호작용(HTTP처럼): 명령 = ASCII text, 응답 = 상태 코드와 문장.",
+      "메시지는 7-bit ASCII."
+     ],
+     "analogy": "우체국 직원끼리 \"안녕하세요(인사) → 이 편지 받아 주세요(전송) → 수고하세요(닫기)\"라는 정해진 대화를 하는 것과 같습니다.",
+     "examples": [
+      {
+       "title": "HTTP와 공통점",
+       "code": "HTTP: GET 명령 → 200 OK 응답\nSMTP: HELO 명령 → 250 응답\n→ 둘 다 ASCII 명령 + 숫자 상태 코드",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "다음 쪽 예",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "수신측 서버의 25번 포트로 TCP 연결을 엽니다.",
+      "인사(handshaking)를 나눕니다.",
+      "메시지를 보냅니다.",
+      "연결을 닫습니다."
+     ],
+     "trap": [
+      "SMTP는 중간 서버를 거치지 않고 송신측 서버에서 수신측 서버로 \"직접\" 보냅니다(원문)."
+     ],
+     "recap": "SMTP: TCP 25번, 서버→서버 직접, 인사·전송·닫기, ASCII 명령/상태 코드 응답, 7-bit ASCII 메시지.",
+     "source": "PDF 47쪽"
+    },
+    "quizzes": [
+     [
+      "SMTP가 사용하는 포트 번호는?",
+      [
+       "25",
+       "80",
+       "110"
+      ],
+      "원문: 25번 포트 사용."
+     ],
+     [
+      "SMTP 전송의 세 단계 순서는?",
+      [
+       "handshaking → 메시지 전송 → 닫기",
+       "닫기 → 인사 → 전송",
+       "메시지 전송 → handshaking → 닫기"
+      ],
+      "원문: handshaking(인사), 메시지 전송, 닫기."
+     ],
+     [
+      "SMTP 메시지가 따라야 하는 문자 형식은?",
+      [
+       "7-bit ASCII",
+       "UTF-16",
+       "이진 압축"
+      ],
+      "원문: 메시지는 7-bit ASCII."
+     ]
+    ],
+    "image": "pages/dc12-47.jpg",
+    "text": "전자메일 : SMTP [RFC 5321]\n 전자메일을 신뢰성 있게 전송하기 위해 TCP\n채용 . 25 번 포트 사용 .\n 직접 전송 : 송신측 서버에서 수신측 서버로\n 전송의 세 단계\n• handshaking ( 인사 )\n• 메시지 전송\n• 닫기\n 명령 / 응답 상호작용 (HTTP 에서처럼 )\n• 명령 : ASCII text\n• 응답 : 상태 코드와 문장\n 메시지는 7-bit ASCII",
+    "quiz": [
+     "SMTP가 사용하는 포트 번호는?",
+     [
+      "25",
+      "80",
+      "110"
+     ],
+     "원문: 25번 포트 사용."
+    ]
+   },
+   {
+    "page": 48,
+    "title": "시나리오: Alice가 Bob에게 메일 보내기",
+    "explanation": "1) Alice가 UA로 bob@someschool.edu에게 보낼 메시지를 씁니다. 2) Alice의 UA가 자기 메일 서버에 메시지를 보내고, 메시지는 큐에 들어갑니다. 3) 클라이언트 측 SMTP가 Bob의 메일 서버와 TCP 연결을 엽니다. 4) SMTP 클라이언트가 Alice의 메시지를 TCP 연결로 보냅니다. 5) Bob의 메일 서버가 Bob의 우편함에 메시지를 넣습니다. 6) Bob이 자기 UA로 메시지를 읽습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "1) Alice: UA로 메시지 작성(받는 사람 bob@someschool.edu).",
+      "2) Alice UA → Alice 메일 서버, 메시지 큐에 저장.",
+      "3) Alice 서버의 SMTP 클라이언트 → Bob 메일 서버와 TCP 연결.",
+      "4) SMTP로 메시지 전송.",
+      "5) Bob 서버가 Bob의 우편함(mailbox)에 저장.",
+      "6) Bob이 UA로 읽음."
+     ],
+     "analogy": "편지를 쓰고(1) 동네 우체국에 맡기면(2) 우체국이 상대 우체국에 연락해(3) 편지를 넘기고(4) 상대 우체국이 사서함에 넣으면(5) Bob이 꺼내 읽습니다(6).",
+     "examples": [
+      {
+       "title": "단계별 위치",
+       "code": "1·2: Alice 쪽 (UA → Alice 서버 큐)\n3·4: 서버 사이 (SMTP, TCP)\n5·6: Bob 쪽 (Bob 서버 mailbox → UA)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "작성 → 내 서버 큐.",
+      "내 서버가 상대 서버로 SMTP 전송.",
+      "상대 서버 mailbox → 수신자 UA."
+     ],
+     "trap": [
+      "6단계에서 Bob의 UA가 메일을 가져오는 방법은 SMTP가 아니라 메일 접속 프로토콜(POP3, IMAP 등 — 53쪽)입니다."
+     ],
+     "recap": "Alice → Bob: UA 작성 → 서버 큐 → SMTP(TCP) → Bob 서버 mailbox → Bob UA.",
+     "source": "PDF 48쪽"
+    },
+    "quizzes": [
+     [
+      "시나리오 3단계에서 Bob의 메일 서버와 TCP 연결을 여는 것은?",
+      [
+       "Alice 메일 서버의 SMTP 클라이언트",
+       "Bob의 UA",
+       "Alice의 UA"
+      ],
+      "원문 3: 클라이언트측 SMTP가 Bob의 메일 서버와 TCP 연결을 연다."
+     ],
+     [
+      "시나리오에서 메시지가 Bob의 우편함에 들어가는 단계는?",
+      [
+       "5단계",
+       "2단계",
+       "6단계"
+      ],
+      "원문 5: Bob의 메일서버는 Bob의 우편함에 그 메시지를 넣는다."
+     ]
+    ],
+    "image": "pages/dc12-48.jpg",
+    "text": "시나리오 : Alice 가 Bob 에게 메시지 전송\n4) SMTP 클라이언트는\nAlice 의 메시지를 TCP\n연결을 통해 보낸다 .\n5) Bob 의 메일서버는 Bob 의\n우편함에 그 메시지를\n넣는다 .\n6) Bob 은 그의 UA 로\n메시지를 읽는다 .\n1) Alice 가 UA 를 사용해\nbob@someschool.edu\n에게 보내는 메시지 작성\n2) Alice 의 UA 는 메일서버에\n메시지를 보낸다 . 그리고\n메시지는 메시지 큐에\n넣어진다 .\n3) 클라이언트측 SMTP 가\nBob 의 메일 서버와 TCP\n연결을 연다 .\n1 user\nagent\n2\nmail\nserver\n3\nAlice 의 메일 서버\nuser\nagent\nmail\nserver\n6\n4\n5\nBob 의 메일 서버",
+    "quiz": [
+     "시나리오 3단계에서 Bob의 메일 서버와 TCP 연결을 여는 것은?",
+     [
+      "Alice 메일 서버의 SMTP 클라이언트",
+      "Bob의 UA",
+      "Alice의 UA"
+     ],
+     "원문 3: 클라이언트측 SMTP가 Bob의 메일 서버와 TCP 연결을 연다."
+    ]
+   },
+   {
+    "page": 49,
+    "title": "SMTP 상호작용 예",
+    "explanation": "원문 대화(S = 서버 hamburger.edu, C = 클라이언트 crepes.fr): S: 220 hamburger.edu / C: HELO crepes.fr / S: 250 Hello crepes.fr, pleased to meet you / C: MAIL FROM: <alice@crepes.fr> / S: 250 … Sender ok / C: RCPT TO: <bob@hamburger.edu> / S: 250 … Recipient ok / C: DATA / S: 354 Enter mail, end with \".\" on a line by itself / C: Do you like ketchup? / C: How about pickles? / C: . / S: 250 Message accepted for delivery / C: QUIT / S: 221 hamburger.edu closing connection.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "220: 서버 준비.",
+      "HELO crepes.fr → 250 인사.",
+      "MAIL FROM: <alice@crepes.fr> → 250 Sender ok.",
+      "RCPT TO: <bob@hamburger.edu> → 250 Recipient ok.",
+      "DATA → 354 \".\" 한 줄로 끝내라 → 본문 → \".\" → 250 Message accepted.",
+      "QUIT → 221 closing connection."
+     ],
+     "analogy": "우체국 창구 대화: \"안녕하세요(HELO)\" – \"보내는 사람은(MAIL FROM)\" – \"받는 사람은(RCPT TO)\" – \"내용 쓸게요(DATA)\" – \"끝(.)\" – \"안녕히(QUIT)\".",
+     "examples": [
+      {
+       "title": "명령 → 응답 코드",
+       "code": "HELO → 250\nMAIL FROM → 250\nRCPT TO → 250\nDATA → 354\n(본문 끝 \".\") → 250\nQUIT → 221",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "연결되면 서버가 220으로 준비를 알립니다.",
+      "HELO로 인사, MAIL FROM으로 보낸 사람, RCPT TO로 받는 사람.",
+      "DATA 후 본문을 쓰고 \".\" 한 줄로 끝냅니다.",
+      "QUIT로 닫습니다."
+     ],
+     "trap": [
+      "본문의 끝은 \".\" 혼자 있는 줄입니다(서버 354 응답 문구)."
+     ],
+     "recap": "SMTP 대화: 220 → HELO/250 → MAIL FROM/250 → RCPT TO/250 → DATA/354 → 본문 + \".\" /250 → QUIT/221.",
+     "source": "PDF 49쪽"
+    },
+    "quizzes": [
+     [
+      "SMTP에서 받는 사람을 알리는 명령은?",
+      [
+       "RCPT TO",
+       "MAIL FROM",
+       "HELO"
+      ],
+      "원문: C: RCPT TO: <bob@hamburger.edu>."
+     ],
+     [
+      "DATA 명령 뒤 본문의 끝을 알리는 방법은?",
+      [
+       "\".\" 한 줄",
+       "빈 줄 두 개",
+       "QUIT 입력"
+      ],
+      "원문: 354 Enter mail, end with \".\" on a line by itself."
+     ],
+     [
+      "원문에서 DATA 명령에 대한 서버 응답 코드는?",
+      [
+       "354",
+       "250",
+       "221"
+      ],
+      "S: 354 Enter mail …."
+     ]
+    ],
+    "image": "pages/dc12-49.jpg",
+    "text": "SMTP 상호작용의 예\nS: 220 hamburger.edu\nC: HELO crepes.fr\nS: 250 Hello crepes.fr, pleased to meet you\nC: MAIL FROM: <alice@crepes.fr>\nS: 250 alice@crepes.fr... Sender ok\nC: RCPT TO: <bob@hamburger.edu>\nS: 250 bob@hamburger.edu ... Recipient ok\nC: DATA\nS: 354 Enter mail, end with \".\" on a line by itself\nC: Do you like ketchup?\nC: How about pickles?\nC: .\nS: 250 Message accepted for delivery\nC: QUIT\nS: 221 hamburger.edu closing connection",
+    "quiz": [
+     "SMTP에서 받는 사람을 알리는 명령은?",
+     [
+      "RCPT TO",
+      "MAIL FROM",
+      "HELO"
+     ],
+     "원문: C: RCPT TO: <bob@hamburger.edu>."
+    ]
+   },
+   {
+    "page": 50,
+    "title": "SMTP 직접 시도해 보기",
+    "explanation": "telnet servername 25로 메일 서버에 접속해 220 응답이 오는지 확인하고, HELO, MAIL FROM, RCPT TO, DATA, QUIT 등의 명령을 입력합니다. 이렇게 하면 메일 클라이언트 없이도 메일을 보낼 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "telnet servername 25.",
+      "서버의 220 응답 확인.",
+      "HELO, MAIL FROM, RCPT TO, DATA, QUIT 등 입력.",
+      "메일 클라이언트 없이도 메일 전송 가능."
+     ],
+     "analogy": "HTTP처럼 SMTP도 사람이 읽을 수 있는 명령이라 키보드로 직접 대화할 수 있습니다(33쪽 HTTP 실습과 같은 원리).",
+     "examples": [
+      {
+       "title": "HTTP 실습과 비교",
+       "code": "HTTP: telnet 호스트 80 → GET … → 응답\nSMTP: telnet 서버 25 → HELO … QUIT → 응답 코드들",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "25번 포트로 telnet 접속합니다.",
+      "220을 확인합니다.",
+      "49쪽 순서대로 명령을 입력합니다."
+     ],
+     "trap": [
+      "포트는 25입니다(SMTP). 80(HTTP)과 혼동하지 마세요."
+     ],
+     "recap": "telnet servername 25 → 220 확인 → HELO·MAIL FROM·RCPT TO·DATA·QUIT 입력.",
+     "source": "PDF 50쪽"
+    },
+    "quizzes": [
+     [
+      "SMTP를 직접 시도할 때 쓰는 명령은?",
+      [
+       "telnet servername 25",
+       "telnet servername 80",
+       "ping servername"
+      ],
+      "원문: telnet servername 25."
+     ],
+     [
+      "접속 직후 확인해야 하는 서버 응답 코드는?",
+      [
+       "220",
+       "250",
+       "354"
+      ],
+      "원문: 서버에서 220 응답이 오는지 확인."
+     ]
+    ],
+    "image": "pages/dc12-50.jpg",
+    "text": "직접 SMTP 상호작용을 해 보자 :\n telnet servername 25\n 서버에서 220 응답이 오는지 확인\n HELO, MAIL FROM, RCPT TO, DATA, QUIT 등의\n명령 입력\n이와 같이 하면 메일 클라이언트 없이도 메일을 보낼 수 있\n다.",
+    "quiz": [
+     "SMTP를 직접 시도할 때 쓰는 명령은?",
+     [
+      "telnet servername 25",
+      "telnet servername 80",
+      "ping servername"
+     ],
+     "원문: telnet servername 25."
+    ]
+   },
+   {
+    "page": 51,
+    "title": "SMTP의 기타 특징과 HTTP 비교",
+    "explanation": "SMTP는 지속 연결을 쓰고, 메시지(헤더와 몸체 모두)가 7-bit ASCII로 되어 있을 것을 요구하며, SMTP 서버는 CRLF.CRLF를 보고 메시지의 끝을 판단합니다. HTTP와 비교하면 HTTP는 pull, SMTP는 push이며, 둘 다 ASCII 명령/응답 상호작용과 상태 코드로 구성됩니다. HTTP는 각 객체를 자체 응답 메시지에 캡슐화하고, SMTP는 여러 객체를 한 메시지에 담아 보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "SMTP는 지속연결 사용.",
+      "헤더·몸체 모두 7-bit ASCII 요구.",
+      "CRLF.CRLF로 메시지 끝 판단.",
+      "HTTP: pull / SMTP: push.",
+      "공통: ASCII 명령/응답, 상태 코드.",
+      "HTTP: 객체마다 자체 응답 메시지 / SMTP: 여러 객체를 한 메시지에."
+     ],
+     "analogy": "HTTP는 손님이 가게에서 물건을 \"가져오는(pull)\" 것, SMTP는 우체국이 편지를 상대에게 \"밀어 보내는(push)\" 것입니다.",
+     "examples": [
+      {
+       "title": "pull vs push",
+       "code": "웹: 브라우저(받는 쪽)가 GET으로 요청해 가져옴 → pull\n메일: 보내는 서버가 받는 서버에 연결해 밀어 넣음 → push",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      },
+      {
+       "title": "CRLF.CRLF",
+       "code": "...How about pickles?\\r\\n\n.\\r\\n   ← 줄바꿈 뒤 \".\" 그리고 줄바꿈 = 메시지 끝",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "데이터를 받는 쪽이 연결을 시작하면 pull(HTTP).",
+      "보내는 쪽이 연결을 시작하면 push(SMTP).",
+      "객체를 하나씩 따로 보내는지(HTTP), 한 메시지에 묶는지(SMTP) 비교합니다."
+     ],
+     "trap": [
+      "HTTP는 pull, SMTP는 push입니다. 반대로 외우지 마세요.",
+      "원문 \"header & bod\"는 \"header & body\"의 오타입니다."
+     ],
+     "recap": "SMTP: 지속 연결, 7-bit ASCII, CRLF.CRLF로 끝. HTTP pull vs SMTP push, HTTP는 객체별 메시지, SMTP는 한 메시지에 여러 객체.",
+     "source": "PDF 51쪽"
+    },
+    "quizzes": [
+     [
+      "HTTP와 SMTP를 pull/push로 구분하면?",
+      [
+       "HTTP: pull, SMTP: push",
+       "HTTP: push, SMTP: pull",
+       "둘 다 push"
+      ],
+      "원문: HTTP: pull, SMTP: push."
+     ],
+     [
+      "SMTP 서버가 메시지의 끝을 판단하는 기준은?",
+      [
+       "CRLF.CRLF",
+       "Content-Length 헤더",
+       "TCP 연결 종료"
+      ],
+      "원문: SMTP 서버는 CRLF.CRLF를 보고 메시지의 끝임을 판단."
+     ],
+     [
+      "여러 객체를 한 메시지에 담아 보내는 프로토콜은?",
+      [
+       "SMTP",
+       "HTTP",
+       "DNS"
+      ],
+      "원문: SMTP — 여러 객체가 한 메시지에 담겨 보내어진다."
+     ]
+    ],
+    "image": "pages/dc12-51.jpg",
+    "text": "SMTP: 기타\n SMTP 는 지속연결 사용\n SMTP 는 메시지가\n(header & bod 모두 )\n7-bit ASCII 로 구성될\n것을 요구함\n SMTP 서버는\nCRLF.CRLF 를 보고\n메시지의 끝임을 판단\nHTTP 와의 비교 :\n HTTP: pull\n SMTP: push\n 둘 다 ASCII 명령 / 응답\n상호작용과 상태 코드 로\n구성된다 .\n HTTP: 각 객체는 자체적\n응답 메시지에 캐슐화된\n다.\n SMTP: 여러 객체가 한\n메시지에 담겨 보내어진\n다.",
+    "quiz": [
+     "HTTP와 SMTP를 pull/push로 구분하면?",
+     [
+      "HTTP: pull, SMTP: push",
+      "HTTP: push, SMTP: pull",
+      "둘 다 push"
+     ],
+     "원문: HTTP: pull, SMTP: push."
+    ]
+   },
+   {
+    "page": 52,
+    "title": "메일 메시지 형식 [RFC 5322]",
+    "explanation": "SMTP는 메일 메시지를 교환하는 프로토콜이고, RFC 5322는 텍스트 메시지 형식의 표준입니다. 메시지는 헤더 라인(To:, From:, Subject: 등), 빈 줄, 몸체로 이루어집니다. 이 헤더 라인은 앞의 SMTP MAIL FROM, RCPT TO 명령과 다릅니다. 몸체는 보낼 \"메시지\"이며 ASCII 문자만 씁니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "SMTP: 메일 메시지 교환 프로토콜 / RFC 5322: 텍스트 메시지 형식 표준.",
+      "헤더 라인: To:, From:, Subject: 등.",
+      "헤더 → 빈 줄 → 몸체(body).",
+      "주의: 헤더의 To:/From:은 SMTP의 MAIL FROM/RCPT TO 명령과 다름!",
+      "몸체: ASCII 문자만."
+     ],
+     "analogy": "SMTP 명령(MAIL FROM, RCPT TO)은 봉투 겉면, 메시지 헤더(From:, To:)는 봉투 안 편지지 윗부분입니다. 둘은 별개입니다.",
+     "examples": [
+      {
+       "title": "같은 메일의 두 층",
+       "code": "SMTP 명령(봉투):  MAIL FROM: <alice@crepes.fr>  RCPT TO: <bob@hamburger.edu>\nDATA 안의 메시지(편지지):\n  From: alice@crepes.fr\n  To: bob@hamburger.edu\n  Subject: Searching for the meaning of life.\n  (빈 줄)\n  본문…",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "Subject 값은 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "DATA 명령 뒤에 오는 것이 RFC 5322 메시지입니다.",
+      "헤더 라인을 쓰고 빈 줄을 넣습니다.",
+      "몸체를 ASCII로 씁니다."
+     ],
+     "trap": [
+      "메시지 헤더의 From:/To:와 SMTP 명령 MAIL FROM/RCPT TO는 서로 다른 것입니다(원문 강조)."
+     ],
+     "recap": "메일 메시지(RFC 5322) = 헤더(To, From, Subject) + 빈 줄 + 몸체(ASCII). SMTP 명령과 별개.",
+     "source": "PDF 52쪽"
+    },
+    "quizzes": [
+     [
+      "텍스트 메일 메시지 형식의 표준 RFC 번호는?",
+      [
+       "RFC 5322",
+       "RFC 5321",
+       "RFC 2616"
+      ],
+      "원문: RFC 5322: 텍스트메시지 포맷의 표준. (SMTP는 RFC 5321)"
+     ],
+     [
+      "메일 메시지 헤더 라인 To:, From:에 대해 원문이 강조한 것은?",
+      [
+       "SMTP MAIL FROM, RCPT TO 명령들과는 다르다",
+       "SMTP 명령과 똑같다",
+       "생략해야 한다"
+      ],
+      "원문: 앞의 SMTP MAIL FROM, RCPT TO: 명령들과는 다름!"
+     ]
+    ],
+    "image": "pages/dc12-52.jpg",
+    "text": "메일 메시지 포맷\nSMTP: 메일 메시지를\n교환하기 위한 프로토콜\nRFC 5322: 텍스트메시지\n포맷의 표준 :\n 헤더 라인 , 예 :\n• To:\n• From:\n• Subject:\nheader\nblank\nline\nbody\n앞의 SMTP MAIL FROM,\nRCPT TO: 명령들과는\n다름 !\n 몸체 : 보낼 “메시지”\n• ASCII 문자만",
+    "quiz": [
+     "텍스트 메일 메시지 형식의 표준 RFC 번호는?",
+     [
+      "RFC 5322",
+      "RFC 5321",
+      "RFC 2616"
+     ],
+     "원문: RFC 5322: 텍스트메시지 포맷의 표준. (SMTP는 RFC 5321)"
+    ]
+   },
+   {
+    "page": 53,
+    "title": "메일 접속 프로토콜",
+    "explanation": "SMTP는 메일을 수신자의 서버까지 전달·저장합니다. 수신자 서버에서 UA로 메일을 가져오는 것은 메일 접속 프로토콜입니다. POP(Post Office Protocol, RFC 1939)는 인증과 다운로드, IMAP(Internet Mail Access Protocol, RFC 3501)은 서버에 저장된 메시지의 조작 등 더 많은 기능을 제공하고, HTTP 기반 웹 메일(gmail, Hotmail, Yahoo! Mail 등)도 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "SMTP: 수신자의 서버까지 전달 및 저장.",
+      "메일 접속 프로토콜: 수신자 서버 → UA로 메일 전송.",
+      "POP: Post Office Protocol [RFC 1939] — 인증, 다운로드.",
+      "IMAP: Internet Mail Access Protocol [RFC 3501] — 서버 메시지 조작 등 더 많은 기능.",
+      "HTTP: gmail, Hotmail, Yahoo! Mail 등."
+     ],
+     "analogy": "SMTP는 우체국까지 배달, POP/IMAP은 내 사서함에서 편지를 꺼내 오는 방법입니다. POP은 \"꺼내 가기\", IMAP은 \"사서함 안에서 정리하며 보기\"에 가깝습니다.",
+     "examples": [
+      {
+       "title": "구간별 프로토콜",
+       "code": "Alice UA → Alice 서버: SMTP\nAlice 서버 → Bob 서버: SMTP\nBob 서버 → Bob UA: POP3 / IMAP / HTTP(웹 메일)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "보내는 구간(UA→서버, 서버→서버)은 SMTP.",
+      "받는 사람이 자기 서버에서 가져오는 구간은 메일 접속 프로토콜."
+     ],
+     "trap": [
+      "SMTP는 push라서 수신자가 메일을 \"가져오는\" 구간에는 쓰지 않습니다. 그 구간은 POP/IMAP/HTTP입니다."
+     ],
+     "recap": "SMTP는 수신자 서버까지, 메일 접속 프로토콜(POP3·IMAP·HTTP)은 서버 → 수신자 UA.",
+     "source": "PDF 53쪽"
+    },
+    "quizzes": [
+     [
+      "수신자 메일 서버에서 UA로 메일을 가져오는 프로토콜이 아닌 것은?",
+      [
+       "SMTP",
+       "POP",
+       "IMAP"
+      ],
+      "SMTP는 수신자 서버까지 전달·저장합니다."
+     ],
+     [
+      "서버에 저장된 메시지 조작 등 더 많은 기능을 제공하는 메일 접속 프로토콜은?",
+      [
+       "IMAP",
+       "POP",
+       "SMTP"
+      ],
+      "원문: IMAP — 서버에 저장된 메시지의 조작 등 더 많은 기능 제공."
+     ],
+     [
+      "POP의 RFC 번호는?",
+      [
+       "1939",
+       "3501",
+       "5321"
+      ],
+      "원문: POP [RFC 1939], IMAP [RFC 3501]."
+     ]
+    ],
+    "image": "pages/dc12-53.jpg",
+    "text": "메일 접속 프로토콜\nuser\nagent\nSMTP\n메일 접속\n프로토콜\nSMTP\n(e.g., POP,\nIMAP)\n송신자의\n메일 서버\nuser\nagent\n수신자의\n메일 서버\n SMTP: 수신자의 서버에까지 전달 및 저장\n 메일 접속 프로토콜 : 수신자 서버에서 UA 로 메일\n전송\n• POP: Post Office Protocol [RFC 1939]: 인증 ,\n다운로드\n• IMAP: Internet Mail Access Protocol [RFC 3501]:\n서버에 저장된 메시지의 조작 등 더 많은 기능 제공\n• HTTP: gmail, Hotmail, Yahoo! Mail 등",
+    "quiz": [
+     "수신자 메일 서버에서 UA로 메일을 가져오는 프로토콜이 아닌 것은?",
+     [
+      "SMTP",
+      "POP",
+      "IMAP"
+     ],
+     "SMTP는 수신자 서버까지 전달·저장합니다."
+    ]
+   },
+   {
+    "page": 54,
+    "title": "POP3 프로토콜",
+    "explanation": "POP3는 인증(authorization) 단계와 트랜잭션(transaction) 단계가 있습니다. 인증 단계의 클라이언트 명령은 user(사용자 이름), pass(패스워드)이고 서버는 +OK 또는 -ERR로 응답합니다. 트랜잭션 단계 명령은 list(메시지 번호 나열), retr(번호로 메시지 가져오기), dele(메시지 지우기), quit입니다. 원문 예: user bob, pass hungry → list → 1 498, 2 912 → retr 1, dele 1, retr 2, dele 2 → quit.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "인증 단계: user <이름>, pass <패스워드> / 서버 응답 +OK, -ERR.",
+      "트랜잭션 단계: list(메시지 번호 나열), retr(번호로 가져오기), dele(지우기), quit.",
+      "예: list → \"1 498\", \"2 912\"(번호와 크기), retr 1 → 메시지 1, dele 1, retr 2, dele 2, quit → +OK POP3 server signing off."
+     ],
+     "analogy": "사서함 열쇠를 보여 주고(user/pass), 편지 목록을 보고(list), 하나씩 꺼내(retr) 버리는(dele) 과정입니다.",
+     "examples": [
+      {
+       "title": "대화 순서",
+       "code": "S: +OK POP3 server ready\nC: user bob   S: +OK\nC: pass hungry   S: +OK user successfully logged on\nC: list   S: 1 498  2 912  .\nC: retr 1   S: <message 1 contents> .\nC: dele 1\nC: retr 2 ...\nC: quit   S: +OK POP3 server signing off",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "user, pass로 인증합니다.",
+      "list로 메시지 번호를 확인합니다.",
+      "retr n으로 가져오고 dele n으로 지웁니다.",
+      "quit로 끝냅니다."
+     ],
+     "trap": [
+      "POP3 서버 응답은 숫자 코드가 아니라 +OK / -ERR입니다(SMTP와 다름).",
+      "원문 예의 \"retr 2\" 응답이 \"<message 1 contents>\"로 적혀 있는데, 메시지 2의 내용이어야 합니다(자료 검토)."
+     ],
+     "recap": "POP3: 인증(user, pass → +OK/-ERR) → 트랜잭션(list, retr, dele, quit).",
+     "source": "PDF 54쪽"
+    },
+    "quizzes": [
+     [
+      "POP3에서 번호로 지정한 메시지를 가져오는 명령은?",
+      [
+       "retr",
+       "list",
+       "dele"
+      ],
+      "원문: retr — 번호로 지정한 메시지를 가져옴."
+     ],
+     [
+      "POP3 인증 단계의 클라이언트 명령은?",
+      [
+       "user, pass",
+       "HELO, MAIL FROM",
+       "GET, POST"
+      ],
+      "원문: user: 사용자 이름, pass: 패스워드."
+     ],
+     [
+      "POP3 서버의 응답 형식은?",
+      [
+       "+OK 또는 -ERR",
+       "200 또는 404",
+       "250 또는 354"
+      ],
+      "원문: 서버의 응답 +OK, -ERR."
+     ]
+    ],
+    "review": {
+     "original": "C: retr 2 / S: <message 1 contents>",
+     "checked": "retr 2에 대한 응답이므로 \"<message 2 contents>\"여야 자연스럽습니다. 원서 슬라이드의 같은 자리에서 옮겨 온 오기로 보입니다.",
+     "label": "원문 오기 의심",
+     "ask": "필요하면 강의에서 확인하세요."
+    },
+    "image": "pages/dc12-54.jpg",
+    "text": "POP3 protocol\n인증 (authorization)\n단계\n 클라이언트 명령 :\n• user: 사용자 이름\n• pass: 패스워드\n 서버의 응답\n• +OK\n• -ERR\n트랜잭션 (transaction)\n단계 , 클라이언트의 명령 :\n list: 메시지 번호를 나열\n retr: 번호로 지정한 메시지를\n가져옴\n dele: 메시지를 지움\n quit\nS: +OK POP3 server ready\nC: user bob\nS: +OK\nC: pass hungry\nS: +OK user successfully logged on\nC: list\nS: 1 498\nS: 2 912\nS: .\nC: retr 1\nS: <message 1 contents>\nS: .\nC: dele 1\nC: retr 2\nS: <message 1 contents>\nS: .\nC: dele 2\nC: quit\nS: +OK POP3 server signing off",
+    "quiz": [
+     "POP3에서 번호로 지정한 메시지를 가져오는 명령은?",
+     [
+      "retr",
+      "list",
+      "dele"
+     ],
+     "원문: retr — 번호로 지정한 메시지를 가져옴."
+    ]
+   },
+   {
+    "page": 55,
+    "title": "POP3 모드와 IMAP",
+    "explanation": "앞의 POP3 예는 \"download and delete\" 모드였습니다. 이 모드에서 Bob이 클라이언트를 바꾸면 메일을 다시 읽을 수 없습니다. \"download-and-keep\" 모드는 다른 클라이언트에도 메시지 사본을 둘 수 있습니다. POP3는 세션 사이에서 비상태(stateless)입니다. IMAP은 모든 메시지를 한 곳, 즉 서버에 보관하고, 사용자가 폴더로 정리할 수 있으며, 세션에 걸쳐 사용자 상태(폴더 이름, 메시지 ID와 폴더 이름 사이의 매핑 등)를 유지합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "POP3 \"download and delete\": 받고 서버에서 삭제 → 클라이언트를 바꾸면 다시 못 읽음.",
+      "POP3 \"download-and-keep\": 다른 클라이언트에도 사본 가능.",
+      "POP3는 세션 사이에서 비상태(stateless).",
+      "IMAP: 모든 메시지를 서버에 보관, 폴더로 정리 가능.",
+      "IMAP: 세션 간 사용자 상태 유지(폴더 이름, 메시지 ID ↔ 폴더 매핑)."
+     ],
+     "analogy": "POP3(download and delete)는 사서함 편지를 집으로 가져와 사서함을 비우는 것, IMAP은 사서함(서버)에 그대로 두고 폴더 정리까지 서버에서 하는 것입니다. 그래서 휴대폰·노트북 어디서 봐도 같습니다.",
+     "examples": [
+      {
+       "title": "기기 두 대",
+       "code": "노트북에서 POP3(download and delete)로 받음 → 휴대폰에서는 그 메일이 안 보임\nIMAP으로 읽고 \"업무\" 폴더로 이동 → 휴대폰에서도 \"업무\" 폴더에 보임",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "메일을 서버에 남기는지(IMAP, keep) 지우는지(delete) 봅니다.",
+      "폴더 같은 상태를 서버가 기억하는지 봅니다(IMAP)."
+     ],
+     "trap": [
+      "POP3는 세션 사이에서 비상태, IMAP은 상태 유지입니다."
+     ],
+     "recap": "POP3: download-and-delete(다른 기기에서 못 읽음)/download-and-keep, 비상태. IMAP: 서버 보관·폴더·상태 유지.",
+     "source": "PDF 55쪽"
+    },
+    "quizzes": [
+     [
+      "POP3 \"download and delete\" 모드의 문제는?",
+      [
+       "클라이언트를 바꾸면 메일을 다시 읽을 수 없다",
+       "메일을 보낼 수 없다",
+       "서버에 폴더가 생긴다"
+      ],
+      "원문: Bob은 클라이언트를 바꾸면 메일을 다시 읽을 수 없다."
+     ],
+     [
+      "세션 간에 사용자 상태(폴더 등)를 유지하는 프로토콜은?",
+      [
+       "IMAP",
+       "POP3",
+       "SMTP"
+      ],
+      "원문: IMAP — 세션 간에 걸쳐서 사용자 상태가 유지됨."
+     ],
+     [
+      "원문에서 POP3를 세션 사이에서 어떻다고 했는가?",
+      [
+       "비상태적(stateless)",
+       "상태 유지",
+       "암호화됨"
+      ],
+      "원문: POP3는 세션들 사이에서 비상태적임."
+     ]
+    ],
+    "image": "pages/dc12-55.jpg",
+    "text": "POP3 (more) 와 IMAP\nPOP3 에 대한 추가사항\n 앞의 예는 POP3 의\n“ download and\ndelete” 모드를 사용한\n것임\n• Bob 은 클라이언트를\n바꾸면 메일을 다시\n읽을 수 없다\n POP3 “download-andkeep” 모드 : 다른\n클라이언트에도 메시지\n사본을 저장할 수 있다\n POP3 는 세션들\n사이에서 비상태적임\n(stateless)\nIMAP\n 모든 메시지를 한 곳 , 즉\n서버에 보관\n 사용자는 폴더들에\n메시지를 정리할 수 있다\n 세션 간에 걸쳐서 사용자\n상태가 유지됨 :\n• 폴더 이름 , 메시지 ID\n와 폴더 이름 사이의\n매핑 등",
+    "quiz": [
+     "POP3 \"download and delete\" 모드의 문제는?",
+     [
+      "클라이언트를 바꾸면 메일을 다시 읽을 수 없다",
+      "메일을 보낼 수 없다",
+      "서버에 폴더가 생긴다"
+     ],
+     "원문: Bob은 클라이언트를 바꾸면 메일을 다시 읽을 수 없다."
+    ]
+   },
+   {
+    "page": 56,
+    "title": "2장 개요 · 2.4 DNS",
+    "explanation": "차례 쪽입니다. 이제 2.4 DNS(서비스, 계층 구조, 질의 방식, 캐싱, 레코드, 메시지, 공격)를 봅니다.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-56.jpg",
+    "text": "Chapter 2: outline\n2.1 principles of\nnetwork\napplications\n2.2 Web and HTTP\n2.3 electronic mail\n• SMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 video streaming\nand content\ndistribution\nnetworks\n2.7 socket\nprogramming with\nUDP and TCP",
+    "quiz": null
+   },
+   {
+    "page": 57,
+    "title": "DNS: 이름과 IP 주소",
+    "explanation": "사람은 주민번호, 이름, 여권번호 등 여러 식별 방법을 씁니다. 인터넷 호스트와 라우터는 datagram 주소용 32비트 IP 주소와, 사람이 쓰는 \"이름\"(예: www.yahoo.com)을 가집니다. IP 주소와 이름을 매핑하는 것이 DNS(Domain Name System)입니다. DNS는 여러 계층의 name server로 구현된 분산 데이터베이스이고, 호스트와 네임 서버가 이름–주소 변환을 위해 통신하는 애플리케이션 계층 프로토콜입니다. 인터넷의 핵심 기능이지만 애플리케이션 계층에 구현되어, 복잡한 기능을 네트워크 주변부에 둡니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "IP 주소(32 bit): datagram 주소용 / 이름(www.yahoo.com): 사람용.",
+      "DNS = 분산 데이터베이스: 여러 계층의 name server로 구현.",
+      "DNS = 애플리케이션 계층 프로토콜: 호스트·네임 서버가 이름–주소 변환을 위해 통신.",
+      "주의: 인터넷의 핵심 기능이지만 애플리케이션 계층에 구현 — 복잡한 기능은 네트워크 주변부에."
+     ],
+     "analogy": "DNS는 인터넷의 전화번호부입니다. 사람은 이름(www.yahoo.com)을 기억하고, 컴퓨터는 번호(IP 주소)로 연결합니다.",
+     "examples": [
+      {
+       "title": "이름 → 주소",
+       "code": "브라우저에 www.yahoo.com 입력\n→ DNS 질의: \"www.yahoo.com의 IP는?\"\n→ DNS 응답: IP 주소\n→ 그 IP로 HTTP 연결",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "IP 값은 생략",
+       "error": false
+      }
+     ],
+     "steps": [
+      "응용이 이름을 IP 주소로 바꿔야 할 때 DNS에 묻습니다.",
+      "DNS 서버들이 분산·계층적으로 답을 찾아 줍니다.",
+      "받은 IP 주소로 통신합니다."
+     ],
+     "trap": [
+      "DNS는 네트워크 계층 기능이 아니라 애플리케이션 계층 프로토콜입니다(원문 주의)."
+     ],
+     "recap": "DNS = 이름 ↔ IP 매핑. 계층적 name server의 분산 DB + 애플리케이션 계층 프로토콜.",
+     "source": "PDF 57쪽"
+    },
+    "quizzes": [
+     [
+      "DNS가 구현된 계층은?",
+      [
+       "애플리케이션 계층",
+       "네트워크 계층",
+       "링크 계층"
+      ],
+      "원문: 인터넷의 핵심적인 기능이지만, 애플리케이션 계층 프로토콜로 구현됨."
+     ],
+     [
+      "DNS의 구조로 원문이 설명한 것은?",
+      [
+       "여러 계층의 name server로 구현된 분산 데이터베이스",
+       "하나의 중앙 서버",
+       "라우터마다 있는 테이블"
+      ],
+      "원문: 분산된 데이터베이스 — 여러 계층의 name server들로 구현됨."
+     ]
+    ],
+    "image": "pages/dc12-57.jpg",
+    "text": "DNS: domain name system\n사람 : 다양한 식별방법 :\n• 주민번호 , 이름 ,\n여권번호\n인터넷 호스트 , 라우터 :\n• IP 주소 (32 bit) –\ndatagram 에 주소를\n부여하기 위해 사용\n• “ 이름” ( 예 :\nwww.yahoo.com) –\n사람이 사용\nQ: IP 주소와 이름을 어떻게\n매핑할 것인가 ?\nDNS(Domain Name\nSystem):\n 분산된 데이터베이스 : 여러\n계층의 name server 들로\n구현됨\n 애플리케이션 계층 프로토콜 :\n호스트와 네임서버들은 주소 이름 변환을 위해 통신함\n• 주의 : 인터넷의 핵심적인\n기능이지만 , 애플리케이션\n계층 프로토콜로 구현됨\n• 복잡한 기능은 네트워크의\n주변부에",
+    "quiz": [
+     "DNS가 구현된 계층은?",
+     [
+      "애플리케이션 계층",
+      "네트워크 계층",
+      "링크 계층"
+     ],
+     "원문: 인터넷의 핵심적인 기능이지만, 애플리케이션 계층 프로토콜로 구현됨."
+    ]
+   },
+   {
+    "page": 58,
+    "title": "DNS 서비스와 분산 구조의 이유",
+    "explanation": "DNS 서비스: 호스트 이름 → IP 주소 변환, host aliasing(정식 이름 canonical name과 별칭 alias name), mail server aliasing, 부하 분산(중복된 웹 서버들: 여러 IP 주소가 한 이름에 연관). DNS를 중앙 집중식으로 하면 서버 하나의 고장이 전체를 마비시키고, 트래픽 양이 많고, 중앙 DB까지 거리가 멀며, 유지 관리가 어렵습니다. 즉 확장성이 없습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "서비스: 호스트이름 ↔ IP 주소 변환.",
+      "host aliasing: 정식 이름(canonical name)과 별칭(alias name).",
+      "mail server aliasing.",
+      "부하 분산: 중복된 웹 서버들 — 여러 IP 주소가 하나의 이름에.",
+      "중앙집중식의 문제: 서버 고장 시 전체 마비, 트래픽 양, 먼 거리, 유지관리 → 확장성이 없다!"
+     ],
+     "analogy": "전 세계 전화번호부를 한 건물에만 두면, 그 건물에 불이 나거나 전화가 몰리면 모두가 번호를 찾지 못합니다. 그래서 여러 곳에 나눠 둡니다.",
+     "examples": [
+      {
+       "title": "부하 분산 예",
+       "code": "이름 www.example.com → IP 3개 (서버 3대)\n질의마다 주소 순서를 바꿔 돌려주면 요청이 세 서버로 나뉨",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "동작 예는 교재 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "DNS의 네 가지 서비스를 정리합니다.",
+      "중앙집중식 문제 네 가지를 떠올립니다.",
+      "결론: 확장성을 위해 분산·계층 구조."
+     ],
+     "trap": [
+      "하나의 이름에 여러 IP 주소가 연관될 수 있습니다(부하 분산)."
+     ],
+     "recap": "DNS 서비스: 이름→IP, host·mail server aliasing, 부하 분산. 중앙집중은 고장·트래픽·거리·관리 문제 → 확장성 없음.",
+     "source": "PDF 58쪽"
+    },
+    "quizzes": [
+     [
+      "원문이 든 DNS 서비스가 아닌 것은?",
+      [
+       "IP 주소 동적 할당",
+       "호스트이름과 IP 주소의 변환",
+       "host aliasing",
+       "부하 분산"
+      ],
+      "IP 주소 동적 할당은 DHCP입니다."
+     ],
+     [
+      "DNS를 중앙집중식으로 하지 않는 이유에 대한 원문의 결론은?",
+      [
+       "확장성이 없다",
+       "보안이 너무 강하다",
+       "이름이 너무 짧다"
+      ],
+      "원문: A: 확장성이 없다!"
+     ]
+    ],
+    "image": "pages/dc12-58.jpg",
+    "text": "DNS: 서비스 , 구조\nDNS 서비스\n 호스트이름과 IP 주소의\n변환\n host aliasing\n• 정식이름 (canonical\nname), 별칭 (alias\nname)\n mail server aliasing\n 부하 분산\n• 중복된 웹 서버들 :\n여러 IP 주소가\n하나의 이름에\n연관되어 있음\n중앙집중식의 문제 ?\n 서버의 고장이 전체를\n마비시킴\n 트래픽의 양\n 중앙집중\n데이터베이스까지의 거리\n 유지관리\nA: 확장성이 없다 !",
+    "quiz": [
+     "원문이 든 DNS 서비스가 아닌 것은?",
+     [
+      "IP 주소 동적 할당",
+      "호스트이름과 IP 주소의 변환",
+      "host aliasing",
+      "부하 분산"
+     ],
+     "IP 주소 동적 할당은 DHCP입니다."
+    ]
+   },
+   {
+    "page": 59,
+    "title": "DNS: 분산 계층 데이터베이스",
+    "explanation": "DNS는 계층 구조입니다. 맨 위에 Root DNS Servers, 그 아래 com·org·edu 등 DNS servers(TLD), 그 아래 yahoo.com, amazon.com, pbs.org, poly.edu, umass.edu 등의 DNS servers(책임 서버)가 있습니다. 클라이언트가 www.amazon.com의 IP 주소를 찾으려면, root server에 질의해 com DNS server를 알아내고, .com DNS server에 질의해 amazon.com DNS server를 알아내고, amazon.com DNS server에 질의해 www.amazon.com의 IP 주소를 얻습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "계층: Root DNS Servers → com/org/edu DNS servers → amazon.com/umass.edu 등 DNS servers.",
+      "① root server에 질의 → com DNS server를 알아냄.",
+      "② .com DNS server에 질의 → amazon.com DNS server를 알아냄.",
+      "③ amazon.com DNS server에 질의 → www.amazon.com의 IP 주소."
+     ],
+     "analogy": "주소를 나라 → 도시 → 동네 순으로 좁혀 가며 묻는 것과 같습니다. 나라 안내소(root)는 도시 안내소(com)를, 도시 안내소는 동네 안내소(amazon.com)를 알려 줍니다.",
+     "examples": [
+      {
+       "title": "www.umass.edu 찾기",
+       "code": "root → \"edu DNS server로 가세요\"\nedu DNS server → \"umass.edu DNS server로 가세요\"\numass.edu DNS server → www.umass.edu의 IP",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "도메인 이름을 오른쪽(최상위)부터 읽습니다.",
+      "root → TLD(.com/.edu) → 해당 도메인의 서버 순으로 내려갑니다.",
+      "마지막 서버가 IP 주소를 알려 줍니다."
+     ],
+     "trap": [
+      "root 서버가 www.amazon.com의 IP를 직접 알려 주는 것이 아닙니다. 다음에 물을 서버를 알려 줍니다."
+     ],
+     "recap": "DNS 계층: root → TLD(com, edu …) → 책임 서버(amazon.com …). 위에서 아래로 차례로 질의.",
+     "source": "PDF 59쪽"
+    },
+    "quizzes": [
+     [
+      "www.amazon.com의 IP를 찾을 때 root server가 알려 주는 것은?",
+      [
+       "com DNS server",
+       "www.amazon.com의 IP 주소",
+       "amazon.com 웹 페이지"
+      ],
+      "원문: 클라이언트는 root server에 질의해 com DNS server를 알아낸다."
+     ],
+     [
+      "www.amazon.com의 IP 주소를 최종적으로 알려 주는 서버는?",
+      [
+       "amazon.com DNS server",
+       "root DNS server",
+       ".com DNS server"
+      ],
+      "원문 세 번째 단계."
+     ]
+    ],
+    "image": "pages/dc12-59.jpg",
+    "text": "DNS: 분산 계층 데이터베이스\nRoot DNS Servers\n…\n…\ncom DNS servers\norg DNS servers\nyahoo.com\namazon.com\nDNS servers DNS servers\npbs.org\nDNS servers\nedu DNS servers\npoly.edu\numass.edu\nDNS serversDNS servers\n클라이언트가 www.amazon.com 의 IP 주소를 찾는 과정 :\n 클라이언트는 root server 에 질의해 com DNS server 를\n알아낸다\n 클라이언트는 .com DNS server 에 질의해 amazon.com DNS\nserver 를 알아낸다\n 클라이언트는 amazon.com DNS server 에 질의해\nwww.amazon.com 의 IP 주소를 알아낸다",
+    "quiz": [
+     "www.amazon.com의 IP를 찾을 때 root server가 알려 주는 것은?",
+     [
+      "com DNS server",
+      "www.amazon.com의 IP 주소",
+      "amazon.com 웹 페이지"
+     ],
+     "원문: 클라이언트는 root server에 질의해 com DNS server를 알아낸다."
+    ]
+   },
+   {
+    "page": 60,
+    "title": "Root name server",
+    "explanation": "지역(로컬) name server가 이름을 변환하려 할 때 root name server에 접속합니다. root name server는 매핑 정보를 모르면 책임 서버에 접속해 매핑 정보를 얻고, 지역 네임 서버에 돌려줍니다. 전 세계에 13개의 논리적 root name \"server\"(a~m)가 있고, 각 server는 여러 곳에 복제되어 있습니다(예: c. Cogent, j. Verisign 69 other sites, l. ICANN 41 other sites, k. RIPE London, m. WIDE Tokyo 등).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "로컬 name server가 이름 변환할 때 root name server에 접속.",
+      "root name server: 매핑 정보를 모르면 책임 서버에 접속 → 정보를 얻어 지역 네임 서버에 돌려줌(원문 설명).",
+      "전 세계 13개의 logical root name \"servers\"(a~m).",
+      "각 \"server\"는 중복(replicated) — 여러 사이트에 복제."
+     ],
+     "analogy": "13개의 \"본부\"가 있는데, 각 본부는 세계 곳곳에 같은 지점을 여러 개 두고 있습니다.",
+     "examples": [
+      {
+       "title": "원문 지도 일부",
+       "code": "a. Verisign, Los Angeles (5 other sites)\nj. Verisign, Dulles VA (69 other sites)\nl. ICANN Los Angeles (41 other sites)\nk. RIPE London (17 other sites)\nm. WIDE Tokyo (5 other sites)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "논리적 서버 13개, 물리적 사이트는 훨씬 많음",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "로컬 DNS 서버가 모르는 이름을 받으면 root부터 묻습니다.",
+      "root는 13개 논리 서버 중 하나(복제된 사이트)에 접속됩니다."
+     ],
+     "trap": [
+      "\"13개\"는 논리적 root 서버 수입니다. 물리적 장비는 각각 여러 곳에 복제되어 훨씬 많습니다."
+     ],
+     "recap": "Root name server: 논리적으로 13개(a~m), 각각 여러 곳에 복제. 로컬 서버가 변환할 때 접속.",
+     "source": "PDF 60쪽"
+    },
+    "quizzes": [
+     [
+      "원문에 따르면 전 세계 logical root name server의 수는?",
+      [
+       "13",
+       "5",
+       "255"
+      ],
+      "원문: 전세계에 13개의 logical root name \"servers\"."
+     ],
+     [
+      "각 root \"server\"에 대해 원문이 말한 것은?",
+      [
+       "중복되어 있다(replicated)",
+       "한 대뿐이다",
+       "매일 꺼진다"
+      ],
+      "원문: 각 \"server\"는 중복되어 있음(replicated)."
+     ]
+    ],
+    "image": "pages/dc12-60.jpg",
+    "text": "DNS: root name servers\n 지역 name server 가 이름을 변환하고자 할 때 접속한다\n root name server:\n• 매핑 정보를 모르면 책임 서버에 접속\n• 매핑 정보를 얻는다\n• 지역 네임 서버에 그 정보를 돌려준다\nc. Cogent, Herndon, VA (5 other sites)\nd. U Maryland College Park, MD\nh. ARL Aberdeen, MD\nj. Verisign, Dulles VA (69 other sites )\ne. NASA Mt View, CA\nf. Internet Software C.\nPalo Alto, CA (and 48 other\nsites)\na. Verisign, Los Angeles CA\n(5 other sites)\nb. USC-ISI Marina del Rey, CA\nl. ICANN Los Angeles, CA\n(41 other sites)\ng. US DoD Columbus,\nOH (5 other sites)\n참조 : http://www.root-servers.org/\nk. RIPE London (17 other sites)\ni. Netnod, Stockholm (37 other sites)\nm. WIDE Tokyo\n(5 other sites)\n전세계에 13 개의 logical\nroot name “servers”\n• 각 “ server” 는 중복되어\n있음 (replicated)",
+    "quiz": [
+     "원문에 따르면 전 세계 logical root name server의 수는?",
+     [
+      "13",
+      "5",
+      "255"
+     ],
+     "원문: 전세계에 13개의 logical root name \"servers\"."
+    ]
+   },
+   {
+    "page": 61,
+    "title": "TLD 서버와 책임 DNS 서버",
+    "explanation": "최상위 레벨 도메인(TLD, top-level domain) 서버는 com, org, net, edu, aero, jobs, museums 등과 국가 최상위 도메인(uk, fr, ca, kr 등)을 책임집니다. Network Solutions가 .com TLD 서버를, Educause가 .edu TLD 서버를 관리합니다. 책임(authoritative) DNS 서버는 각 기관이 가진 DNS 서버로, 기관 내 호스트들의 이름–IP 매핑을 제공하며, 기관이 직접 관리하거나 인터넷 서비스 제공자가 관리합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "TLD 서버: com, org, net, edu, aero, jobs, museums, 국가 도메인(uk, fr, ca, kr).",
+      ".com TLD 서버: Network Solutions 관리 / .edu TLD 서버: Educause 관리.",
+      "책임(authoritative) DNS 서버: 기관마다, 기관 내 호스트의 이름–IP 매핑 제공.",
+      "책임 서버 관리: 기관 자체 또는 ISP."
+     ],
+     "analogy": "TLD 서버는 \".com 동네\", \".kr 나라\" 같은 큰 구역 안내소이고, 책임 서버는 각 회사·학교가 직접 운영하는 내부 전화번호부입니다.",
+     "examples": [
+      {
+       "title": "누가 무엇을 아나",
+       "code": ".edu TLD 서버(Educause): \"umass.edu의 책임 서버는 dns.umass.edu\"\numass.edu 책임 서버: \"gaia.cs.umass.edu = 128.119.245.12\"",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "IP 값은 11쪽 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "도메인의 맨 끝(TLD)을 봅니다.",
+      "TLD 서버가 기관의 책임 서버를 알려 줍니다.",
+      "책임 서버가 최종 매핑을 줍니다."
+     ],
+     "trap": [
+      "국가 도메인(kr, uk 등)도 TLD입니다."
+     ],
+     "recap": "TLD 서버: com·org·edu·국가 도메인(.com=Network Solutions, .edu=Educause). 책임 서버: 기관 내 호스트의 이름–IP 매핑.",
+     "source": "PDF 61쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 .edu TLD 서버를 관리하는 곳은?",
+      [
+       "Educause",
+       "Network Solutions",
+       "ICANN"
+      ],
+      "원문: Educause사가 .edu TLD 서버를 관리함."
+     ],
+     [
+      "기관 내 호스트들의 이름–IP 매핑을 제공하는 서버는?",
+      [
+       "책임(authoritative) DNS 서버",
+       "root DNS 서버",
+       "TLD 서버"
+      ],
+      "원문: 책임 DNS 서버 — 기관 내 호스트들의 이름-IP 매핑 제공."
+     ],
+     [
+      "원문에서 TLD의 예가 아닌 것은?",
+      [
+       "amazon",
+       "com",
+       "kr"
+      ],
+      "amazon.com의 amazon은 TLD가 아니라 그 아래 도메인입니다."
+     ]
+    ],
+    "image": "pages/dc12-61.jpg",
+    "text": "TLD 서버 , 책임 DNS 서버\n최상위 레벨 도메인 (top-level domain, TLD) 서버 :\n• com, org, net, edu, aero, jobs, museums 등과\n최상위 국가 도메인 ( 예 : uk, fr, ca, kr) 을 책임진다\n• Network Solutions 사가 .com TLD 서버를 관리함\n• Educause 사가 .edu TLD 서버를 관리함\n책임 (authoritative) DNS 서버 :\n• 각 기관은 자신의 DNS server 를 가지고 , 기관 내\n호스트들의 이름 -IP 매핑을 제공한다\n• 기관에서 자체적으로 관리하거나 , 또는 인터넷 서비스\n제공자가 관리한다",
+    "quiz": [
+     "원문에서 .edu TLD 서버를 관리하는 곳은?",
+     [
+      "Educause",
+      "Network Solutions",
+      "ICANN"
+     ],
+     "원문: Educause사가 .edu TLD 서버를 관리함."
+    ]
+   },
+   {
+    "page": 62,
+    "title": "로컬 DNS name server",
+    "explanation": "로컬 DNS 서버는 계층 구조에 정확히 들어맞지는 않습니다. 각 ISP(지역 ISP, 기업, 대학)에 하나씩 있으며 \"default name server\"라고도 합니다. 호스트가 DNS 질의를 하면 로컬 DNS 서버로 보내지고, 로컬 서버는 최근의 이름–주소 변환 쌍을 캐시에 보관하며(시간이 지나 주소가 바뀌었을 수도 있음), 프록시 역할을 해 질의를 DNS 계층 구조로 전달합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "계층 구조에 정확히 들어맞지 않음.",
+      "ISP(지역 ISP, 기업, 대학)마다 하나 — \"default name server\".",
+      "호스트의 DNS 질의는 로컬 DNS 서버로 감.",
+      "최근 이름–주소 변환 쌍을 캐시에 보관(주소가 바뀌었을 수 있음).",
+      "프록시 역할: 질의를 DNS 계층 구조에 전달."
+     ],
+     "analogy": "로컬 DNS 서버는 회사 비서입니다. 내가 묻는 번호를 대신 찾아 주고, 최근 찾은 번호는 메모해 두었다 바로 알려 줍니다.",
+     "examples": [
+      {
+       "title": "캐시 적중",
+       "code": "오전: 직원 A가 www.yahoo.com 질의 → 로컬 서버가 계층을 따라 찾고 캐시에 저장\n오후: 직원 B가 같은 이름 질의 → 캐시에서 바로 응답",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호스트가 로컬 DNS 서버에 묻습니다.",
+      "캐시에 있으면 바로 답합니다.",
+      "없으면 계층 구조(root, TLD, 책임)에 대신 물어 답합니다."
+     ],
+     "trap": [
+      "로컬 DNS 서버는 root–TLD–책임 계층에 속하지 않지만, 질의의 출발점입니다."
+     ],
+     "recap": "로컬 DNS 서버(default name server): ISP마다 하나, 캐시 보관, 프록시로 계층 구조에 질의.",
+     "source": "PDF 62쪽"
+    },
+    "quizzes": [
+     [
+      "로컬 DNS 서버의 다른 이름은?",
+      [
+       "default name server",
+       "root name server",
+       "authoritative server"
+      ],
+      "원문: \"default name server\"라고도 한다."
+     ],
+     [
+      "로컬 DNS 서버가 하는 일이 아닌 것은?",
+      [
+       "TLD 도메인을 관리한다",
+       "최근 변환 쌍을 캐시에 보관한다",
+       "질의를 DNS 계층 구조에 전달한다"
+      ],
+      "TLD 관리는 TLD 서버 운영 기관의 일입니다."
+     ]
+    ],
+    "image": "pages/dc12-62.jpg",
+    "text": "로컬 DNS name server\n 계층 구조에 정확히 들어맞지는 않는다\n 각 ISP ( 지역 ISP, 기업 , 대학 ) 에 하나씩 있다\n• “default name server” 라고도 한다\n 호스트가 DNS 질의를 하면 , 로컬 DNS\n서버에 보내어진다\n• 캐시에 최근의 이름 - 주소 변환쌍을 보관하고 있음\n( 시간이 지나서 주소가 바뀌었을 수도 있음 !)\n• 프록시 (proxy) 역할을 하여 , 질의를 DNS 계층\n구조에 전달함",
+    "quiz": [
+     "로컬 DNS 서버의 다른 이름은?",
+     [
+      "default name server",
+      "root name server",
+      "authoritative server"
+     ],
+     "원문: \"default name server\"라고도 한다."
+    ]
+   },
+   {
+    "page": 63,
+    "title": "DNS 이름 변환: 반복적 질의(iterated query)",
+    "explanation": "호스트 cis.poly.edu가 gaia.cs.umass.edu의 IP 주소를 원합니다. 반복적 질의에서는 질의를 받은 서버가 \"난 모르지만 이 서버에 물어보세요\"라며 다음에 접속할 서버의 이름을 돌려줍니다. 순서: 1 요청 호스트 → 로컬 DNS(dns.poly.edu), 2·3 로컬 ↔ root, 4·5 로컬 ↔ TLD, 6·7 로컬 ↔ 책임 DNS(dns.cs.umass.edu), 8 로컬 → 요청 호스트.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "상황: cis.poly.edu가 gaia.cs.umass.edu의 IP를 원함.",
+      "반복적 질의: 질의받은 서버가 다음에 접속할 서버의 이름을 돌려줌 — \"난 모르지만, 이 서버에 물어 보세요\".",
+      "1: 호스트 → 로컬 DNS(dns.poly.edu).",
+      "2·3: 로컬 ↔ root / 4·5: 로컬 ↔ TLD / 6·7: 로컬 ↔ 책임 DNS(dns.cs.umass.edu).",
+      "8: 로컬 → 호스트(IP 주소)."
+     ],
+     "analogy": "비서(로컬 서버)가 직접 여러 안내소에 차례로 전화를 겁니다. 각 안내소는 \"다음엔 저기에 물어보세요\"라고만 알려 줍니다.",
+     "examples": [
+      {
+       "title": "메시지 8개",
+       "code": "1 호스트 → 로컬\n2 로컬 → root       3 root → 로컬 (\"edu TLD에 물어보세요\")\n4 로컬 → TLD        5 TLD → 로컬 (\"dns.cs.umass.edu에 물어보세요\")\n6 로컬 → 책임 서버  7 책임 서버 → 로컬 (IP 주소)\n8 로컬 → 호스트",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "총 8개 메시지",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "호스트가 로컬 서버에 묻습니다.",
+      "로컬 서버가 root, TLD, 책임 서버에 차례로 직접 묻습니다.",
+      "각 서버는 다음 서버 이름을 돌려줍니다.",
+      "책임 서버의 답을 로컬 서버가 호스트에 전달합니다."
+     ],
+     "trap": [
+      "반복적 질의에서 일을 많이 하는 것은 로컬 DNS 서버입니다. root·TLD는 다음 서버만 알려 줍니다."
+     ],
+     "recap": "반복적 질의: 로컬 서버가 root → TLD → 책임 서버에 차례로 묻고, 각 서버는 \"다음 서버\"를 알려 줌. 메시지 1~8.",
+     "source": "PDF 63쪽"
+    },
+    "quizzes": [
+     [
+      "반복적 질의에서 질의를 받은 서버가 돌려주는 것은?",
+      [
+       "다음에 접속할 서버의 이름",
+       "항상 최종 IP 주소",
+       "오류 메시지"
+      ],
+      "원문: 질의를 받은 서버는 다음에 접속할 서버의 이름을 돌려준다."
+     ],
+     [
+      "원문 반복적 질의 예에서 root, TLD, 책임 서버에 차례로 질의하는 것은?",
+      [
+       "로컬 DNS 서버(dns.poly.edu)",
+       "요청 호스트(cis.poly.edu)",
+       "root 서버"
+      ],
+      "그림의 2~7 메시지는 모두 로컬 DNS 서버와 오갑니다."
+     ]
+    ],
+    "image": "pages/dc12-63.jpg",
+    "text": "DNS 이름 변환의 예\nroot DNS server\n2\n 호스트 cis.poly.edu\n가\ngaia.cs.umass.edu 의\nIP 주소를 원한다\n반복적 질의\n(iterated query):\n 질의를 받은 서버는\n다음에 접속할 서버의\n이름을 돌려준다\n “ 난 모르지만 , 이\n서버에 물어 보세요”\n3\n4\nTLD DNS server\n5\nlocal DNS server\ndns.poly.edu\n1\n요청 호스트\n8\n7\n6\n책임 DNS server\ndns.cs.umass.edu\ncis.poly.edu\ngaia.cs.umass.edu",
+    "quiz": [
+     "반복적 질의에서 질의를 받은 서버가 돌려주는 것은?",
+     [
+      "다음에 접속할 서버의 이름",
+      "항상 최종 IP 주소",
+      "오류 메시지"
+     ],
+     "원문: 질의를 받은 서버는 다음에 접속할 서버의 이름을 돌려준다."
+    ]
+   },
+   {
+    "page": 64,
+    "title": "DNS 이름 변환: 재귀적 질의(recursive query)",
+    "explanation": "재귀적 질의에서는 질의를 받은 네임 서버가 주소를 알아내서 돌려줍니다. 원문 그림 순서: 1 호스트 → 로컬, 2 로컬 → root, 3 root → TLD, 4 TLD → 책임 서버, 5 책임 서버 → TLD, 6 TLD → root, 7 root → 로컬, 8 로컬 → 호스트. 원문은 \"상위 계층에 과부하?\"라고 묻습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "재귀적 질의: 질의받은 네임 서버가 직접 주소를 알아내 돌려줌.",
+      "1 호스트 → 로컬, 2 로컬 → root, 3 root → TLD, 4 TLD → 책임 서버.",
+      "5 책임 → TLD, 6 TLD → root, 7 root → 로컬, 8 로컬 → 호스트.",
+      "질문: 상위 계층(root, TLD)에 과부하?"
+     ],
+     "analogy": "반복적 질의가 \"비서가 직접 여기저기 전화\"라면, 재귀적 질의는 \"본부에 맡기면 본부가 지점에, 지점이 하위 지점에 대신 물어 답을 거꾸로 전달\"하는 방식입니다.",
+     "examples": [
+      {
+       "title": "반복 vs 재귀",
+       "code": "반복적: root·TLD는 \"다음 서버 이름\"만 알려 줌 → 로컬 서버가 다 물어봄\n재귀적: root가 TLD에, TLD가 책임 서버에 대신 물어 답을 돌려줌 → root·TLD가 일을 많이 함",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호스트 → 로컬 → root로 질의가 갑니다.",
+      "root가 TLD에, TLD가 책임 서버에 대신 묻습니다.",
+      "답이 거꾸로 전달됩니다(책임 → TLD → root → 로컬 → 호스트)."
+     ],
+     "trap": [
+      "재귀적 질의는 root·TLD 같은 상위 계층 서버에 부담을 줍니다(원문 질문 \"상위 계층에 과부하?\")."
+     ],
+     "recap": "재귀적 질의: 질의받은 서버가 대신 끝까지 알아내 돌려줌. 메시지 1~8이 계층을 내려갔다 올라옴. 상위 계층 과부하 우려.",
+     "source": "PDF 64쪽"
+    },
+    "quizzes": [
+     [
+      "재귀적 질의에서 질의를 받은 네임 서버가 하는 일은?",
+      [
+       "주소를 알아내서 돌려준다",
+       "다음 서버 이름만 알려 준다",
+       "질의를 버린다"
+      ],
+      "원문: 질의를 받은 네임 서버는 주소를 알아내서 돌려준다."
+     ],
+     [
+      "원문이 재귀적 질의에 대해 제기한 우려는?",
+      [
+       "상위 계층에 과부하",
+       "로컬 서버의 캐시 낭비",
+       "UDP 포트 부족"
+      ],
+      "원문: 상위 계층에 과부하?"
+     ],
+     [
+      "원문 재귀적 질의 그림에서 메시지 3은?",
+      [
+       "root → TLD",
+       "TLD → root",
+       "로컬 → root"
+      ],
+      "1 호스트→로컬, 2 로컬→root, 3 root→TLD."
+     ]
+    ],
+    "image": "pages/dc12-64.jpg",
+    "text": "DNS 이름 변환의 예\nroot DNS server\n2\n재귀적 질의\n3\n7\n6\n(recursive\nquery):\n 질의를 받은 네임\n서버는 주소를\n알아내서 돌려준다\n 상위 계층에 과부하 ?\nTLD DNS\nserver\nlocal DNS server\ndns.poly.edu\n1\n요청 호스트\n5\n4\n8\n책임 DNS server\ndns.cs.umass.edu\ncis.poly.edu\ngaia.cs.umass.edu",
+    "quiz": [
+     "재귀적 질의에서 질의를 받은 네임 서버가 하는 일은?",
+     [
+      "주소를 알아내서 돌려준다",
+      "다음 서버 이름만 알려 준다",
+      "질의를 버린다"
+     ],
+     "원문: 질의를 받은 네임 서버는 주소를 알아내서 돌려준다."
+    ]
+   },
+   {
+    "page": 65,
+    "title": "DNS 캐싱과 갱신",
+    "explanation": "네임 서버는 매핑 정보를 얻으면 캐시에 저장합니다. 캐시 정보는 일정 시간(TTL) 후 무효화됩니다. TLD 서버 정보는 로컬 네임 서버에 캐싱되므로 root name server에 매번 질의할 필요가 없습니다. 캐시 내용은 낡은 정보일 수도 있습니다(best effort 방식의 이름–주소 변환). 호스트가 IP 주소를 바꾸면 TTL이 만료될 때까지 찾지 못할 수 있습니다. 갱신·통보 메커니즘이 IETF 표준(RFC 2136)으로 제안되었습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "네임 서버는 얻은 매핑을 캐시에 저장.",
+      "캐시 정보는 TTL 후 무효화.",
+      "TLD 서버 정보가 로컬 서버에 캐싱 → root에 매번 질의할 필요 없음.",
+      "캐시가 낡을 수 있음 — best effort 이름–주소 변환. IP가 바뀌면 TTL 만료까지 못 찾을 수도.",
+      "갱신/통보 메커니즘: RFC 2136."
+     ],
+     "analogy": "비서의 전화번호 메모에는 유효기간(TTL)이 있습니다. 그 사이 상대가 번호를 바꾸면 메모가 만료될 때까지 옛 번호로 걸 수 있습니다.",
+     "examples": [
+      {
+       "title": "TTL 효과",
+       "code": "TTL = 1시간인 레코드를 10:00에 캐시\n10:30에 서버 IP 변경 → 로컬 서버는 11:00까지 옛 IP를 답할 수 있음\n11:00 이후 질의 → 새로 조회해 새 IP",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "시각 값은 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "처음 질의 결과를 캐시에 넣습니다.",
+      "TTL 동안은 캐시로 답합니다.",
+      "TTL이 지나면 지우고 다시 조회합니다."
+     ],
+     "trap": [
+      "DNS 캐시는 정확성을 보장하지 않습니다(best effort). 빠른 대신 잠시 낡은 정보를 줄 수 있습니다."
+     ],
+     "recap": "DNS 캐싱: TTL 동안 보관(TLD 정보 덕에 root 질의 감소), 낡을 수 있음(best effort), 갱신 RFC 2136.",
+     "source": "PDF 65쪽"
+    },
+    "quizzes": [
+     [
+      "DNS 캐시 정보가 무효화되는 기준은?",
+      [
+       "TTL",
+       "MTU",
+       "RTT"
+      ],
+      "원문: 캐시의 정보는 일정시간(TTL) 후에 무효화된다."
+     ],
+     [
+      "root name server에 매번 질의하지 않아도 되는 이유는?",
+      [
+       "TLD server 정보가 로컬 네임 서버에 캐싱되어서",
+       "root 서버가 꺼져 있어서",
+       "모든 호스트가 IP를 외워서"
+      ],
+      "원문: TLD server는 로컬 네임 서버에 캐싱된다. 그래서 root name server에 매번 질의할 필요가 없다."
+     ]
+    ],
+    "image": "pages/dc12-65.jpg",
+    "text": "DNS: 캐싱과 갱신\n 네임 서버가 매핑 정보를 얻으면 , 그것을 캐시에\n저장한다\n• 캐시의 정보는 일정시간 (TTL) 후에 무효화된다\n• TLD server 는 로컬 네임 서버에 캐싱된다\n• 그래서 root name server 에 매번 질의할 필요가 없다\n 캐싱된 내용은 낡은 정보일 수도… (best effort\n방식의 이름 - 주소 변환임 !)\n• 만일 해당 이름의 호스트가 IP 주소를 바꾸면 , TTL 이\n만료될 때까지 찾지 못할 수도 있음\n 갱신 / 통보 메커니즘이 IETF 표준으로 제안됨\n• RFC 2136",
+    "quiz": [
+     "DNS 캐시 정보가 무효화되는 기준은?",
+     [
+      "TTL",
+      "MTU",
+      "RTT"
+     ],
+     "원문: 캐시의 정보는 일정시간(TTL) 후에 무효화된다."
+    ]
+   },
+   {
+    "page": 66,
+    "title": "DNS 자원 레코드(RR)",
+    "explanation": "DNS는 자원 레코드(resource records, RR)를 저장한 분산 DB입니다. RR 형식은 (name, value, type, ttl)입니다. type=A: name은 호스트 이름, value는 IP 주소. type=NS: name은 도메인(예: foo.com), value는 그 도메인의 책임 네임 서버 이름. type=CNAME: name은 별칭, value는 정식 이름(예: www.ibm.com은 실제로 servereast.backup2.ibm.com). type=MX: value는 name과 연관된 메일 서버 이름.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "RR 형식: (name, value, type, ttl).",
+      "A: name = 호스트 이름, value = IP 주소.",
+      "NS: name = 도메인, value = 그 도메인의 책임 네임 서버 이름.",
+      "CNAME: name = 별칭, value = 정식 이름 (www.ibm.com → servereast.backup2.ibm.com).",
+      "MX: value = name과 연관된 메일 서버 이름."
+     ],
+     "analogy": "전화번호부 항목 종류: A는 \"이름 → 번호\", NS는 \"이 동네 안내소\", CNAME은 \"별명 → 본명\", MX는 \"이 회사의 우편 담당\".",
+     "examples": [
+      {
+       "title": "레코드 읽기",
+       "code": "(www.foo.com, 1.2.3.4, A, ttl)          → www.foo.com의 IP는 1.2.3.4\n(foo.com, dns.foo.com, NS, ttl)          → foo.com의 책임 서버는 dns.foo.com\n(www.ibm.com, servereast.backup2.ibm.com, CNAME, ttl)\n(foo.com, mail.foo.com, MX, ttl)          → foo.com의 메일 서버",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "foo.com 값들은 형식을 보여 주는 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "type을 먼저 봅니다.",
+      "type에 따라 name과 value의 의미를 해석합니다."
+     ],
+     "trap": [
+      "CNAME의 value는 IP 주소가 아니라 정식 이름입니다. IP는 그 정식 이름의 A 레코드에서 얻습니다."
+     ],
+     "recap": "RR (name, value, type, ttl): A(호스트→IP), NS(도메인→책임 서버), CNAME(별칭→정식 이름), MX(→메일 서버).",
+     "source": "PDF 66쪽"
+    },
+    "quizzes": [
+     [
+      "호스트 이름을 IP 주소로 매핑하는 RR type은?",
+      [
+       "A",
+       "NS",
+       "MX"
+      ],
+      "원문: type=A — name: 호스트이름, value: IP 주소."
+     ],
+     [
+      "도메인의 책임 네임 서버 이름을 알려 주는 RR type은?",
+      [
+       "NS",
+       "CNAME",
+       "A"
+      ],
+      "원문: type=NS — value: 이 도메인의 책임 네임 서버의 이름."
+     ],
+     [
+      "별칭을 정식 이름에 연결하는 RR type은?",
+      [
+       "CNAME",
+       "MX",
+       "NS"
+      ],
+      "원문: type=CNAME — name: 별칭, value: 정식 이름."
+     ]
+    ],
+    "image": "pages/dc12-66.jpg",
+    "text": "DNS 레코드\nDNS: 자원레코드 (resource records, RR) 가 저장된 분산\nDB\nRR 형식 : (name, value, type, ttl)\ntype=A\n name: 호스트이름\n value: IP 주소\ntype=NS\n• name: 도메인 ( 예 :\nfoo.com)\n• value: 이 도메인의\n책임 네임 서버의 이름\ntype=CNAME\n name: 별칭\n 예를 들어 www.ibm.com 은 사실\nservereast.backup2.ibm.com\n value: 정식 이름\ntype=MX\n value: name 과 연관된 메일\n서버의 이름",
+    "quiz": [
+     "호스트 이름을 IP 주소로 매핑하는 RR type은?",
+     [
+      "A",
+      "NS",
+      "MX"
+     ],
+     "원문: type=A — name: 호스트이름, value: IP 주소."
+    ]
+   },
+   {
+    "page": 67,
+    "title": "DNS 메시지 형식 (1): 헤더",
+    "explanation": "DNS query와 reply 메시지는 같은 형식을 씁니다. 메시지 헤더의 identification은 질의를 위한 16비트 번호로, 그 질의에 대한 응답은 같은 번호를 씁니다. flags는 query/reply 구분, recursion desired, recursion available, reply is authoritative를 나타냅니다. 그 뒤에 # questions, # answer RRs, # authority RRs, # additional RRs 필드가 있습니다(각 2바이트).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "query와 reply는 같은 형식.",
+      "identification: 16 bit, 응답은 질의와 같은 번호.",
+      "flags: query or reply / recursion desired / recursion available / reply is authoritative.",
+      "# questions, # answer RRs, # authority RRs, # additional RRs."
+     ],
+     "analogy": "질문지와 답안지 양식이 같고, 맨 위 일련번호(identification)로 어느 질문의 답인지 맞춥니다.",
+     "examples": [
+      {
+       "title": "짝 맞추기",
+       "code": "질의: identification = 0x1a2b, flags: query, recursion desired\n응답: identification = 0x1a2b, flags: reply, (authoritative 여부 표시)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "번호 값은 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "identification으로 질의와 응답을 짝짓습니다.",
+      "flags로 질의/응답, 재귀 요청·가능 여부, 책임 응답 여부를 확인합니다.",
+      "개수 필드로 각 구역의 항목 수를 압니다."
+     ],
+     "trap": [
+      "identification은 16비트입니다(원문 \"16 bit # for query\")."
+     ],
+     "recap": "DNS 메시지: query·reply 같은 형식. 헤더 = identification(16비트) + flags(질의/응답, 재귀, 책임) + 각 구역 개수.",
+     "source": "PDF 67쪽"
+    },
+    "quizzes": [
+     [
+      "DNS 질의와 응답을 짝짓는 필드는?",
+      [
+       "identification",
+       "flags",
+       "# questions"
+      ],
+      "원문: identification — reply to query uses same #."
+     ],
+     [
+      "DNS 메시지 flags가 나타내지 않는 것은?",
+      [
+       "TTL 값",
+       "query or reply",
+       "recursion desired",
+       "reply is authoritative"
+      ],
+      "원문 flags 목록에 TTL은 없습니다."
+     ],
+     [
+      "DNS identification 필드의 크기는?",
+      [
+       "16 bit",
+       "32 bit",
+       "8 bit"
+      ],
+      "원문: identification: 16 bit #."
+     ]
+    ],
+    "image": "pages/dc12-67.jpg",
+    "text": "DNS protocol, messages\n query 와 reply 메시지는 같은 형식을 사용함\n2 bytes\n2 bytes\nmessage header\nidentification\nflags\n identification: 16 bit # for\nquery, reply to query uses\nsame #\n flags:\n query or reply\n recursion desired\n recursion available\n reply is authoritative\n# questions\n# answer RRs\n# authority RRs\n# additional RRs\nquestions (variable # of questions)\nanswers (variable # of RRs)\nauthority (variable # of RRs)\nadditional info (variable # of RRs)",
+    "quiz": [
+     "DNS 질의와 응답을 짝짓는 필드는?",
+     [
+      "identification",
+      "flags",
+      "# questions"
+     ],
+     "원문: identification — reply to query uses same #."
+    ]
+   },
+   {
+    "page": 68,
+    "title": "DNS 메시지 형식 (2): 본문 구역",
+    "explanation": "헤더 뒤에는 네 구역이 옵니다. questions(가변 개수): 질의의 name, type 필드. answers(가변 개수 RR): 질의에 대한 응답 RR. authority(가변 개수 RR): 책임 서버에 대한 레코드. additional info(가변 개수 RR): 사용될 수 있는 추가적인 \"도움이 되는\" 정보.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "questions: 질의의 name, type.",
+      "answers: 질의에 대한 응답 RR들.",
+      "authority: 책임 서버들에 대한 레코드.",
+      "additional info: 추가로 쓸 수 있는 \"helpful\" 정보."
+     ],
+     "analogy": "답안지에 \"질문 다시 적기(questions) – 정답(answers) – 출처(authority) – 참고 자료(additional)\" 칸이 있는 것과 같습니다.",
+     "examples": [
+      {
+       "title": "MX 질의 응답 예(보충)",
+       "code": "questions: (foo.com, MX)\nanswers: (foo.com, mail.foo.com, MX)\nadditional: (mail.foo.com, 1.2.3.5, A)  ← 메일 서버 IP를 미리 알려 줌",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "additional의 쓰임을 보여 주는 보충 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "questions 구역에서 무엇을 물었는지 봅니다.",
+      "answers 구역에서 답 RR을 읽습니다.",
+      "authority·additional 구역에서 추가 정보를 봅니다."
+     ],
+     "trap": [
+      "네 구역의 항목 개수는 헤더의 # 필드(67쪽)에 적혀 있습니다."
+     ],
+     "recap": "DNS 본문: questions(name, type) / answers(응답 RR) / authority(책임 서버 RR) / additional(도움 정보).",
+     "source": "PDF 68쪽"
+    },
+    "quizzes": [
+     [
+      "질의에 대한 응답 RR이 들어가는 구역은?",
+      [
+       "answers",
+       "questions",
+       "authority"
+      ],
+      "원문: answers — RRs in response to query."
+     ],
+     [
+      "책임 서버에 대한 레코드가 들어가는 구역은?",
+      [
+       "authority",
+       "additional info",
+       "questions"
+      ],
+      "원문: authority — records for authoritative servers."
+     ]
+    ],
+    "image": "pages/dc12-68.jpg",
+    "text": "DNS protocol, messages\n2 bytes\n2 bytes\nidentification\nflags\n# questions\n# answer RRs\n# authority RRs\n# additional RRs\nname, type fields\nfor a query\nquestions (variable # of questions)\nRRs in response\nto query\nanswers (variable # of RRs)\nrecords for\nauthoritative servers\nauthority (variable # of RRs)\nadditional “helpful”\ninfo that may be used\nadditional info (variable # of RRs)",
+    "quiz": [
+     "질의에 대한 응답 RR이 들어가는 구역은?",
+     [
+      "answers",
+      "questions",
+      "authority"
+     ],
+     "원문: answers — RRs in response to query."
+    ]
+   },
+   {
+    "page": 69,
+    "title": "DNS 데이터베이스에 레코드 넣기",
+    "explanation": "예: \"Network Utopia\"라는 회사를 세우고 networkutopia.com을 DNS registrar(예: Network Solutions)에 등록합니다. 이때 책임 name server의 이름과 IP 주소(주 서버와 부 서버)를 제공하고, registrar는 .com TLD 서버에 RR 두 개를 넣습니다: (networkutopia.com, dns1.networkutopia.com, NS), (dns1.networkutopia.com, 212.212.212.1, A). 그리고 회사 책임 서버에 www.networkutopia.com에 대한 A 레코드와 networkutopia.com에 대한 MX 레코드를 만듭니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "도메인을 DNS registrar(예: Network Solutions)에 등록.",
+      "책임 name server의 이름·IP 주소 제공(주서버와 부서버).",
+      "registrar가 .com TLD 서버에 RR 2개 삽입: (networkutopia.com, dns1.networkutopia.com, NS), (dns1.networkutopia.com, 212.212.212.1, A).",
+      "책임 서버에: www.networkutopia.com의 A 레코드, networkutopia.com의 MX 레코드."
+     ],
+     "analogy": "새 가게를 도시 안내소(.com TLD)에 \"우리 가게 안내 데스크는 여기, 번호는 이것\"이라고 등록하고, 가게 안내 데스크(책임 서버)에는 매장·우편 창구 정보를 적어 둡니다.",
+     "examples": [
+      {
+       "title": "누가 어디에 무엇을",
+       "code": ".com TLD 서버: NS 레코드(networkutopia.com → dns1.networkutopia.com)\n                A 레코드(dns1.networkutopia.com → 212.212.212.1)\n회사 책임 서버: A(www.networkutopia.com → 웹 서버 IP), MX(networkutopia.com → 메일 서버)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "registrar에 도메인과 책임 서버 정보를 등록합니다.",
+      "TLD 서버에 NS + A 레코드가 생깁니다.",
+      "회사 책임 서버에 www의 A, 도메인의 MX를 만듭니다."
+     ],
+     "trap": [
+      "TLD 서버에 NS만 넣으면 책임 서버 이름은 알아도 주소를 모릅니다. 그래서 그 서버의 A 레코드도 함께 넣습니다.",
+      "원문의 \"networkuptopia\"는 \"networkutopia\"의 오타입니다."
+     ],
+     "recap": "도메인 등록: registrar → TLD에 (도메인, 책임 서버, NS) + (책임 서버, IP, A). 책임 서버에 www의 A, 도메인의 MX.",
+     "source": "PDF 69쪽"
+    },
+    "quizzes": [
+     [
+      "registrar가 .com TLD 서버에 넣는 레코드 두 개의 type은?",
+      [
+       "NS와 A",
+       "MX와 CNAME",
+       "A와 MX"
+      ],
+      "원문: (networkutopia.com, dns1.networkutopia.com, NS), (dns1.networkutopia.com, 212.212.212.1, A)."
+     ],
+     [
+      "원문 예에서 dns1.networkutopia.com의 IP 주소는?",
+      [
+       "212.212.212.1",
+       "128.119.245.12",
+       "10.0.0.1"
+      ],
+      "원문: (dns1.networkutopia.com, 212.212.212.1, A)."
+     ],
+     [
+      "회사 책임 서버에 만드는 레코드로 원문이 든 것은?",
+      [
+       "www의 A 레코드와 도메인의 MX 레코드",
+       "root 서버의 NS 레코드",
+       "TLD 서버의 A 레코드"
+      ],
+      "원문 마지막 항목입니다."
+     ]
+    ],
+    "review": {
+     "original": "networkuptopia.com 이라는 이름을 DNS registrar 에 등록 / www.networkuptopia.com 에 대한 A 타입 레코드",
+     "checked": "같은 쪽의 레코드 예(networkutopia.com, dns1.networkutopia.com)와 비교하면 \"networkuptopia\"는 \"networkutopia\"의 오타로 보입니다.",
+     "label": "원문 오타 의심",
+     "ask": "필요하면 강의에서 확인하세요."
+    },
+    "image": "pages/dc12-69.jpg",
+    "text": "DNS 데이터베이스에 레코드 삽입\n 예 : “Network Utopia” 라는 새 회사를 설립 !\n networkuptopia.com 이라는 이름을 DNS\nregistrar ( 예 : Network Solutions) 에 등록\n• 책임 name server 의 이름과 IP 주소를 제공한다 (\n주서버와 부서버 )\n• registrar 는 RR 두 개를 .com TLD server 에 삽입한\n다:\n(networkutopia.com, dns1.networkutopia.com, NS)\n(dns1.networkutopia.com, 212.212.212.1, A)\n 책임 서버에 www.networkuptopia.com 에 대한 A\n타입 레코드와 networkutopia.com 에 대한 MX\n타입 레코드를 만든다",
+    "quiz": [
+     "registrar가 .com TLD 서버에 넣는 레코드 두 개의 type은?",
+     [
+      "NS와 A",
+      "MX와 CNAME",
+      "A와 MX"
+     ],
+     "원문: (networkutopia.com, dns1.networkutopia.com, NS), (dns1.networkutopia.com, 212.212.212.1, A)."
+    ]
+   },
+   {
+    "page": 70,
+    "title": "DNS에 대한 공격",
+    "explanation": "원문(영어)은 DNS 공격을 세 가지로 정리합니다. DDoS 공격: root 서버에 트래픽 폭격(지금까지 성공하지 못함 — 트래픽 필터링, 로컬 DNS 서버가 TLD 서버 IP를 캐시해 root를 우회 가능), TLD 서버에 폭격(잠재적으로 더 위험). redirect 공격: man-in-middle(질의 가로채기), DNS poisoning(DNS 서버에 가짜 응답을 보내 캐시하게 함). DNS를 이용한 DDoS: 출발지 주소를 대상 IP로 위조한 질의를 보냄(증폭 필요).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "DDoS: root servers에 폭격 — 지금까지 성공 못함(traffic filtering, 로컬 DNS가 TLD IP를 캐시해 root 우회).",
+      "DDoS: TLD servers에 폭격 — potentially more dangerous.",
+      "redirect: man-in-middle(질의 가로채기), DNS poisoning(가짜 응답을 캐시하게 함).",
+      "exploit DNS for DDoS: 출발지를 대상 IP로 위조한 질의(spoofed source) — amplification 필요."
+     ],
+     "analogy": "DNS는 인터넷의 전화번호부라서, 번호부를 못 쓰게 하거나(DDoS) 가짜 번호를 끼워 넣거나(poisoning) 번호부를 이용해 남을 괴롭히는(반사 공격) 공격 대상이 됩니다.",
+     "examples": [
+      {
+       "title": "왜 root 공격이 덜 위험했나",
+       "code": "로컬 DNS 서버가 TLD 서버 IP를 캐시(65쪽)\n→ root가 느려져도 .com, .edu 같은 TLD에 바로 질의 가능\n→ root를 우회",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      },
+      {
+       "title": "반사 공격 흐름",
+       "code": "공격자: 출발지 = 피해자 IP로 위조한 DNS 질의 대량 전송\nDNS 서버들: 응답을 피해자에게 보냄(응답이 질의보다 크면 증폭)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "흐름 설명은 원문 항목을 풀어 쓴 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "공격 대상(root, TLD, 질의 경로, 캐시, 제3자)을 구분합니다.",
+      "각 공격의 방어 또는 조건(필터링·캐시 / 증폭 필요)을 연결합니다."
+     ],
+     "trap": [
+      "DNS poisoning은 DNS 서버의 \"캐시\"에 가짜 정보를 넣는 공격입니다.",
+      "원문 \"bogus relies\"는 \"bogus replies\"(가짜 응답)의 오타입니다."
+     ],
+     "recap": "DNS 공격: root/TLD DDoS(root는 캐시 덕에 우회 가능), redirect(가로채기·poisoning), DNS 반사 DDoS(위조 출발지·증폭).",
+     "source": "PDF 70쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 root 서버 DDoS가 지금까지 성공하지 못한 이유로 든 것은?",
+      [
+       "트래픽 필터링과 로컬 DNS의 TLD 서버 IP 캐시",
+       "root 서버가 한 대뿐이라서",
+       "DNS가 TCP만 써서"
+      ],
+      "원문: traffic filtering, local DNS servers cache IPs of TLD servers."
+     ],
+     [
+      "DNS 서버에 가짜 응답을 보내 캐시하게 하는 공격은?",
+      [
+       "DNS poisoning",
+       "NAT traversal",
+       "tail drop"
+      ],
+      "원문: DNS poisoning — Send bogus replies to DNS server, which caches."
+     ],
+     [
+      "DNS를 이용한 DDoS에서 질의의 출발지 주소는?",
+      [
+       "대상(피해자)의 IP로 위조",
+       "공격자의 실제 IP",
+       "0.0.0.0"
+      ],
+      "원문: send queries with spoofed source address: target IP."
+     ]
+    ],
+    "image": "pages/dc12-70.jpg",
+    "text": "DNS 에 대한 공격\nDDoS attacks\n bombard root\nservers with traffic\n• not successful to\ndate\n• traffic filtering\n• local DNS servers\ncache IPs of TLD\nservers, allowing\nroot server bypass\n bombard TLD\nservers\n• potentially more\ndangerous\nredirect attacks\n man-in-middle\n• Intercept queries\n DNS poisoning\n Send bogus relies\nto DNS server,\nwhich caches\nexploit DNS for DDoS\n send queries with\nspoofed source\naddress: target IP\n requires\namplification",
+    "quiz": [
+     "원문에서 root 서버 DDoS가 지금까지 성공하지 못한 이유로 든 것은?",
+     [
+      "트래픽 필터링과 로컬 DNS의 TLD 서버 IP 캐시",
+      "root 서버가 한 대뿐이라서",
+      "DNS가 TCP만 써서"
+     ],
+     "원문: traffic filtering, local DNS servers cache IPs of TLD servers."
+    ]
+   },
+   {
+    "page": 71,
+    "title": "2장 개요 · 2.5 P2P",
+    "explanation": "차례 쪽입니다. 이제 2.5 P2P 파일 분배(배포 시간 비교, BitTorrent)를 봅니다.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-71.jpg",
+    "text": "Chapter 2: outline\n2.1 principles of\nnetwork\napplications\n2.2 Web and HTTP\n2.3 electronic mail\n• SMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P 파일분배\n2.6 video streaming\nand content\ndistribution\nnetworks\n2.7 socket\nprogramming with\nUDP and TCP",
+    "quiz": null
+   },
+   {
+    "page": 72,
+    "title": "P2P 구조 (다시)",
+    "explanation": "P2P 구조는 항상 켜져 있는 서버에 의존하지 않고, 임의의 종단 시스템들이 직접 통신합니다. peer들은 간헐적으로 접속하고 IP 주소도 바뀝니다. 예: 파일 배포(BitTorrent), 스트리밍(KanKan), VoIP(Skype).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "항상 켜져 있는 서버에 의존하지 않음.",
+      "임의 종단 시스템들이 직접 통신.",
+      "peer는 간헐적으로 접속, IP 주소도 바뀜.",
+      "예: 파일 배포(BitTorrent), Streaming(KanKan), VoIP(Skype)."
+     ],
+     "analogy": "8쪽에서 본 반찬 나눔 모임을 실제 서비스(BitTorrent, Skype)로 확인하는 쪽입니다.",
+     "examples": [
+      {
+       "title": "예 정리",
+       "code": "BitTorrent → 파일 배포\nKanKan → 스트리밍\nSkype → VoIP",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "서버 의존 여부를 봅니다.",
+      "peer끼리 직접 주고받는지 봅니다."
+     ],
+     "trap": [
+      "Skype는 VoIP이면서 P2P 예로도, 비개방 프로토콜 예(12쪽)로도 나옵니다."
+     ],
+     "recap": "P2P: 서버 의존 없음, peer 간 직접 통신, 간헐적 접속·유동 IP. 예: BitTorrent, KanKan, Skype.",
+     "source": "PDF 72쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 P2P 파일 배포의 예는?",
+      [
+       "BitTorrent",
+       "KanKan",
+       "Skype"
+      ],
+      "원문: 파일 배포(BitTorrent), Streaming(KanKan), VoIP(Skype)."
+     ],
+     [
+      "P2P에서 peer의 특징은?",
+      [
+       "간헐적으로 접속하고 IP 주소도 바뀐다",
+       "항상 켜져 있고 고정 IP다",
+       "서버하고만 통신한다"
+      ],
+      "원문: Peer들은 간헐적으로 접속하고 IP 주소도 바뀜."
+     ]
+    ],
+    "image": "pages/dc12-72.jpg",
+    "text": "P2P 구조\n 항상 켜져 있는 서버에\n의존하지 않음\n 임의 종단 시스템들이\n직접 통신\n Peer 들은 간헐적으로\n접속하고 IP 주소도 바뀜\n예:\n• 파일 배포 (BitTorrent)\n• Streaming (KanKan)\n• VoIP (Skype)",
+    "quiz": [
+     "원문에서 P2P 파일 배포의 예는?",
+     [
+      "BitTorrent",
+      "KanKan",
+      "Skype"
+     ],
+     "원문: 파일 배포(BitTorrent), Streaming(KanKan), VoIP(Skype)."
+    ]
+   },
+   {
+    "page": 73,
+    "title": "파일 배포 문제: client-server vs P2P",
+    "explanation": "질문: 한 서버에서 N개의 peer에게 크기 F인 파일을 배포하는 데 걸리는 시간은? peer의 upload/download 용량은 한정된 자원입니다. 기호: u_s = 서버 upload 용량, u_i = peer i의 upload 용량, d_i = peer i의 download 용량. 네트워크(코어)는 대역폭이 풍부하다고 가정합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "문제: 서버 → N개 peer에게 크기 F 파일 배포 시간.",
+      "u_s: server upload capacity.",
+      "u_i: peer i upload capacity, d_i: peer i download capacity.",
+      "가정: 네트워크(코어)는 풍부한 대역폭 — 병목은 접속 링크(upload/download)."
+     ],
+     "analogy": "음식점 하나(서버)가 N명에게 같은 도시락을 나눠 주는 시간입니다. 길은 넓고(네트워크), 막히는 곳은 가게 출구(u_s)와 각 손님 집 입구(d_i)입니다.",
+     "examples": [
+      {
+       "title": "기호 대응",
+       "code": "F: 파일 크기(bits)\nu_s: 서버가 1초에 올릴 수 있는 bits\nd_i: peer i가 1초에 받을 수 있는 bits\nu_i: peer i가 1초에 올릴 수 있는 bits",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "파일 크기 F와 peer 수 N을 정합니다.",
+      "서버·peer의 upload/download 용량을 기호로 둡니다.",
+      "네트워크 코어는 병목이 아니라고 가정합니다."
+     ],
+     "trap": [
+      "병목은 네트워크 코어가 아니라 서버와 peer의 접속 용량입니다(원문 가정: 풍부한 대역폭)."
+     ],
+     "recap": "파일 배포 문제: F, N, u_s(서버 업로드), u_i(peer 업로드), d_i(peer 다운로드). 코어는 병목 아님.",
+     "source": "PDF 73쪽"
+    },
+    "quizzes": [
+     [
+      "원문 기호 u_s의 뜻은?",
+      [
+       "서버의 upload 용량",
+       "peer i의 download 용량",
+       "파일 크기"
+      ],
+      "원문: us: server upload capacity."
+     ],
+     [
+      "파일 배포 시간 분석에서 네트워크(코어)에 대한 가정은?",
+      [
+       "대역폭이 풍부하다",
+       "대역폭이 0이다",
+       "항상 혼잡하다"
+      ],
+      "원문 그림: 네트워크(풍부한 대역폭)."
+     ]
+    ],
+    "image": "pages/dc12-73.jpg",
+    "text": "파일 배포 : client-server vs P2P\n질문 : 한 서버에서 N 개의 peer 에게 크기 F 인\n파일을 배포하는 데에 걸리는 시간은 ?\n• peer 의 upload/download 용량은 한정된 자원임\nus: server upload\ncapacity\n크기 F 인\nus\n파일 server\nuN\ndN\nu1\nd1\nu2\ndi: peer i download\ncapacity\nd2\n네트워크 ( 풍부한 대역폭 )\ndi\nui\nui: peer i upload\ncapacity",
+    "quiz": [
+     "원문 기호 u_s의 뜻은?",
+     [
+      "서버의 upload 용량",
+      "peer i의 download 용량",
+      "파일 크기"
+     ],
+     "원문: us: server upload capacity."
+    ]
+   },
+   {
+    "page": 74,
+    "title": "배포 시간: client-server",
+    "explanation": "서버는 N개의 파일 복사본을 차례로 보내야(upload) 합니다. 한 copy를 보내는 시간은 F/u_s, N copy는 NF/u_s입니다. 각 클라이언트도 복사본을 받아야 하는데, 다운로드가 가장 느린 클라이언트의 속도를 d_min이라 하면 그 클라이언트의 다운로드 시간은 F/d_min입니다. 따라서 client-server 방식에서 N개 클라이언트에게 F를 배포하는 시간 D_c-s ≥ max{NF/u_s, F/d_min}이며, N에 대해 선형적으로 증가합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "서버: N개 복사본을 차례로 upload — 한 copy F/u_s, N copy NF/u_s.",
+      "클라이언트: 각자 복사본을 받아야 함 — d_min(가장 느린 다운로드), 시간 F/d_min.",
+      "D_c-s ≥ max{NF/u_s, F/d_min}.",
+      "N에 대해 선형적으로 증가."
+     ],
+     "analogy": "가게 출구가 하나라 도시락 N개를 한 번에 하나씩 내보내야 하므로, 손님이 2배면 시간도 2배입니다.",
+     "examples": [
+      {
+       "title": "계산",
+       "code": "F = 1 Gbit, u_s = 100 Mbps, d_min = 50 Mbps, N = 20\nNF/u_s = 20 × 1000 / 100 = 200 s\nF/d_min = 1000 / 50 = 20 s\nD_c-s ≥ max(200, 20) = 200 s",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "200 s",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      },
+      {
+       "title": "N을 두 배로",
+       "code": "N = 40 → NF/u_s = 400 s → D_c-s ≥ 400 s (선형 증가)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "400 s",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "서버가 N개를 보내는 시간 NF/u_s를 구합니다.",
+      "가장 느린 클라이언트의 다운로드 시간 F/d_min을 구합니다.",
+      "둘 중 큰 값이 최소 배포 시간입니다."
+     ],
+     "trap": [
+      "max의 두 항 중 N이 커지면 NF/u_s가 지배해 시간은 N에 비례해 늘어납니다."
+     ],
+     "recap": "D_c-s ≥ max{NF/u_s, F/d_min} — N에 선형 증가.",
+     "source": "PDF 74쪽"
+    },
+    "quizzes": [
+     [
+      "client-server 배포 시간의 하한은?",
+      [
+       "max{NF/u_s, F/d_min}",
+       "max{F/u_s, F/d_min, NF/(u_s + Σu_i)}",
+       "F/u_s"
+      ],
+      "원문: Dc-s ≥ max{NF/us, F/dmin}."
+     ],
+     [
+      "F = 10 Gbit, u_s = 1 Gbps, N = 5, d_min = 2 Gbps일 때 D_c-s의 하한은?",
+      [
+       "50 s",
+       "5 s",
+       "10 s"
+      ],
+      "NF/u_s = 50, F/d_min = 5 → max = 50 s."
+     ],
+     [
+      "client-server 배포 시간은 N에 대해 어떻게 증가하는가?",
+      [
+       "선형적으로",
+       "로그로",
+       "증가하지 않는다"
+      ],
+      "원문: N에 대해 선형적으로 증가."
+     ]
+    ],
+    "image": "pages/dc12-74.jpg",
+    "text": "파일 배포 시간 : client-server\n 서버의 전송 : N 개의 파일\n복사본을 차례로 보내야\n(upload) 함 :\n• 한 copy 보내는 시간 : F/us\n• N copy 보내는 시간 : NF/us\nF\nus\ndi\nnetwork\nui\n 클라이언트 : 클라이언트는\n각각 복사본을 받아야 함\n• dmin = 다운로드가 가장 느린 클라이언트의 download\nrate\n• 그 클라이언트의 다운로드 시간 : F/dmin\nclient-server 방식에서\nN 개의 클라이언트에게\nDc-s > max{NF/us,,F/dmin}\nF 를 배포하는 시간\nN 에 대해 선형적으로 증가",
+    "quiz": [
+     "client-server 배포 시간의 하한은?",
+     [
+      "max{NF/u_s, F/d_min}",
+      "max{F/u_s, F/d_min, NF/(u_s + Σu_i)}",
+      "F/u_s"
+     ],
+     "원문: Dc-s ≥ max{NF/us, F/dmin}."
+    ]
+   },
+   {
+    "page": 75,
+    "title": "배포 시간: P2P",
+    "explanation": "P2P에서 서버는 적어도 한 copy는 upload해야 하므로 F/u_s가 걸립니다. 각 클라이언트가 복사본을 받아야 하므로 가장 느린 클라이언트의 다운로드 시간 F/d_min이 걸립니다. 클라이언트들 전체로는 총 NF bits를 다운로드해야 하는데, 최대 upload 속도(최대 다운로드 속도를 제약)는 u_s + Σu_i입니다. 따라서 D_P2P ≥ max{F/u_s, F/d_min, NF/(u_s + Σu_i)}입니다. N에 대해 선형적으로 증가하지만, 그 과정에서 각 peer가 서비스 용량을 추가로 제공합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "서버: 적어도 한 copy upload — F/u_s.",
+      "클라이언트: 가장 느린 클라이언트 다운로드 — F/d_min.",
+      "전체: 총 NF bits 다운로드, 최대 upload 속도 u_s + Σu_i — NF/(u_s + Σu_i).",
+      "D_P2P ≥ max{F/u_s, F/d_min, NF/(u_s + Σu_i)}.",
+      "분자 NF가 N에 선형 증가하지만, 분모 Σu_i도 peer마다 늘어남."
+     ],
+     "analogy": "도시락을 받은 손님이 이웃에게도 나눠 주면, 손님이 늘수록 나눠 주는 사람도 늘어 시간이 크게 늘지 않습니다.",
+     "examples": [
+      {
+       "title": "모든 peer의 업로드가 u로 같을 때",
+       "code": "Σu_i = Nu\nNF/(u_s + Nu) → N이 커지면 F/u에 가까워짐(상한이 있음)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      },
+      {
+       "title": "계산",
+       "code": "F = 1 Gbit, u_s = 100 Mbps, u_i = 10 Mbps(모두), d_min = 50 Mbps, N = 20\nF/u_s = 10 s, F/d_min = 20 s\nNF/(u_s + Σu_i) = 20000 / (100 + 200) ≈ 66.7 s\nD_P2P ≥ 66.7 s  (client-server는 200 s)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "약 66.7 s",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "F/u_s, F/d_min, NF/(u_s + Σu_i) 세 값을 구합니다.",
+      "가장 큰 값이 최소 배포 시간입니다.",
+      "client-server의 NF/u_s와 비교합니다."
+     ],
+     "trap": [
+      "P2P 식의 세 번째 항 분모에는 서버와 모든 peer의 업로드가 함께 들어갑니다(u_s + Σu_i)."
+     ],
+     "recap": "D_P2P ≥ max{F/u_s, F/d_min, NF/(u_s + Σu_i)} — peer가 늘면 업로드 용량도 함께 늘어남.",
+     "source": "PDF 75쪽"
+    },
+    "quizzes": [
+     [
+      "P2P 배포 시간 하한식의 세 번째 항은?",
+      [
+       "NF/(u_s + Σu_i)",
+       "NF/u_s",
+       "F/(u_s + d_min)"
+      ],
+      "원문: DP2P ≥ max{F/us, F/dmin, NF/(us + Σui)}."
+     ],
+     [
+      "P2P에서 서버가 최소한 업로드해야 하는 양은?",
+      [
+       "한 copy",
+       "N copy",
+       "0"
+      ],
+      "원문: 서버의 전송 — 적어도 한 copy는 upload해야 함."
+     ],
+     [
+      "F = 1 Gbit, u_s = 100 Mbps, 모든 u_i = 10 Mbps, N = 10, d_min은 충분히 클 때 NF/(u_s + Σu_i)는?",
+      [
+       "50 s",
+       "100 s",
+       "10 s"
+      ],
+      "10000 / (100 + 100) = 50 s."
+     ]
+    ],
+    "image": "pages/dc12-75.jpg",
+    "text": "파일 배포 시간 : P2P\n 서버의 전송 : 적어도 한\ncopy 는 upload 해야 함\n• 한 copy 보내는 시간 : F/us\n 클라이언트 : 클라이언트는\n각각 복사본을 받아야 함\nF\nus\ndi\nnetwork\nui\n• 가장 느린 클라이언트의 다운로드 시간 : F/dmin\n 클라이언트들 : 총 NF bits 를 다운로드해야 함\n• max upload rate (max download rate 를 제약함 ) 는 us\n+ Sui\nP2P 방식에서 N 개의\n클라이언트에게\nDP2P > max{F/us,,F/dmin,,NF/(us + Sui)}\nF 를 배포하는 시간\nN 에 대해 선형적으로 증가하지만 …\n… 그 과정에서 각 peer 가 서비스 용량을 추가로 제공함",
+    "quiz": [
+     "P2P 배포 시간 하한식의 세 번째 항은?",
+     [
+      "NF/(u_s + Σu_i)",
+      "NF/u_s",
+      "F/(u_s + d_min)"
+     ],
+     "원문: DP2P ≥ max{F/us, F/dmin, NF/(us + Σui)}."
+    ]
+   },
+   {
+    "page": 76,
+    "title": "Client-server vs P2P: 예",
+    "explanation": "원문 그래프 조건: client upload rate = u, F/u = 1 hour, u_s = 10u, d_min ≥ u_s. N을 0~35까지 늘리면 client-server의 최소 배포 시간은 직선으로(N = 30에서 약 3시간) 늘고, P2P는 완만하게 증가해 1시간 미만(N = 30에서 약 0.75시간)에 머뭅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "조건: u_i = u, F/u = 1 hour, u_s = 10u, d_min ≥ u_s.",
+      "client-server: max{NF/u_s, F/d_min} = N/10 시간 → N에 비례(N = 30이면 3시간).",
+      "P2P: max{F/u_s, F/d_min, NF/(u_s + Nu)} = N/(10 + N) 시간 → 1시간보다 작게 유지(N = 30이면 0.75시간).",
+      "그래프: Client-Server는 직선, P2P는 완만한 곡선."
+     ],
+     "analogy": "손님이 30명일 때 가게 혼자 나눠 주면 3시간, 손님끼리 나눠 주면 45분입니다.",
+     "examples": [
+      {
+       "title": "N = 30 계산",
+       "code": "client-server: NF/u_s = 30F/(10u) = 3 × (F/u) = 3 시간\nP2P: F/u_s = 0.1 h, F/d_min ≤ 0.1 h, NF/(u_s + Nu) = 30F/(10u + 30u) = 30/40 h = 0.75 h\n→ P2P 0.75 h vs client-server 3 h",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "P2P 0.75 h, C-S 3 h",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      },
+      {
+       "title": "N이 아주 커지면",
+       "code": "P2P: N/(10 + N) → 1 시간에 가까워짐\nclient-server: N/10 → 끝없이 증가",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "조건을 각 식에 대입합니다(u_s = 10u, F/u = 1 h).",
+      "client-server는 N/10 시간.",
+      "P2P는 세 항 중 최댓값, N이 크면 N/(10 + N) 시간."
+     ],
+     "trap": [
+      "d_min ≥ u_s 조건 때문에 F/d_min ≤ F/u_s = 0.1시간이라 두 방식 모두 이 항은 작습니다."
+     ],
+     "recap": "예(u_s = 10u, F/u = 1 h): client-server N/10 시간(선형), P2P N/(10+N) 시간(< 1 h).",
+     "source": "PDF 76쪽"
+    },
+    "quizzes": [
+     [
+      "원문 예 조건에서 N = 30일 때 client-server 최소 배포 시간은?",
+      [
+       "3시간",
+       "0.75시간",
+       "1시간"
+      ],
+      "NF/u_s = 30/10 × (F/u) = 3 h."
+     ],
+     [
+      "원문 예 조건에서 N = 30일 때 P2P 최소 배포 시간은?",
+      [
+       "0.75시간",
+       "3시간",
+       "0.1시간"
+      ],
+      "NF/(u_s + Nu) = 30/(10 + 30) h = 0.75 h."
+     ],
+     [
+      "원문 그래프에서 N이 커질 때 P2P 배포 시간의 모양은?",
+      [
+       "완만하게 증가하며 1시간 아래에 머문다",
+       "client-server처럼 직선으로 증가한다",
+       "감소한다"
+      ],
+      "N/(10+N)은 1에 가까워질 뿐 넘지 않습니다."
+     ]
+    ],
+    "image": "pages/dc12-76.jpg",
+    "text": "Client-server vs. P2P: 예\nclient upload rate = u, F/u = 1 hour, us = 10u, dmin ≥ us\nMinimum Distribution Time\n3.5\nP2P\nClient-Server\n3\n2.5\n2\n1.5\n1\n0.5\n0\n0\n5\n10\n15\n20\n25\n30\n35\nN",
+    "quiz": [
+     "원문 예 조건에서 N = 30일 때 client-server 최소 배포 시간은?",
+     [
+      "3시간",
+      "0.75시간",
+      "1시간"
+     ],
+     "NF/u_s = 30/10 × (F/u) = 3 h."
+    ]
+   },
+   {
+    "page": 77,
+    "title": "BitTorrent (1): 파일과 torrent",
+    "explanation": "BitTorrent는 파일을 256 Kb 크기의 chunk로 나눕니다. torrent에 참가한 peer들이 chunk를 주고받습니다. tracker는 torrent에 참여한 peer들을 추적하고, torrent는 파일의 chunk들을 교환하는 peer들의 그룹입니다. Alice가 오면 tracker에서 peer 목록을 받고 torrent의 peer들과 chunk를 교환하기 시작합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "파일을 256 Kb chunk로 분할.",
+      "torrent: 파일의 chunk를 교환하는 peer들의 그룹.",
+      "tracker: torrent에 참여한 peer들을 추적.",
+      "새 peer(Alice): tracker에서 peer 목록 → torrent의 peer들과 chunk 교환 시작."
+     ],
+     "analogy": "큰 책을 256 Kb 쪽지(chunk)로 나눠, 같은 책을 원하는 사람들의 모임(torrent)에서 서로 없는 쪽지를 바꿔 갖는 방식입니다. 출석부(tracker)가 누가 모임에 있는지 알려 줍니다.",
+     "examples": [
+      {
+       "title": "chunk 개수",
+       "code": "파일 크기 2,560 Kb, chunk 256 Kb\n→ chunk 2,560 / 256 = 10개",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "10개",
+       "note": "계산 연습용 보충 예",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "파일을 chunk로 나눕니다.",
+      "새 peer가 tracker에서 peer 목록을 받습니다.",
+      "목록의 peer들과 chunk를 교환합니다."
+     ],
+     "trap": [
+      "tracker는 파일을 주는 서버가 아니라 참여 peer들을 추적하는 역할입니다."
+     ],
+     "recap": "BitTorrent: 파일을 256 Kb chunk로, torrent = chunk를 교환하는 peer 그룹, tracker = 참여 peer 추적.",
+     "source": "PDF 77쪽"
+    },
+    "quizzes": [
+     [
+      "BitTorrent에서 파일을 나누는 chunk 크기(원문)는?",
+      [
+       "256 Kb",
+       "1 MB",
+       "1500 bytes"
+      ],
+      "원문: 파일을 256Kb 크기의 chunk들로 분할."
+     ],
+     [
+      "torrent에 참여한 peer들을 추적하는 것은?",
+      [
+       "tracker",
+       "torrent",
+       "root server"
+      ],
+      "원문: tracker — torrent에 참여한 peer들을 추적함."
+     ],
+     [
+      "BitTorrent에서 torrent의 뜻은?",
+      [
+       "파일 chunk를 교환하는 peer들의 그룹",
+       "chunk 하나",
+       "tracker 서버"
+      ],
+      "원문: torrent — 파일의 chunk들을 교환하는 peer들의 그룹."
+     ]
+    ],
+    "image": "pages/dc12-77.jpg",
+    "text": "P2P 파일 배포 : BitTorrent\n 파일을 256Kb 크기의 chunk 들로 분할\n Torrent 에 참가한 peer 들은 chunk 를 주고 받는다\ntracker: torrent 에 참여한\npeer 들을 추적함\ntorrent: 파일의 chunk 들을\n교환하는 peer 들의 그룹\nAlice 가 와서…\n… tracker 로부터\npeer 목록을 받고\n… torrent 의 peer 들과 파일\nchunk 를 교환하기 시작한다",
+    "quiz": [
+     "BitTorrent에서 파일을 나누는 chunk 크기(원문)는?",
+     [
+      "256 Kb",
+      "1 MB",
+      "1500 bytes"
+     ],
+     "원문: 파일을 256Kb 크기의 chunk들로 분할."
+    ]
+   },
+   {
+    "page": 78,
+    "title": "BitTorrent (2): peer의 참여",
+    "explanation": "torrent에 가입한 peer는 처음엔 chunk가 없지만 시간이 흐르며 다른 peer들에게서 받아 축적합니다. tracker에 등록하고 peer 목록을 받아 그중 일부(\"이웃\")에 접속합니다. peer는 download하면서 다른 peer에게 upload도 합니다. 교환 상대를 바꿀 수 있고, 들락거릴 수 있습니다. 파일을 다 받은 peer는 (이기적으로) 떠날 수도, (이타적으로) 남아 있을 수도 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "처음엔 chunk 없음 → 다른 peer들에게서 받아 축적.",
+      "tracker에 등록, peer 목록 중 일부(\"이웃\")에 접속.",
+      "download하면서 동시에 upload.",
+      "교환 상대 변경 가능, 들락거림(churn) 가능.",
+      "다 받은 뒤: 이기적으로 떠나거나 이타적으로 남음."
+     ],
+     "analogy": "모임에 처음 오면 쪽지가 하나도 없지만, 이웃과 바꾸며 모으고, 받는 동안 내가 가진 쪽지도 나눠 줍니다.",
+     "examples": [
+      {
+       "title": "peer의 일생",
+       "code": "가입: tracker 등록 → 이웃 목록\n참여: 이웃에게 chunk 받기 + 내 chunk 올려 주기\n완료: 떠나기(이기적) 또는 남아서 계속 올려 주기(이타적)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "tracker에 등록해 이웃을 얻습니다.",
+      "받으면서 동시에 올려 줍니다.",
+      "다 받으면 떠날지 남을지 정합니다."
+     ],
+     "trap": [
+      "peer는 다운로드를 다 끝내야 업로드하는 것이 아니라, 받는 도중에도 가진 chunk를 올려 줍니다."
+     ],
+     "recap": "BitTorrent peer: chunk 0에서 시작해 이웃과 교환, 받으며 올려 줌, 상대 변경·들락거림 가능, 완료 후 떠나거나 남음.",
+     "source": "PDF 78쪽"
+    },
+    "quizzes": [
+     [
+      "BitTorrent peer가 upload를 하는 시점은?",
+      [
+       "download하는 동안에도",
+       "파일을 다 받은 뒤에만",
+       "절대 하지 않는다"
+      ],
+      "원문: Peer는 download하면서 다른 peer들에게 upload."
+     ],
+     [
+      "파일을 다 받은 peer에 대해 원문이 말한 것은?",
+      [
+       "이기적으로 떠날 수도, 이타적으로 남을 수도 있다",
+       "반드시 남아야 한다",
+       "반드시 떠나야 한다"
+      ],
+      "원문: (이기적으로) 떠날 수도 있고 (이타적으로) 남아있을 수도 있음."
+     ]
+    ],
+    "image": "pages/dc12-78.jpg",
+    "text": "P2P 파일 배포 : BitTorrent\n torrent 에 가입하는 peer 는 :\n• 처음엔 chunk 가 없지만 ,\n시간이 흐르면 다른 peer\n들로부터 받아서 축적\n• tracker 에 등록하고 peer\n목록을 받아 , 그 중 일부\n(“ 이웃” ) 에 접속함\n Peer 는 download 하면서 다른 peer 들에게 upload\n Peer 는 chunk 를 교환하는 peer 를 바꿀 수 있다\n Peer 는 들락거릴 수 있다\n Peer 가 파일을 전부 받았으면 , ( 이기적으로 ) 떠날 수도\n있고 ( 이타적으로 ) 남아있을 수도 있음",
+    "quiz": [
+     "BitTorrent peer가 upload를 하는 시점은?",
+     [
+      "download하는 동안에도",
+      "파일을 다 받은 뒤에만",
+      "절대 하지 않는다"
+     ],
+     "원문: Peer는 download하면서 다른 peer들에게 upload."
+    ]
+   },
+   {
+    "page": 79,
+    "title": "BitTorrent (3): chunk 요청과 보내기",
+    "explanation": "chunk 요청: 어느 시점이든 peer들은 서로 다른 chunk를 가지고 있습니다. Alice는 주기적으로 각 peer가 가진 chunk 목록을 요구하고, 자기에게 없는 chunk를 \"가장 드문 것부터(rarest first)\" 요청합니다. chunk 보내기(tit-for-tat): Alice는 자기에게 chunk를 가장 빠르게 보내 주는 4개의 peer에게 최대 속도로 chunk를 보냅니다. 다른 peer들은 비활성화(choked)되어 Alice에게서 chunk를 받지 못합니다. 상위 4개 peer는 10초마다 다시 정합니다. 30초마다 다른 peer 하나를 무작위로 골라 chunk를 보내 주는데(\"낙관적 활성화, optimistically unchoke\"), 이 peer가 상위 4개에 들어갈 수도 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "요청: 주기적으로 이웃의 chunk 목록 받기 → 없는 chunk를 rarest first로 요청.",
+      "보내기(tit-for-tat): 나에게 가장 빨리 보내 주는 상위 4 peer에게 최대 속도로 전송.",
+      "나머지 peer는 choked(Alice로부터 chunk를 받지 못함).",
+      "상위 4 peer는 10초마다 재선정.",
+      "30초마다 무작위 peer 하나를 optimistically unchoke — 상위 4에 들 수도 있음."
+     ],
+     "analogy": "\"받은 만큼 돌려준다(tit-for-tat)\". 나에게 잘해 주는 4명에게 집중하고, 가끔 새로운 사람에게도 기회를 줘(낙관적 활성화) 더 좋은 파트너를 찾습니다.",
+     "examples": [
+      {
+       "title": "rarest first 예",
+       "code": "이웃들의 보유 현황: chunk 3 → 1명만 가짐, chunk 7 → 5명이 가짐\nAlice가 둘 다 없음 → 먼저 chunk 3 요청(가장 드문 것)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "rarest first를 보여 주는 보충 예",
+       "error": false
+      },
+      {
+       "title": "시간 규칙",
+       "code": "10초마다: 상위 4 peer 재선정\n30초마다: 무작위 1 peer optimistically unchoke",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "이웃의 chunk 목록을 받습니다.",
+      "없는 chunk 중 가장 드문 것부터 요청합니다.",
+      "나에게 빨리 보내 주는 상위 4명에게 보냅니다(10초마다 재선정).",
+      "30초마다 무작위 1명을 추가로 활성화합니다."
+     ],
+     "trap": [
+      "rarest first는 \"가장 흔한 것\"이 아니라 \"가장 드문 것\"부터입니다.",
+      "상위 4 재선정은 10초, 낙관적 활성화는 30초 주기입니다."
+     ],
+     "recap": "BitTorrent: rarest first로 요청, tit-for-tat(상위 4 peer에 전송, 10초마다 재선정, 나머지 choked), 30초마다 optimistic unchoke.",
+     "source": "PDF 79쪽"
+    },
+    "quizzes": [
+     [
+      "BitTorrent에서 chunk를 요청하는 순서 정책은?",
+      [
+       "rarest first",
+       "largest first",
+       "FIFO"
+      ],
+      "원문: 자기가 없는 chunk를 요구한다(rarest first)."
+     ],
+     [
+      "tit-for-tat에서 Alice가 chunk를 최대 속도로 보내는 대상은?",
+      [
+       "자기에게 가장 빠르게 chunk를 보내는 4개의 peer",
+       "모든 이웃 peer",
+       "tracker"
+      ],
+      "원문: Alice는 자기에게 chunk를 빠르게 보내는 4개의 peer에게 최대 속도로 chunk를 보낸다."
+     ],
+     [
+      "optimistically unchoke는 얼마마다 하는가?",
+      [
+       "30초",
+       "10초",
+       "1분"
+      ],
+      "원문: 30초마다 다른 peer를 무작위로 선택."
+     ]
+    ],
+    "image": "pages/dc12-79.jpg",
+    "text": "BitTorrent: chunk 요청하고 보내기\nChunk 요청하기 :\nChunk 보내기 : tit-for-tat\n 임의의 시간에 , 각 peer  Alice 는 자기에게 chunk 를\n들은 서로 다른 chunk\n빠르게 보내는 4 개의 peer 에게\n들을 가지고 있다\n최대 속도로 chunk 를 보낸다\n• 다른 peer 들은 비활성화 (choked)\n Alice 는 주기적으로 각\n(Alice 로부터 chunk 를 받지\npeer 들이 지닌 chunk 의\n않는다 )\n목록을 요구한다\n• 10 초마다 상위 4 개의 peer\n Alice 는 peer 들에게\n재선정\n자기가 없는 chunk 를\n 30 초마다 : 다른 peer 를\n요구한다 (rarest first)\n무작위로 선택해서 chunk 를\n보내준다\n• 이 peer 를 “낙관적으로 활성화\n(optimistically unchoke)” 한다\n• 신규 선택된 peer 가 상위 4 개의\npeer 에 선정될 수도 있다",
+    "quiz": [
+     "BitTorrent에서 chunk를 요청하는 순서 정책은?",
+     [
+      "rarest first",
+      "largest first",
+      "FIFO"
+     ],
+     "원문: 자기가 없는 chunk를 요구한다(rarest first)."
+    ]
+   },
+   {
+    "page": 80,
+    "title": "BitTorrent: tit-for-tat 과정",
+    "explanation": "원문 그림: (1) Alice가 Bob을 \"낙관적으로 활성화(optimistically unchoke)\"합니다. (2) Alice가 Bob의 상위 4 peer가 되어 Bob이 화답합니다. (3) Bob도 Alice의 상위 4 peer가 됩니다. upload 속도를 높일수록 더 나은 파트너를 찾고 파일을 더 빨리 받게 됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "(1) Alice가 Bob을 optimistically unchoke.",
+      "(2) Alice가 Bob의 상위 4 peer가 되고 Bob이 화답.",
+      "(3) Bob도 Alice의 상위 4 peer가 됨.",
+      "결론: upload 속도를 높일수록 더 나은 파트너를 찾고 더 빨리 받음."
+     ],
+     "analogy": "먼저 호의를 베풀면(낙관적 활성화) 상대도 보답하고, 서로 단골이 됩니다. 많이 나눠 주는 사람이 좋은 파트너를 얻습니다.",
+     "examples": [
+      {
+       "title": "관계 형성",
+       "code": "t=0: Alice → Bob 무작위로 chunk 전송 시작\nt=?: Bob 입장에서 Alice가 빠른 공급자 → Bob의 상위 4에 Alice 포함 → Bob이 Alice에게 전송\nt=?: Alice 입장에서도 Bob이 빠름 → Alice의 상위 4에 Bob 포함",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "서로 상위 4",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "한쪽이 낙관적 활성화로 먼저 보냅니다.",
+      "상대의 상위 4에 들면 상대가 보답합니다.",
+      "서로 상위 4가 되어 계속 교환합니다."
+     ],
+     "trap": [
+      "이 구조에서는 업로드를 안 하는(이기적인) peer는 다른 peer의 상위 4에 들기 어려워 받는 속도도 느려집니다."
+     ],
+     "recap": "tit-for-tat: 낙관적 활성화 → 상대가 보답 → 서로 상위 4. 많이 올려 줄수록 좋은 파트너, 빠른 다운로드.",
+     "source": "PDF 80쪽"
+    },
+    "quizzes": [
+     [
+      "원문 그림 (1) 단계에서 Alice가 Bob에게 하는 일은?",
+      [
+       "optimistically unchoke",
+       "choke",
+       "tracker에 신고"
+      ],
+      "원문: (1) Alice는 Bob을 \"낙관적으로 활성화\"한다."
+     ],
+     [
+      "원문 결론: upload 속도를 높이면?",
+      [
+       "더 나은 파트너를 찾고 파일을 더 빨리 받는다",
+       "다운로드가 느려진다",
+       "tracker에서 쫓겨난다"
+      ],
+      "원문: upload 속도를 높일수록 더 나은 파트너를 발견하고, 파일을 더 빨리 받게 된다."
+     ]
+    ],
+    "image": "pages/dc12-80.jpg",
+    "text": "BitTorrent: tit-for-tat(TFT)\n(1) Alice 는 Bob 을 “낙관적으로 활성화 (optimistically unchokes)” 한다\n(2) Alice 가 Bob 의 상위 4 개의 peer 가 되고 Bob 이 화답한다\n(3) Bob 도 Alice 의 상위 4 개의 peer 가 된다\nupload 속도를 높일수록 : 더\n나은 파트너를 발견하고 ,\n파일을 더 빨리 받게 된다",
+    "quiz": [
+     "원문 그림 (1) 단계에서 Alice가 Bob에게 하는 일은?",
+     [
+      "optimistically unchoke",
+      "choke",
+      "tracker에 신고"
+     ],
+     "원문: (1) Alice는 Bob을 \"낙관적으로 활성화\"한다."
+    ]
+   },
+   {
+    "page": 81,
+    "title": "2장 개요 · 2.6 비디오 스트리밍과 CDN",
+    "explanation": "차례 쪽입니다. 이제 2.6 비디오 스트리밍과 콘텐츠 분배 네트워크(CDN)를 봅니다.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-81.jpg",
+    "text": "Chapter 2: outline\n2.1 principles of\nnetwork\napplications\n2.2 Web and HTTP\n2.3 electronic mail\n• SMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 비디오 스트리밍과\n컨텐츠 분배 네트워크\n(CDN)\n2.7 socket\nprogramming with\nUDP and TCP",
+    "quiz": null
+   },
+   {
+    "page": 82,
+    "title": "비디오 스트리밍과 CDN: 배경",
+    "explanation": "비디오 트래픽은 인터넷 대역폭의 상당 부분을 차지합니다(원문: Netflix, YouTube가 가정 ISP download 트래픽의 37%, 16%, YouTube 사용자 약 10억, Netflix 사용자 약 7,500만). 난점은 확장성(10억 사용자를 어떻게? 단일 고성능 서버로는 안 됨)과 다양성(사용자마다 유선/무선, 고대역폭/저대역폭 등 환경이 다름)입니다. 해결책은 분산된 애플리케이션 레벨의 하부구조입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "비디오 트래픽이 인터넷 대역폭의 상당 부분 — Netflix 37%, YouTube 16%(가정 ISP download, 원문 시점).",
+      "사용자: YouTube ~10억, Netflix ~7,500만(원문 시점).",
+      "난점 ① 확장성: 단일 고성능 서버로는 불가.",
+      "난점 ② 다양성: 유선 vs 무선, 고대역폭 vs 저대역폭.",
+      "해결책: 분산된, 애플리케이션 레벨의 하부구조."
+     ],
+     "analogy": "수억 명에게 영화를 틀어 주려면 극장 하나(서버 하나)로는 안 되고, 동네마다 상영관(분산 하부구조)을 두고 관객 환경에 맞는 화질로 틀어야 합니다.",
+     "examples": [
+      {
+       "title": "두 난점",
+       "code": "확장성: 동시 시청자 수가 너무 많음 → 서버 하나로 감당 불가\n다양성: 같은 영상도 어떤 사용자는 저속 무선, 어떤 사용자는 고속 유선\n→ 해결: 여러 곳에 분산(CDN) + 환경별 화질 선택(DASH)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "문제의 규모(사용자 수)를 봅니다.",
+      "사용자 환경의 차이를 봅니다.",
+      "분산 하부구조(CDN)와 적응형 스트리밍(DASH)으로 연결합니다."
+     ],
+     "trap": [
+      "37%, 16% 같은 수치는 원문 작성 시점의 통계입니다."
+     ],
+     "recap": "비디오는 인터넷 트래픽의 큰 부분. 난점: 확장성·다양성 → 해결: 분산된 애플리케이션 레벨 하부구조(CDN, DASH).",
+     "source": "PDF 82쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 비디오 스트리밍의 난점으로 든 두 가지는?",
+      [
+       "확장성과 다양성",
+       "보안과 암호화",
+       "IP 주소 부족과 NAT"
+      ],
+      "원문: 난점 — 확장성, 다양성."
+     ],
+     [
+      "원문에 따르면 가정 ISP download 트래픽에서 Netflix의 비율은?",
+      [
+       "37%",
+       "16%",
+       "75%"
+      ],
+      "원문: Netflix, YouTube — 37%, 16%."
+     ]
+    ],
+    "image": "pages/dc12-82.jpg",
+    "text": "Video Streaming and CDNs:\ncontext\n 비디오 트래픽 : 인터넷 대역폭 상당부분을 차지함\n• Netflix, YouTube: 가정 ISP 에서 download\n트래픽의 37%, 16% 차지\n• ~10 억 YouTube 사용자 , ~7500 만 Netflix\n사용자\n 난점 : 확장성 – 10 억 사용자를 어떻게 ?\n• 단일 고성능 서버로는 안 된다\n 난점 : 다양성\n 사용자마다 환경이 다름 ( 예 : 유선 대 무선 ,\n고대역폭 대 저대역폭 )\n 해결책 : 분산된 , 애플리케이션 레벨의\n하부구조",
+    "quiz": [
+     "원문에서 비디오 스트리밍의 난점으로 든 두 가지는?",
+     [
+      "확장성과 다양성",
+      "보안과 암호화",
+      "IP 주소 부족과 NAT"
+     ],
+     "원문: 난점 — 확장성, 다양성."
+    ]
+   },
+   {
+    "page": 83,
+    "title": "멀티미디어: 비디오와 코딩",
+    "explanation": "비디오는 일정 주기로 보여지는 연속된 그림입니다(예: 24 images/sec). 디지털 이미지는 pixel 배열이고 각 pixel은 비트로 나타냅니다. 코딩은 그림 내부와 그림 사이의 redundancy(중복)를 이용해 비트 수를 줄입니다. 공간적 코딩(그림 내부) 예: 같은 색(purple)을 N번 보내는 대신 색상값과 반복 횟수 N 두 값만 보냅니다. 시간적 코딩(연속된 그림 간) 예: i+1번째 프레임 전체를 보내지 않고 i번째 프레임과의 차이만 보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "비디오 = 일정 주기로 보여지는 연속된 그림(예: 24 images/sec).",
+      "디지털 이미지 = pixel 배열, 각 pixel은 비트로.",
+      "코딩: 그림 내부·그림 사이의 redundancy로 비트 수 감소.",
+      "공간적 코딩: 같은 색 N번 → (색상값, N) 두 값.",
+      "시간적 코딩: frame i+1 전체 대신 frame i와의 차이만."
+     ],
+     "analogy": "공간적 코딩은 \"보라색 100칸\"이라고 한 마디로 말하기, 시간적 코딩은 \"앞 장면에서 입만 움직임\"이라고 바뀐 것만 말하기입니다.",
+     "examples": [
+      {
+       "title": "공간적 코딩 효과",
+       "code": "보라색 pixel 1,000개, pixel당 24비트\n그대로: 1,000 × 24 = 24,000 bits\n(색상값 24비트, 반복 횟수 16비트)로: 40 bits",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "24,000 → 40 bits",
+       "note": "비트 수는 예",
+       "error": false,
+       "outLabel": "답"
+      },
+      {
+       "title": "초당 프레임",
+       "code": "24 images/sec → 1초 영상 = 그림 24장\n시간적 코딩: 1장 전체 + 23장은 차이만 보낼 수 있음",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "구성 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "한 그림 안의 반복(같은 색)을 찾습니다 → 공간적 코딩.",
+      "연속 그림 사이의 변하지 않은 부분을 찾습니다 → 시간적 코딩.",
+      "반복·변하지 않은 부분은 짧게 표현합니다."
+     ],
+     "trap": [
+      "공간적 = 그림 \"안\", 시간적 = 그림 \"사이\"입니다."
+     ],
+     "recap": "비디오 = 연속 그림(예: 24장/초). 코딩: 공간적(그림 내부 반복) + 시간적(프레임 간 차이)으로 비트 절약.",
+     "source": "PDF 83쪽"
+    },
+    "quizzes": [
+     [
+      "i+1번째 프레임 전체 대신 i번째 프레임과의 차이만 보내는 코딩은?",
+      [
+       "시간적 코딩",
+       "공간적 코딩",
+       "CBR"
+      ],
+      "원문: 시간적 코딩 예."
+     ],
+     [
+      "같은 색을 N번 보내는 대신 색상값과 반복 횟수만 보내는 코딩은?",
+      [
+       "공간적 코딩",
+       "시간적 코딩",
+       "DASH"
+      ],
+      "원문: 공간적 코딩 예."
+     ],
+     [
+      "원문의 비디오 예에서 초당 그림 수는?",
+      [
+       "24",
+       "60",
+       "1"
+      ],
+      "원문: 예: 24 images/sec."
+     ]
+    ],
+    "image": "pages/dc12-83.jpg",
+    "text": "Multimedia: video\n공간적 코딩 예 : 같은 색 (purple)\n을 N 번 보내는 대신 , 단 두 개의\n값 , 즉 색상값 (purple) 과 반복횟수\n(N) 만 보냄\n 비디오 : 일정 주기로\n……………………..\n……………….…….\n보여지는 연속된 그림들\n• 예 : 24 images/sec\n digital image: pixel 들의\n배열\n• 각 pixel 은 bit 로\n나타냄\nframe i\n 코딩 : 그림 내부 및 그림\n사이의 redundancy 를\n이용해 비트 수를 줄임\n• 공간적 ( 그림 내부 )\n시간적 코딩 예 : i+1 번째\n전체를 보내지 않고 ,\n• 시간적 ( 연속된 그림간 ) 프레임\ni 번째 프레임과의 차이만\n보낸다\nframe i+1",
+    "quiz": [
+     "i+1번째 프레임 전체 대신 i번째 프레임과의 차이만 보내는 코딩은?",
+     [
+      "시간적 코딩",
+      "공간적 코딩",
+      "CBR"
+     ],
+     "원문: 시간적 코딩 예."
+    ]
+   },
+   {
+    "page": 84,
+    "title": "비디오 encoding rate: CBR과 VBR",
+    "explanation": "CBR(constant bit rate)은 encoding rate가 고정되고, VBR(variable bit rate)은 시간적·공간적 코딩의 변화에 따라 encoding rate가 바뀝니다. 예: MPEG 1(CD-ROM) 1.5 Mbps, MPEG2(DVD) 3~6 Mbps, MPEG4(인터넷에서 자주 사용, < 1 Mbps).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "CBR: 고정된 encoding rate.",
+      "VBR: 시간적·공간적 코딩의 변화에 따라 바뀌는 encoding rate.",
+      "MPEG 1 (CD-ROM): 1.5 Mbps.",
+      "MPEG2 (DVD): 3-6 Mbps.",
+      "MPEG4 (인터넷에서 자주 사용): < 1 Mbps."
+     ],
+     "analogy": "CBR은 매 순간 같은 양의 물을 흘려보내는 수도, VBR은 장면이 복잡할 때 더 많이, 단순할 때 덜 흘려보내는 수도입니다.",
+     "examples": [
+      {
+       "title": "2시간 영상의 크기(CBR 가정)",
+       "code": "MPEG 1 1.5 Mbps × 7,200 s = 10,800 Mbit = 1,350 MB\nMPEG4 1 Mbps × 7,200 s = 7,200 Mbit = 900 MB (상한)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "단위 환산 연습용 보충 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "encoding rate가 일정한지 확인합니다(CBR/VBR).",
+      "표준별 대표 속도를 기억합니다(1.5 / 3~6 / <1 Mbps)."
+     ],
+     "trap": [
+      "VBR은 장면 복잡도(코딩 효과)에 따라 비트율이 바뀝니다. 네트워크 대역폭 때문에 바뀌는 DASH와는 다른 개념입니다."
+     ],
+     "recap": "CBR(고정) vs VBR(코딩 변화에 따라 변동). MPEG1 1.5 Mbps, MPEG2 3~6 Mbps, MPEG4 < 1 Mbps.",
+     "source": "PDF 84쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 DVD에 쓰이는 MPEG2의 비트율은?",
+      [
+       "3-6 Mbps",
+       "1.5 Mbps",
+       "< 1 Mbps"
+      ],
+      "원문: MPEG2 (DVD) 3-6 Mbps."
+     ],
+     [
+      "encoding rate가 시간적·공간적 코딩 변화에 따라 바뀌는 방식은?",
+      [
+       "VBR",
+       "CBR",
+       "DASH"
+      ],
+      "원문: VBR — 변화에 따라 바뀌는 encoding rate."
+     ]
+    ],
+    "image": "pages/dc12-84.jpg",
+    "text": "Multimedia: video\nspatial coding example: instead\nof sending N values of same\ncolor (all purple), send only two\nvalues: color value (purple) and\nnumber of repeated values (N)\n CBR: (constant bit rate):\n고정된 encoding rate\n……………………..\n……………….…….\n VBR: (variable bit rate):\n시간적 , 공간적 코딩의\n변화에 따라 바뀌는\nencoding rate\n examples:\n• MPEG 1 (CD-ROM) 1.5\nframe i\nMbps\n• MPEG2 (DVD) 3-6\ntemporal coding example:\nMbps\ninstead of sending\n• MPEG4 ( 인터넷에서\ncomplete frame at i+1,\nsend only differences from\nframe i+1\n자주 사용됨 , < 1 Mbps) frame i",
+    "quiz": [
+     "원문에서 DVD에 쓰이는 MPEG2의 비트율은?",
+     [
+      "3-6 Mbps",
+      "1.5 Mbps",
+      "< 1 Mbps"
+     ],
+     "원문: MPEG2 (DVD) 3-6 Mbps."
+    ]
+   },
+   {
+    "page": 85,
+    "title": "저장된 비디오 스트리밍: 단순한 시나리오",
+    "explanation": "원문 그림은 가장 단순한 시나리오입니다: 저장된 비디오를 가진 video server가 인터넷을 통해 client로 비디오를 스트리밍합니다. 다음 쪽부터 이 구조의 문제(대역폭 변화, 확장성)를 DASH와 CDN으로 해결합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "video server(저장된 video) → Internet → client.",
+      "클라이언트는 비디오를 받으면서 재생(스트리밍).",
+      "문제: 경로의 대역폭이 변하고, 서버 하나로는 많은 사용자를 감당하기 어려움 → DASH(86쪽), CDN(88쪽)."
+     ],
+     "analogy": "영화 파일 전체를 다 받은 뒤 보는 대신, 받으면서 바로 보는 것입니다.",
+     "examples": [
+      {
+       "title": "스트리밍과 다운로드",
+       "code": "다운로드 후 재생: 파일 전체 수신 → 재생 시작\n스트리밍: 앞부분 수신 → 재생하면서 나머지 수신",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "비교는 교재 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "서버에 저장된 비디오를 요청합니다.",
+      "받는 즉시 재생하며 나머지를 계속 받습니다."
+     ],
+     "trap": [
+      "이 쪽은 그림 한 장뿐입니다. 문제점 설명은 다음 쪽 내용과 연결한 것입니다."
+     ],
+     "recap": "저장된 비디오 스트리밍: 서버 → 인터넷 → 클라이언트(받으며 재생).",
+     "source": "PDF 85쪽"
+    },
+    "quizzes": [
+     [
+      "원문 단순 시나리오의 구성은?",
+      [
+       "video server → Internet → client",
+       "client → DNS → client",
+       "tracker → peer"
+      ],
+      "원문 그림."
+     ],
+     [
+      "스트리밍의 특징으로 알맞은 것은?",
+      [
+       "받으면서 재생한다",
+       "파일 전체를 받은 뒤에만 재생한다",
+       "서버 없이 재생한다"
+      ],
+      "스트리밍 = 받는 동안 재생."
+     ]
+    ],
+    "image": "pages/dc12-85.jpg",
+    "text": "저장된 비디오의 Streaming\n단순한 시나리오\nInternet\nvideo server\n( 저장된 video)\nclient",
+    "quiz": [
+     "원문 단순 시나리오의 구성은?",
+     [
+      "video server → Internet → client",
+      "client → DNS → client",
+      "tracker → peer"
+     ],
+     "원문 그림."
+    ]
+   },
+   {
+    "page": 86,
+    "title": "DASH (1): 서버와 클라이언트",
+    "explanation": "DASH(Dynamic, Adaptive Streaming over HTTP)에서 서버는 비디오 파일을 여러 chunk로 나누고, 각 chunk를 여러 rate로 코딩해 저장하며, chunk들의 URL을 담은 manifest file을 제공합니다. 클라이언트는 주기적으로 서버–클라이언트 간 대역폭을 측정하고, manifest를 참조해 한 번에 한 chunk씩 요청하며, 현재 대역폭에서 유지할 수 있는 최대 coding rate를 고릅니다. 시점마다 가용 대역폭에 따라 다른 coding rate를 고를 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "DASH = Dynamic, Adaptive Streaming over HTTP.",
+      "서버: 비디오를 chunk로 분할, chunk마다 여러 rate로 코딩해 저장, manifest file(chunk URL) 제공.",
+      "클라이언트: 주기적으로 대역폭 측정, manifest 참조해 한 번에 한 chunk 요청.",
+      "클라이언트: 현재 대역폭에서 유지 가능한 최대 coding rate 선택, 시점마다 다를 수 있음."
+     ],
+     "analogy": "영화를 짧은 조각으로 나눠 조각마다 저화질·중화질·고화질 버전을 준비해 두고, 시청자가 지금 인터넷 속도에 맞는 버전을 조각마다 골라 받는 방식입니다.",
+     "examples": [
+      {
+       "title": "chunk별 선택",
+       "code": "manifest: chunk 1~100, 각각 1 / 3 / 6 Mbps 버전 URL\n측정 대역폭 5 Mbps → chunk 7은 3 Mbps 버전\n대역폭 8 Mbps로 증가 → chunk 8은 6 Mbps 버전\n대역폭 2 Mbps로 감소 → chunk 9는 1 Mbps 버전",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "비트율 값은 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "manifest를 받아 chunk와 버전 목록을 압니다.",
+      "대역폭을 측정합니다.",
+      "유지 가능한 최대 rate의 chunk를 요청합니다.",
+      "다음 chunk마다 다시 측정해 고릅니다."
+     ],
+     "trap": [
+      "DASH에서 화질(rate)을 정하는 것은 서버가 아니라 클라이언트입니다."
+     ],
+     "recap": "DASH: 서버는 chunk × 여러 rate + manifest, 클라이언트는 대역폭을 재며 chunk마다 최대 가능 rate 선택(HTTP).",
+     "source": "PDF 86쪽"
+    },
+    "quizzes": [
+     [
+      "DASH에서 chunk들의 URL을 제공하는 파일은?",
+      [
+       "manifest file",
+       "cookie file",
+       "zone file"
+      ],
+      "원문: manifest file — chunk들에 대한 URL 제공."
+     ],
+     [
+      "DASH에서 coding rate를 선택하는 주체는?",
+      [
+       "클라이언트",
+       "서버",
+       "DNS 서버"
+      ],
+      "원문: client — 현재 주어진 대역폭에서 유지할 수 있는 최대 coding rate 선택."
+     ],
+     [
+      "DASH의 풀이에 들어가는 전송 프로토콜은?",
+      [
+       "HTTP",
+       "SMTP",
+       "UDP만"
+      ],
+      "Dynamic, Adaptive Streaming over HTTP."
+     ]
+    ],
+    "image": "pages/dc12-86.jpg",
+    "text": "Streaming multimedia: DASH\n DASH: Dynamic, Adaptive Streaming over\nHTTP\n server:\n• 비디오 파일을 여러 chunk 로 분할한다\n• 각 chunk 는 여러 rate 로 코딩되어 저장된다\n• manifest file: chunk 들에 대한 URL 제공\n client:\n• 주기적으로 서버 - 클라이언트간 대역폭을 측정\n• Manifest 를 참조하여 , 한 번에 한 chunk 씩 요청\n• 현재 주어진 대역폭에서 유지할 수 있는 최대\ncoding rate 선택\n• 각 시점마다 다른 coding rate 선택 가능 ( 그\n시점에 가용한 대역폭에 따라 )",
+    "quiz": [
+     "DASH에서 chunk들의 URL을 제공하는 파일은?",
+     [
+      "manifest file",
+      "cookie file",
+      "zone file"
+     ],
+     "원문: manifest file — chunk들에 대한 URL 제공."
+    ]
+   },
+   {
+    "page": 87,
+    "title": "DASH (2): 지능적인 클라이언트",
+    "explanation": "DASH의 클라이언트는 \"지능적\"입니다. 클라이언트가 결정하는 것: 언제 chunk를 요청할지(버퍼가 비거나 넘치지 않도록), 어떤 encoding rate를 요청할지(대역폭이 허용하는 한 고화질로), 어디에 chunk를 요청할지(클라이언트에서 가깝거나 대역폭이 큰 서버를 선택하도록).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "언제: 버퍼가 비거나 넘치지 않도록 chunk 요청 시점 결정.",
+      "어떤 rate: 대역폭이 허용하는 한 고화질.",
+      "어디에: 가깝거나 대역폭이 큰 서버 선택."
+     ],
+     "analogy": "똑똑한 시청자가 \"남은 영상이 얼마나 쌓였나(버퍼)\", \"지금 인터넷이 얼마나 빠른가\", \"어느 지점(서버)이 가까운가\"를 보고 스스로 주문합니다.",
+     "examples": [
+      {
+       "title": "세 가지 결정",
+       "code": "언제?  버퍼에 남은 재생 시간 10초 → 다음 chunk 요청\n무엇?  대역폭 4 Mbps → 3 Mbps 버전\n어디?  manifest의 서버 중 가까운 CDN 노드",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "수치는 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "버퍼 상태로 요청 시점을 정합니다.",
+      "대역폭으로 rate를 정합니다.",
+      "거리·대역폭으로 서버를 정합니다."
+     ],
+     "trap": [
+      "\"어디에\" 요청할지도 클라이언트가 정합니다. 이것이 CDN(다음 쪽)과 이어집니다."
+     ],
+     "recap": "DASH 클라이언트가 정하는 것: 언제(버퍼), 어떤 rate(대역폭), 어디(가까운·빠른 서버).",
+     "source": "PDF 87쪽"
+    },
+    "quizzes": [
+     [
+      "DASH 클라이언트가 chunk 요청 시점을 정할 때 고려하는 것은?",
+      [
+       "버퍼가 비거나 넘치지 않도록",
+       "DNS 캐시의 TTL",
+       "서버의 CPU 온도"
+      ],
+      "원문: 언제 chunk를 요청할지(버퍼가 비거나 넘치지 않도록)."
+     ],
+     [
+      "원문에서 DASH 클라이언트가 결정하지 않는 것은?",
+      [
+       "비디오를 chunk로 나누는 방법",
+       "언제 chunk를 요청할지",
+       "어떤 encoding rate를 요청할지",
+       "어디에 chunk를 요청할지"
+      ],
+      "chunk 분할과 다중 rate 코딩은 서버 쪽 일입니다(86쪽)."
+     ]
+    ],
+    "image": "pages/dc12-87.jpg",
+    "text": "Streaming multimedia: DASH\n DASH: Dynamic, Adaptive Streaming over\nHTTP\n “ 지능적인” client: client 가 결정함\n• 언제 chunk 를 요청할지 ( 버퍼가 비거나 넘치지\n않도록 )\n• 어떤 encoding rate 를 요청할지 ( 대역폭이\n허용하는 한 고화질로 )\n• 어디에 chunk 를 요청할지 ( 클라이언트에서\n가깝거나 또는 대역폭이 큰 서버를 선택하도록 )",
+    "quiz": [
+     "DASH 클라이언트가 chunk 요청 시점을 정할 때 고려하는 것은?",
+     [
+      "버퍼가 비거나 넘치지 않도록",
+      "DNS 캐시의 TTL",
+      "서버의 CPU 온도"
+     ],
+     "원문: 언제 chunk를 요청할지(버퍼가 비거나 넘치지 않도록)."
+    ]
+   },
+   {
+    "page": 88,
+    "title": "CDN (1): 단일 거대 서버의 한계",
+    "explanation": "난점: 동시에 접속한 수십만 사용자에게 (수백만 개 비디오 중 선택된) 콘텐츠를 어떻게 스트리밍할까? option 1은 단일 거대 서버입니다. 그러나 한 곳이 고장 나면 전체가 중단되고, 네트워크에 체증이 생기며, 먼 클라이언트의 품질이 떨어지고, 같은 비디오가 같은 링크로 반복 전송됩니다. 간단히 말해 확장성이 없습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "난점: 수십만 동시 사용자, 수백만 비디오.",
+      "option 1: 단일한 거대 서버.",
+      "문제: 한 곳 고장 → 전체 중단(single point of failure).",
+      "문제: 네트워크 체증 / 원거리 클라이언트 품질 저하 / 같은 비디오가 같은 링크로 반복 전송.",
+      "결론: 확장성이 없다."
+     ],
+     "analogy": "전국 시청자가 서울 극장 한 곳에서만 영화를 받아 보는 것과 같습니다. 그 극장이 문을 닫으면 아무도 못 보고, 지방은 화질이 나빠집니다.",
+     "examples": [
+      {
+       "title": "반복 전송 낭비",
+       "code": "같은 동네 1,000명이 같은 영화를 시청\n단일 서버: 같은 영상이 같은 장거리 링크로 1,000번\nCDN: 동네 근처 서버에 1번 복사 → 거기서 1,000명에게",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "CDN 대비는 다음 쪽 내용과 연결한 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "서버가 하나뿐일 때의 위험(고장)을 봅니다.",
+      "트래픽이 한곳으로 몰리는 문제(체증, 원거리 품질)를 봅니다.",
+      "같은 콘텐츠의 반복 전송 낭비를 봅니다."
+     ],
+     "trap": [
+      "이 문제들은 DNS의 중앙집중식 문제(58쪽)와 같은 이유입니다."
+     ],
+     "recap": "단일 거대 서버: 고장 시 전체 중단, 체증, 원거리 품질 저하, 반복 전송 → 확장성 없음.",
+     "source": "PDF 88쪽"
+    },
+    "quizzes": [
+     [
+      "원문이 든 단일 거대 서버의 문제가 아닌 것은?",
+      [
+       "manifest file이 없다",
+       "한 곳이 고장 나면 전체가 중단",
+       "네트워크 체증",
+       "같은 비디오가 같은 링크로 반복 전송"
+      ],
+      "원문 문제 목록에 manifest는 없습니다."
+     ],
+     [
+      "원문의 option 1에 대한 결론은?",
+      [
+       "확장성이 없다",
+       "가장 경제적이다",
+       "보안이 가장 좋다"
+      ],
+      "원문: 간단히 말해: 이 방법은 확장성이 없다."
+     ]
+    ],
+    "image": "pages/dc12-88.jpg",
+    "text": "Content distribution networks\n 난점 : 동시접속한 수십만 사용자에게 어떻게 (\n수백만개의 비디오 중에서 선택된 ) 컨텐츠를\n스트리밍할 것인가 ?\n option 1: 단일한 거대 서버\n• 한 곳이 고장 나면 전체가 중단됨\n• 네트워크에 체증 발생\n• 원거리 클라이언트의 품질 저하\n• 비디오가 같은 링크를 통해 반복 전송됨\n…. 간단히 말해 : 이 방법은 확장성이 없다",
+    "quiz": [
+     "원문이 든 단일 거대 서버의 문제가 아닌 것은?",
+     [
+      "manifest file이 없다",
+      "한 곳이 고장 나면 전체가 중단",
+      "네트워크 체증",
+      "같은 비디오가 같은 링크로 반복 전송"
+     ],
+     "원문 문제 목록에 manifest는 없습니다."
+    ]
+   },
+   {
+    "page": 89,
+    "title": "CDN (2): 분산 사이트 — enter deep과 bring home",
+    "explanation": "option 2는 지역적으로 분산된 다수의 사이트(CDN)에 비디오를 중복 저장하고 서비스하는 것입니다. enter deep: 접속 네트워크 깊숙이 CDN 서버를 구축해 사용자와 가깝게 — Akamai 방식, 1,700곳. bring home: 수십 개의 대형 cluster를 IXP에 구축 — Limelight 방식.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "option 2: 지역적으로 분산된 다수의 사이트(CDN)에 비디오 중복 저장·서비스.",
+      "enter deep: 접속 네트워크 깊이 CDN 서버 구축 → 사용자와 가까움 — Akamai, 1,700곳.",
+      "bring home: 수십 개 대형 cluster를 IXP에 구축 — Limelight."
+     ],
+     "analogy": "enter deep은 동네마다 작은 상영관을 잔뜩 짓는 것(가깝지만 관리할 곳이 많음), bring home은 교통 요지(IXP)에 대형 멀티플렉스 몇 곳을 짓는 것입니다.",
+     "examples": [
+      {
+       "title": "두 전략 비교",
+       "code": "               위치               규모            예\nenter deep     접속 네트워크 안   작은 서버 다수   Akamai (1,700곳)\nbring home     IXP                대형 cluster 수십 Limelight",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "CDN 서버를 사용자 가까이 둘지(enter deep) 교차점(IXP)에 모을지(bring home) 정합니다.",
+      "가까울수록 지연이 작고, 모을수록 관리가 쉽습니다(교재 보충)."
+     ],
+     "trap": [
+      "IXP는 ISP들이 서로 연결되는 지점입니다(10주차 1장 37쪽)."
+     ],
+     "recap": "CDN 배치: enter deep(접속망 깊숙이, Akamai 1,700곳) vs bring home(IXP에 대형 cluster, Limelight).",
+     "source": "PDF 89쪽"
+    },
+    "quizzes": [
+     [
+      "접속 네트워크 깊숙이 CDN 서버를 두는 방식은?",
+      [
+       "enter deep",
+       "bring home",
+       "rarest first"
+      ],
+      "원문: enter deep — 접속 네트워크 깊이 들어가 CDN 서버를 구축."
+     ],
+     [
+      "원문에서 bring home 방식의 예로 든 회사는?",
+      [
+       "Limelight",
+       "Akamai",
+       "Netflix"
+      ],
+      "원문: bring home — Limelight의 방식."
+     ],
+     [
+      "원문에서 Akamai의 CDN 사이트 수는?",
+      [
+       "1,700곳",
+       "13곳",
+       "수십 곳"
+      ],
+      "원문: Akamai의 방식, 1700곳."
+     ]
+    ],
+    "image": "pages/dc12-89.jpg",
+    "text": "Content distribution networks\n option 2: - 지역적으로 분산된 다수의 사이트들\n(CDN) 에 비디오를 중복 저장하고 서비스한다\n• enter deep: 접속 네트워크 깊이 들어가 CDN\n서버를 구축\n• 사용자로부터 가깝다\n• Akamai 의 방식 , 1700 곳\n• bring home: 수십개의 대형 cluster 를 IXP 에\n구축한다\n• Limelight 의 방식",
+    "quiz": [
+     "접속 네트워크 깊숙이 CDN 서버를 두는 방식은?",
+     [
+      "enter deep",
+      "bring home",
+      "rarest first"
+     ],
+     "원문: enter deep — 접속 네트워크 깊이 들어가 CDN 서버를 구축."
+    ]
+   },
+   {
+    "page": 90,
+    "title": "CDN (3): 콘텐츠 복사본과 요청",
+    "explanation": "CDN은 콘텐츠의 복사본을 CDN 노드에 저장합니다(예: Netflix가 MadMen 사본을 저장). 구독자는 CDN에 콘텐츠를 요청하고, 가까운 곳의 사본을 가져오며, 네트워크 경로가 혼잡하면 다른 곳을 선택할 수도 있습니다. 그림: 구독자가 manifest file로 \"MadMen이 어디 있지?\"를 확인하고 CDN 노드에서 받습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "CDN 노드에 콘텐츠 복사본 저장 — 예: Netflix의 MadMen.",
+      "구독자는 CDN에 콘텐츠를 요청.",
+      "가까운 곳의 사본을 가져옴.",
+      "경로가 혼잡하면 다른 노드를 선택할 수도.",
+      "그림: manifest file → \"where's MadMen?\" → CDN 노드."
+     ],
+     "analogy": "같은 영화 필름을 여러 상영관에 복사해 두고, 관객은 가까운 상영관을 고르되 그 길이 막히면 다른 상영관으로 갑니다.",
+     "examples": [
+      {
+       "title": "노드 선택",
+       "code": "manifest에 MadMen 사본 위치: 노드 A(가까움), 노드 B(조금 멂)\n평소: 노드 A에서 받음\nA로 가는 경로 혼잡: 노드 B로 전환",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "선택 예",
+       "error": false
+      }
+     ],
+     "steps": [
+      "manifest로 사본 위치들을 압니다.",
+      "가까운 노드에서 받습니다.",
+      "혼잡하면 다른 노드로 바꿉니다(DASH의 \"어디에\" 결정, 87쪽)."
+     ],
+     "trap": [
+      "CDN 노드는 원본 서버가 아니라 복사본(사본)을 가진 서버입니다."
+     ],
+     "recap": "CDN: 노드마다 콘텐츠 사본 저장, 구독자는 가까운 사본을 받되 혼잡하면 다른 노드 선택.",
+     "source": "PDF 90쪽"
+    },
+    "quizzes": [
+     [
+      "CDN에서 구독자가 콘텐츠를 가져오는 곳은?",
+      [
+       "가까운 곳의 사본(CDN 노드)",
+       "항상 원본 서버",
+       "DNS root 서버"
+      ],
+      "원문: 가까운 곳의 사본을 가져옴."
+     ],
+     [
+      "네트워크 경로가 혼잡할 때 원문이 말한 대응은?",
+      [
+       "다른 곳을 선택할 수도 있다",
+       "재생을 멈춘다",
+       "UDP로 바꾼다"
+      ],
+      "원문: 네트워크 경로가 혼잡하면 다른 곳을 선택할 수도."
+     ]
+    ],
+    "image": "pages/dc12-90.jpg",
+    "text": "Content Distribution Networks\n(CDNs)\n\nCDN: 컨텐츠의 복사본을 CDN 노드에 저장함\n• 예 : Netflix 에서 MadMen 사본을 저장\n 구독자는 CDN 에 컨텐츠를 요청\n• 가까운 곳의 사본을 가져옴\n• 네트워크 경로가 혼잡하면 다른 곳을 선택할 수도\n…\n…\n…\n…\nmanifest file\nwhere’s Madmen?\n…\nApplication Layer 2-90\n…",
+    "quiz": [
+     "CDN에서 구독자가 콘텐츠를 가져오는 곳은?",
+     [
+      "가까운 곳의 사본(CDN 노드)",
+      "항상 원본 서버",
+      "DNS root 서버"
+     ],
+     "원문: 가까운 곳의 사본을 가져옴."
+    ]
+   },
+   {
+    "page": 91,
+    "title": "CDN (4): OTT의 난점",
+    "explanation": "CDN은 인터넷의 호스트–호스트 통신을 서비스로 쓰는 \"over the top(OTT)\" 방식입니다. OTT의 난점은 혼잡한 인터넷에 대처하는 것입니다: 어느 CDN 노드에서 콘텐츠를 제공할 것인가? 혼잡 상황에서 사용자의 행동은? 어떤 콘텐츠를 어느 CDN 노드에 둘 것인가? 자세한 내용은 7장입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "\"over the top\": 인터넷 host-host 통신을 서비스로 이용(네트워크 자체를 바꾸지 않음).",
+      "난점: 어느 CDN 노드에서 제공할까?",
+      "난점: 혼잡 상황에서 사용자의 행동은?",
+      "난점: 어떤 콘텐츠를 어느 노드에 둘까?",
+      "자세한 것은 7장."
+     ],
+     "analogy": "OTT는 남의 도로(인터넷) 위를 자기 트럭(CDN)으로 달리는 택배 회사입니다. 도로 공사는 못 하니, 어느 창고에 무엇을 두고 어느 창고에서 보낼지를 잘 정해야 합니다.",
+     "examples": [
+      {
+       "title": "세 가지 결정",
+       "code": "노드 선택: 사용자 근처 + 혼잡 낮은 노드\n사용자 행동: 화질 낮추기·다른 노드로 전환(DASH)\n콘텐츠 배치: 인기 콘텐츠는 많은 노드에",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "각 결정의 예는 보충",
+       "error": false
+      }
+     ],
+     "steps": [
+      "CDN이 인터넷 위에서 동작함(OTT)을 확인합니다.",
+      "노드 선택, 사용자 행동, 콘텐츠 배치 세 문제를 정리합니다."
+     ],
+     "trap": [
+      "OTT는 인터넷 자체(라우터 등)를 바꾸지 않고 그 위에서 서비스합니다."
+     ],
+     "recap": "CDN = OTT(인터넷 위 서비스). 난점: 노드 선택, 혼잡 시 사용자 행동, 콘텐츠 배치.",
+     "source": "PDF 91쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 CDN을 설명하는 표현 \"over the top\"의 의미는?",
+      [
+       "인터넷 호스트–호스트 통신을 서비스로 이용",
+       "라우터를 직접 교체",
+       "위성으로만 전송"
+      ],
+      "원문: \"over the top\" — Internet host-host communication as a service."
+     ],
+     [
+      "원문이 든 OTT의 난점이 아닌 것은?",
+      [
+       "IP 헤더 checksum 계산",
+       "어느 CDN 노드에서 컨텐츠를 제공할 것인가",
+       "어떤 컨텐츠를 어느 CDN 노드에 둘 것인가"
+      ],
+      "원문 목록에 checksum은 없습니다."
+     ]
+    ],
+    "image": "pages/dc12-91.jpg",
+    "text": "Content Distribution Networks\n(CDNs)\n“over the top”\n…\n…\nInternet host-host communication as a service\n…\n…\nOTT 의 난점들 : 혼잡한 인터넷에 대처하기\n 어느 CDN 노드에서 컨텐츠를 제공할 것인가 ?\n 혼잡 상황에서 사용자의 행동은 ?\n 어떤 컨텐츠를 어느 CDN 노드에 둘 것인가 ?\n…\nmore .. in chapter 7\n…",
+    "quiz": [
+     "원문에서 CDN을 설명하는 표현 \"over the top\"의 의미는?",
+     [
+      "인터넷 호스트–호스트 통신을 서비스로 이용",
+      "라우터를 직접 교체",
+      "위성으로만 전송"
+     ],
+     "원문: \"over the top\" — Internet host-host communication as a service."
+    ]
+   },
+   {
+    "page": 92,
+    "title": "CDN 콘텐츠 접근 과정",
+    "explanation": "Bob이 비디오 http://netcinema.com/6Y7B23V를 요청하는데, 비디오는 CDN의 http://KingCDN.com/NetC6y&B23V에 저장되어 있습니다. 1. Bob이 netcinema.com 웹 페이지에서 비디오 URL을 받습니다. 2. Bob의 로컬 DNS에 그 URL(netcinema.com)을 질의합니다. 3. netcinema의 책임 DNS가 KingCDN.com URL을 돌려줍니다. 4·5. KingCDN의 책임 DNS에 질의하면 비디오가 있는 KingCDN 서버의 IP 주소를 돌려줍니다. 6. Bob이 KingCDN 서버에 비디오를 요청해 HTTP로 스트리밍합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "1. netcinema.com 웹 페이지에서 비디오 URL(http://netcinema.com/6Y7B23V) 받음.",
+      "2. Bob의 로컬 DNS에 질의.",
+      "3. netcinema의 책임 DNS → KingCDN.com URL(http://KingCDN.com/NetC6y&B23V) 반환.",
+      "4·5. KingCDN의 책임 DNS → 비디오가 있는 KingCDN 서버의 IP 반환.",
+      "6. KingCDN 서버에서 HTTP로 스트리밍."
+     ],
+     "analogy": "영화관 홈페이지(netcinema)에서 예매하면 \"실제 상영은 KingCDN 극장에서\"라고 안내받고, KingCDN 안내 데스크(DNS)가 가장 알맞은 상영관 주소를 알려 줍니다.",
+     "examples": [
+      {
+       "title": "DNS가 하는 일",
+       "code": "netcinema.com DNS: \"이 비디오는 KingCDN.com에 있어요\" (CDN으로 넘김)\nKingCDN.com DNS: \"Bob에게 맞는 서버 IP는 이것\" (노드 선택)\n→ DNS가 CDN 노드 선택에 쓰임",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "콘텐츠 제공자 페이지에서 URL을 얻습니다.",
+      "제공자의 DNS가 CDN 도메인으로 넘깁니다.",
+      "CDN의 DNS가 알맞은 CDN 서버 IP를 줍니다.",
+      "그 서버에서 HTTP로 스트리밍합니다."
+     ],
+     "trap": [
+      "netcinema.com의 DNS는 비디오 서버 IP가 아니라 KingCDN의 URL을 돌려줍니다(3단계)."
+     ],
+     "recap": "CDN 접근: 제공자 URL → 로컬 DNS → 제공자 책임 DNS가 CDN URL로 넘김 → CDN 책임 DNS가 서버 IP 반환 → HTTP 스트리밍.",
+     "source": "PDF 92쪽"
+    },
+    "quizzes": [
+     [
+      "원문 3단계에서 netcinema의 DNS가 돌려주는 것은?",
+      [
+       "KingCDN.com URL",
+       "비디오 파일",
+       "Bob의 IP 주소"
+      ],
+      "원문 3: Netcinema의 DNS는 다음 URL http://KingCDN.com/NetC6y&B23V를 돌려줌."
+     ],
+     [
+      "비디오가 있는 KingCDN 서버의 IP 주소를 돌려주는 것은?",
+      [
+       "KingCDN의 책임 DNS",
+       "netcinema.com 웹 서버",
+       "root DNS 서버"
+      ],
+      "원문 4&5."
+     ],
+     [
+      "원문 6단계에서 비디오를 받는 프로토콜은?",
+      [
+       "HTTP",
+       "SMTP",
+       "POP3"
+      ],
+      "원문 6: KINGCDN 서버에 비디오를 요청하여, HTTP로 스트리밍함."
+     ]
+    ],
+    "image": "pages/dc12-92.jpg",
+    "text": "CDN 컨텐츠 접근\nBob 이 비디오 http://netcinema.com/6Y7B23V 를 요청함\n 비디오는 CDN http://KingCDN.com/NetC6y&B23V 에 저장되어 있음\n1. Bob 이 netcinema.com 웹\n페이지에서 비디오의 URL\nhttp://netcinema.com/6Y7B23V\n를 받는다\n1\n6. KINGCDN 서버에\n비디오를 요청하여 ,\nHTTP 로 스트리밍함\nnetcinema.com\nnetcinema’s\n책임 DNS\n2\n2. Bob 의 로컬 DNS 에 요청\nhttp://netcinema.com/6Y7B23V\n5\n3. Netcinema 의 DNS 는 다음 URL\nhttp://KingCDN.com/NetC6y&B23V 를\n돌려줌\n3\nKingCDN.com\nBob’s\nlocal DNS\nserver\n4\nKingCDN\n책임 DNS\n4&5. KingCDN 의 책임 DNS 에 요청\nhttp://KingCDN.com/NetC6y&B23\n비디오가 있는 KingCDN 서버의 IP\n주소를 돌려줌",
+    "quiz": [
+     "원문 3단계에서 netcinema의 DNS가 돌려주는 것은?",
+     [
+      "KingCDN.com URL",
+      "비디오 파일",
+      "Bob의 IP 주소"
+     ],
+     "원문 3: Netcinema의 DNS는 다음 URL http://KingCDN.com/NetC6y&B23V를 돌려줌."
+    ]
+   },
+   {
+    "page": 93,
+    "title": "사례 연구: Netflix",
+    "explanation": "원문 그림: Netflix의 가입·계정 서버는 Amazon cloud에 있고, Netflix는 여러 버전의 비디오 사본을 CDN 서버들에 업로드합니다. 1. Bob이 Netflix 계정을 관리하고, 2. Netflix 비디오를 둘러보면, 3. 요청한 비디오의 manifest file이 반환되고, 4. CDN 서버에서 DASH 스트리밍을 받습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Amazon cloud: Netflix registration, accounting servers.",
+      "Netflix가 여러 버전의 비디오 사본을 CDN 서버들에 업로드.",
+      "1. Bob이 Netflix 계정 관리.",
+      "2. Bob이 Netflix 비디오 둘러보기.",
+      "3. 요청한 비디오의 manifest file 반환.",
+      "4. DASH streaming(CDN 서버에서)."
+     ],
+     "analogy": "Netflix는 회원 관리 사무실(Amazon cloud)과 상영관 체인(CDN)을 나눠 운영합니다. 표(manifest)를 받으면 가까운 상영관에서 DASH로 봅니다.",
+     "examples": [
+      {
+       "title": "앞 내용과 연결",
+       "code": "\"여러 버전의 비디오\" → DASH의 여러 rate(86쪽)\n\"manifest file\" → chunk URL 목록(86쪽)\n\"CDN 서버\" → 가까운 사본(90쪽)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "계정·탐색은 클라우드 서버와 통신합니다.",
+      "비디오를 고르면 manifest를 받습니다.",
+      "manifest를 보고 CDN 서버에서 DASH로 받습니다."
+     ],
+     "trap": [
+      "비디오 자체는 Amazon cloud가 아니라 CDN 서버에서 스트리밍됩니다(그림 4단계)."
+     ],
+     "recap": "Netflix: 계정·탐색은 Amazon cloud, 비디오는 여러 버전으로 CDN에 → manifest → DASH 스트리밍.",
+     "source": "PDF 93쪽"
+    },
+    "quizzes": [
+     [
+      "원문 Netflix 그림에서 가입·계정 서버가 있는 곳은?",
+      [
+       "Amazon cloud",
+       "CDN 서버",
+       "Bob의 PC"
+      ],
+      "원문: Amazon cloud — Netflix registration, accounting servers."
+     ],
+     [
+      "원문 Netflix 그림 4단계의 스트리밍 방식은?",
+      [
+       "DASH streaming",
+       "SMTP push",
+       "BitTorrent"
+      ],
+      "원문: 4. DASH streaming."
+     ]
+    ],
+    "image": "pages/dc12-93.jpg",
+    "text": "사례연구 : Netflix\nAmazon cloud\nNetflix registration,\naccounting servers\n2. Bob browses\nNetflix video 2\n3\nupload copies of\nmultiple versions of\nvideo to CDN servers\n3. Manifest file\nreturned for\nrequested video\nCDN\nserver\nCDN\nserver\n1\n1. Bob manages\nNetflix account\nCDN\nserver\n4. DASH streaming",
+    "quiz": [
+     "원문 Netflix 그림에서 가입·계정 서버가 있는 곳은?",
+     [
+      "Amazon cloud",
+      "CDN 서버",
+      "Bob의 PC"
+     ],
+     "원문: Amazon cloud — Netflix registration, accounting servers."
+    ]
+   },
+   {
+    "page": 94,
+    "title": "2장 개요 · 2.7 소켓 프로그래밍",
+    "explanation": "차례 쪽입니다. 마지막 절 2.7 UDP·TCP 소켓 프로그래밍을 봅니다.",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/dc12-94.jpg",
+    "text": "Chapter 2: outline\n2.1 principles of\nnetwork\napplications\n2.2 Web and HTTP\n2.3 electronic mail\n• SMTP, POP3, IMAP\n2.5 P2P applications\n2.6 video streaming\nand content\ndistribution\nnetworks\n2.7 소켓 프로그래밍\n2.4 DNS",
+    "quiz": null
+   },
+   {
+    "page": 95,
+    "title": "소켓 프로그래밍의 목표",
+    "explanation": "목표는 소켓으로 통신하는 client/server 응용을 만드는 법을 배우는 것입니다. 소켓은 응용 프로세스와 종단간 트랜스포트 프로토콜 사이의 문(door)입니다. 소켓 위의 응용 프로세스는 앱 개발자가, 소켓 아래(transport, network, link, physical)는 OS가 제어합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "goal: 소켓으로 통신하는 client/server 응용 만들기.",
+      "socket: application process와 end-end-transport protocol 사이의 door.",
+      "controlled by app developer: 응용 프로세스.",
+      "controlled by OS: transport 이하."
+     ],
+     "analogy": "10쪽에서 본 \"문\" 비유를 이제 실제 코드로 열고 닫는 법을 배웁니다.",
+     "examples": [
+      {
+       "title": "경계",
+       "code": "app developer: socket() 만들기, send/recv 호출, 메시지 처리\nOS: TCP/UDP 헤더, IP 라우팅, 링크 전송",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "소켓을 만듭니다.",
+      "소켓으로 보내고 받습니다.",
+      "아래 계층은 OS에 맡깁니다."
+     ],
+     "trap": [
+      "소켓은 응용과 트랜스포트 사이에 있습니다. 개발자는 TCP 내부 동작을 직접 구현하지 않습니다."
+     ],
+     "recap": "소켓 프로그래밍: 응용 프로세스와 트랜스포트 사이의 문(socket)을 써서 client/server 응용 작성.",
+     "source": "PDF 95쪽"
+    },
+    "quizzes": [
+     [
+      "원문에서 소켓의 위치는?",
+      [
+       "application process와 end-end-transport protocol 사이",
+       "IP와 링크 계층 사이",
+       "라우터 내부"
+      ],
+      "원문: socket — door between application process and end-end-transport protocol."
+     ],
+     [
+      "소켓 아래의 transport 계층을 제어하는 것은?",
+      [
+       "OS",
+       "app developer",
+       "DNS 서버"
+      ],
+      "원문 그림: controlled by OS."
+     ]
+    ],
+    "image": "pages/dc12-95.jpg",
+    "text": "Socket programming\ngoal: learn how to build client/server\napplications that communicate using\nsockets\nsocket: door between application process and\nend-end-transport protocol\napplication\nprocess\nsocket\napplication\nprocess\ntransport\ntransport\nnetwork\nnetwork\nlink\nphysical\nInternet\nlink\ncontrolled by\napp developer\ncontrolled\nby OS\nphysical",
+    "quiz": [
+     "원문에서 소켓의 위치는?",
+     [
+      "application process와 end-end-transport protocol 사이",
+      "IP와 링크 계층 사이",
+      "라우터 내부"
+     ],
+     "원문: socket — door between application process and end-end-transport protocol."
+    ]
+   },
+   {
+    "page": 96,
+    "title": "두 종류의 소켓과 예제 응용",
+    "explanation": "두 트랜스포트 서비스에 맞춰 소켓도 두 종류입니다. UDP: 비신뢰적 datagram. TCP: 신뢰적, 바이트 스트림 지향. 예제 응용: 1. 클라이언트가 키보드에서 문자 한 줄을 읽어 서버로 보냅니다. 2. 서버가 받아 대문자로 바꿉니다. 3. 서버가 바꾼 데이터를 클라이언트로 보냅니다. 4. 클라이언트가 받아 화면에 표시합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "UDP 소켓: unreliable datagram.",
+      "TCP 소켓: reliable, byte stream-oriented.",
+      "예제: 클라이언트가 한 줄 입력 → 서버가 대문자로 변환 → 클라이언트에 돌려줌 → 화면 표시."
+     ],
+     "analogy": "UDP는 엽서 묶음(낱개 datagram, 분실 가능), TCP는 끊기지 않는 수도관(바이트 흐름, 순서 보장)입니다.",
+     "examples": [
+      {
+       "title": "예제 실행",
+       "code": "클라이언트 입력: hello network\n서버 처리: HELLO NETWORK\n클라이언트 출력: HELLO NETWORK",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "HELLO NETWORK",
+       "note": "",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "클라이언트가 한 줄을 읽어 보냅니다.",
+      "서버가 대문자로 바꿉니다.",
+      "서버가 돌려보내고 클라이언트가 출력합니다."
+     ],
+     "trap": [
+      "TCP는 바이트 스트림이라 메시지 경계를 따로 표시하지 않습니다. UDP는 datagram 단위로 주고받습니다(교재 보충)."
+     ],
+     "recap": "소켓 2종: UDP(비신뢰 datagram), TCP(신뢰적 바이트 스트림). 예제: 소문자 한 줄 → 서버가 대문자로 → 반환.",
+     "source": "PDF 96쪽"
+    },
+    "quizzes": [
+     [
+      "TCP 소켓의 특징은?",
+      [
+       "reliable, byte stream-oriented",
+       "unreliable datagram",
+       "connectionless broadcast"
+      ],
+      "원문: TCP: reliable, byte stream-oriented."
+     ],
+     [
+      "원문 예제 응용에서 서버가 하는 일은?",
+      [
+       "받은 문자를 대문자로 바꿔 돌려준다",
+       "문자를 암호화한다",
+       "문자를 DNS에 등록한다"
+      ],
+      "원문: server receives the data and converts characters to uppercase."
+     ]
+    ],
+    "image": "pages/dc12-96.jpg",
+    "text": "Socket programming\nTwo socket types for two transport services:\n• UDP: unreliable datagram\n• TCP: reliable, byte stream-oriented\nApplication Example:\n1. client reads a line of characters (data) from\nits keyboard and sends data to server\n2. server receives the data and converts\ncharacters to uppercase\n3. server sends modified data to client\n4. client receives modified data and displays\nline on its screen",
+    "quiz": [
+     "TCP 소켓의 특징은?",
+     [
+      "reliable, byte stream-oriented",
+      "unreliable datagram",
+      "connectionless broadcast"
+     ],
+     "원문: TCP: reliable, byte stream-oriented."
+    ]
+   },
+   {
+    "page": 97,
+    "title": "UDP 소켓 프로그래밍",
+    "explanation": "UDP에는 클라이언트와 서버 사이 \"연결\"이 없습니다. 데이터를 보내기 전 handshaking이 없고, 송신자는 각 패킷에 목적지 IP 주소와 포트 번호를 명시적으로 붙이며, 수신자는 받은 패킷에서 송신자 IP 주소와 포트 번호를 꺼냅니다. 전송된 데이터는 손실되거나 순서가 바뀌어 도착할 수 있습니다. 응용 관점에서 UDP는 클라이언트와 서버 사이에 바이트 묶음(\"datagram\")을 비신뢰적으로 전달합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "연결 없음: 보내기 전 handshaking 없음.",
+      "송신자: 각 패킷에 목적지 IP와 port #를 명시적으로 붙임.",
+      "수신자: 받은 패킷에서 송신자 IP와 port # 추출.",
+      "데이터 손실·순서 뒤바뀜 가능.",
+      "응용 관점: 바이트 묶음(datagram)의 비신뢰적 전달."
+     ],
+     "analogy": "UDP는 편지마다 받는 주소를 직접 써서 보내는 엽서입니다. 답장할 때는 받은 엽서의 보낸 사람 주소를 보고 씁니다.",
+     "examples": [
+      {
+       "title": "주소를 어디에?",
+       "code": "UDP: sendto(데이터, (서버IP, 포트)) ← 패킷마다 주소\n     recvfrom() → (데이터, 보낸 쪽 주소)\nTCP: connect() 한 번 후 send(데이터) ← 주소 생략(103쪽)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "소켓을 만듭니다(연결 없음).",
+      "보낼 때마다 목적지 주소를 붙입니다.",
+      "받을 때 보낸 쪽 주소를 함께 얻습니다."
+     ],
+     "trap": [
+      "UDP에는 연결 설정 단계가 없으므로 서버가 먼저 연결을 수락(accept)하는 과정도 없습니다."
+     ],
+     "recap": "UDP 소켓: 연결·handshaking 없음, 패킷마다 목적지 주소 첨부, 받을 때 송신자 주소 추출, 손실·순서 뒤바뀜 가능.",
+     "source": "PDF 97쪽"
+    },
+    "quizzes": [
+     [
+      "UDP에서 각 패킷에 목적지 IP와 포트를 붙이는 쪽은?",
+      [
+       "송신자",
+       "수신자",
+       "라우터"
+      ],
+      "원문: sender explicitly attaches IP destination address and port # to each packet."
+     ],
+     [
+      "UDP에 대해 옳은 것은?",
+      [
+       "데이터가 손실되거나 순서가 바뀌어 도착할 수 있다",
+       "보내기 전 handshaking을 한다",
+       "바이트 스트림을 신뢰적으로 전달한다"
+      ],
+      "원문: UDP: transmitted data may be lost or received out-of-order."
+     ]
+    ],
+    "image": "pages/dc12-97.jpg",
+    "text": "Socket programming with UDP\nUDP: no “connection” between client &\nserver\n no handshaking before sending data\n sender explicitly attaches IP destination\naddress and port # to each packet\n receiver extracts sender IP address and port#\nfrom received packet\nUDP: transmitted data may be lost or\nreceived out-of-order\nApplication viewpoint:\n UDP provides unreliable transfer of groups of\nbytes (“datagrams”) between client and\nserver",
+    "quiz": [
+     "UDP에서 각 패킷에 목적지 IP와 포트를 붙이는 쪽은?",
+     [
+      "송신자",
+      "수신자",
+      "라우터"
+     ],
+     "원문: sender explicitly attaches IP destination address and port # to each packet."
+    ]
+   },
+   {
+    "page": 98,
+    "title": "UDP 클라이언트/서버 상호작용",
+    "explanation": "서버(serverIP에서 실행): 소켓 생성(port = x) serverSocket = socket(AF_INET, SOCK_DGRAM) → serverSocket에서 datagram 읽기 → 클라이언트 주소·포트 번호를 지정해 serverSocket으로 응답 쓰기. 클라이언트: clientSocket = socket(AF_INET, SOCK_DGRAM) 생성 → 서버 IP와 port = x로 datagram을 만들어 clientSocket으로 보내기 → clientSocket에서 datagram 읽기 → clientSocket 닫기.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "서버: socket(AF_INET, SOCK_DGRAM), port = x → datagram 읽기 → (클라이언트 주소, 포트 지정) 응답 쓰기.",
+      "클라이언트: socket(AF_INET, SOCK_DGRAM) → (서버 IP, port x)로 datagram 전송 → 응답 읽기 → close.",
+      "SOCK_DGRAM = UDP 소켓."
+     ],
+     "analogy": "서버는 정해진 사서함(port x)을 열어 두고, 엽서가 오면 보낸 사람 주소로 답장합니다. 클라이언트는 엽서를 보내고 답장을 기다린 뒤 끝냅니다.",
+     "examples": [
+      {
+       "title": "순서",
+       "code": "서버: 소켓 생성(port x) ─ 대기\n클라이언트: 소켓 생성 → sendto(서버IP, x)\n서버: recvfrom → 처리 → sendto(클라이언트 주소)\n클라이언트: recvfrom → close",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "서버가 먼저 소켓을 만들어 port x에서 기다립니다.",
+      "클라이언트가 소켓을 만들고 datagram을 보냅니다.",
+      "서버가 읽고, 클라이언트 주소로 응답합니다.",
+      "클라이언트가 응답을 읽고 소켓을 닫습니다."
+     ],
+     "trap": [
+      "UDP 서버는 응답할 때 클라이언트 주소와 포트를 직접 지정해야 합니다(연결이 없으므로)."
+     ],
+     "recap": "UDP 상호작용: SOCK_DGRAM 소켓, 클라이언트 sendto(서버, x) → 서버 recvfrom/sendto(클라이언트 주소) → 클라이언트 recvfrom·close.",
+     "source": "PDF 98쪽"
+    },
+    "quizzes": [
+     [
+      "UDP 소켓을 만들 때 쓰는 소켓 타입은?",
+      [
+       "SOCK_DGRAM",
+       "SOCK_STREAM",
+       "SOCK_RAW"
+      ],
+      "원문: socket(AF_INET, SOCK_DGRAM)."
+     ],
+     [
+      "UDP 서버가 응답을 쓸 때 지정하는 것은?",
+      [
+       "클라이언트 주소와 포트 번호",
+       "새 연결 소켓",
+       "DNS 이름"
+      ],
+      "원문: write reply to serverSocket specifying client address, port number."
+     ]
+    ],
+    "image": "pages/dc12-98.jpg",
+    "text": "Client/server socket interaction:\nUDP\nserver (running on serverIP)\ncreate socket, port= x:\nserverSocket =\nsocket(AF_INET,SOCK_DGRAM)\nread datagram from\nserverSocket\nwrite reply to\nserverSocket\nspecifying\nclient address,\nport number\nclient\ncreate socket:\nclientSocket =\nsocket(AF_INET,SOCK_DGRAM)\nCreate datagram with server IP and\nport=x; send datagram via\nclientSocket\nread datagram from\nclientSocket\nclose\nclientSocket\nApplication 2-98",
+    "quiz": [
+     "UDP 소켓을 만들 때 쓰는 소켓 타입은?",
+     [
+      "SOCK_DGRAM",
+      "SOCK_STREAM",
+      "SOCK_RAW"
+     ],
+     "원문: socket(AF_INET, SOCK_DGRAM)."
+    ]
+   },
+   {
+    "page": 99,
+    "title": "예제: UDP 클라이언트 (Python)",
+    "explanation": "Python UDPClient: from socket import *로 소켓 라이브러리를 가져오고, serverName = 'hostname', serverPort = 12000, clientSocket = socket(AF_INET, SOCK_DGRAM)으로 UDP 소켓을 만듭니다. 키보드 입력 message를 읽고, clientSocket.sendto(message.encode(), (serverName, serverPort))로 서버 이름·포트를 붙여 보냅니다. modifiedMessage, serverAddress = clientSocket.recvfrom(2048)로 응답을 읽고, 출력한 뒤 clientSocket.close()로 닫습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "from socket import * — 소켓 라이브러리.",
+      "serverPort = 12000, clientSocket = socket(AF_INET, SOCK_DGRAM).",
+      "message = raw_input(...) — 키보드 입력.",
+      "clientSocket.sendto(message.encode(), (serverName, serverPort)) — 서버 주소를 붙여 전송.",
+      "modifiedMessage, serverAddress = clientSocket.recvfrom(2048) — 응답과 보낸 주소.",
+      "print(...decode()), clientSocket.close()."
+     ],
+     "analogy": "sendto는 \"이 주소로 엽서 보내기\", recvfrom은 \"엽서와 보낸 사람 주소 함께 받기\"입니다.",
+     "examples": [
+      {
+       "title": "핵심 줄",
+       "code": "clientSocket = socket(AF_INET, SOCK_DGRAM)\nclientSocket.sendto(message.encode(), (serverName, serverPort))\nmodifiedMessage, serverAddress = clientSocket.recvfrom(2048)\nclientSocket.close()",
+       "lang": "",
+       "codeLabel": "코드",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "UDP 소켓을 만듭니다.",
+      "입력을 바이트로 바꿔(encode) 서버 주소와 함께 sendto.",
+      "recvfrom으로 응답을 받습니다(최대 2048바이트).",
+      "디코드해 출력하고 닫습니다."
+     ],
+     "trap": [
+      "UDP 클라이언트는 connect 없이 sendto마다 주소를 붙입니다.",
+      "원문 코드의 raw_input과 print 문법은 Python 2 표기입니다(Python 3에서는 input())."
+     ],
+     "recap": "UDPClient: socket(AF_INET, SOCK_DGRAM) → sendto(msg, (서버, 12000)) → recvfrom(2048) → close.",
+     "source": "PDF 99쪽"
+    },
+    "quizzes": [
+     [
+      "원문 UDP 클라이언트에서 서버 포트 번호는?",
+      [
+       "12000",
+       "80",
+       "2048"
+      ],
+      "원문: serverPort = 12000."
+     ],
+     [
+      "UDP 클라이언트가 서버 주소를 붙여 보내는 함수는?",
+      [
+       "sendto",
+       "send",
+       "connect"
+      ],
+      "원문: clientSocket.sendto(message.encode(), (serverName, serverPort))."
+     ],
+     [
+      "recvfrom(2048)의 2048이 뜻하는 것은?",
+      [
+       "한 번에 받을 최대 바이트 수",
+       "포트 번호",
+       "서버 IP"
+      ],
+      "버퍼 크기(바이트)입니다(교재 보충)."
+     ]
+    ],
+    "image": "pages/dc12-99.jpg",
+    "text": "Example app: UDP client\nPython UDPClient\ninclude Python’s socket\nlibrary\nfrom socket import *\nserverName = ‘hostname’\ncreate UDP socket for\nserver\nserverPort = 12000\nclientSocket = socket(AF_INET,\nSOCK_DGRAM)\nget user keyboard\ninput\nmessage = raw_input(’Input lowercase sentence:’)\nAttach server name, port to\nmessage; send into socket\nclientSocket.sendto(message.encode(),\n(serverName, serverPort))\nread reply characters from\nsocket into string\nmodifiedMessage, serverAddress =\nprint out received string\nand close socket\nprint modifiedMessage.decode()\nclientSocket.recvfrom(2048)\nclientSocket.close()",
+    "quiz": [
+     "원문 UDP 클라이언트에서 서버 포트 번호는?",
+     [
+      "12000",
+      "80",
+      "2048"
+     ],
+     "원문: serverPort = 12000."
+    ]
+   },
+   {
+    "page": 100,
+    "title": "예제: UDP 서버 (Python)",
+    "explanation": "Python UDPServer: serverPort = 12000, serverSocket = socket(AF_INET, SOCK_DGRAM)으로 UDP 소켓을 만들고, serverSocket.bind(('', serverPort))로 로컬 포트 12000에 묶습니다. \"The server is ready to receive\"를 출력하고 무한 반복(while True)하며, message, clientAddress = serverSocket.recvfrom(2048)로 메시지와 클라이언트 주소(IP, 포트)를 읽고, modifiedMessage = message.decode().upper()로 대문자로 바꾼 뒤, serverSocket.sendto(modifiedMessage.encode(), clientAddress)로 그 클라이언트에게 돌려보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "serverSocket = socket(AF_INET, SOCK_DGRAM).",
+      "serverSocket.bind(('', serverPort)) — 로컬 포트 12000에 바인드.",
+      "while True: 무한 반복.",
+      "message, clientAddress = serverSocket.recvfrom(2048) — 메시지와 클라이언트 주소.",
+      "modifiedMessage = message.decode().upper().",
+      "serverSocket.sendto(modifiedMessage.encode(), clientAddress)."
+     ],
+     "analogy": "서버는 사서함 번호(포트 12000)를 등록(bind)해 두고, 엽서가 올 때마다 대문자로 고쳐 보낸 사람 주소로 답장하는 일을 계속 반복합니다.",
+     "examples": [
+      {
+       "title": "핵심 줄",
+       "code": "serverSocket = socket(AF_INET, SOCK_DGRAM)\nserverSocket.bind(('', 12000))\nwhile True:\n    message, clientAddress = serverSocket.recvfrom(2048)\n    serverSocket.sendto(message.decode().upper().encode(), clientAddress)",
+       "lang": "",
+       "codeLabel": "코드",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "UDP 소켓을 만들고 포트 12000에 bind합니다.",
+      "반복하며 recvfrom으로 메시지와 클라이언트 주소를 받습니다.",
+      "대문자로 바꿔 그 주소로 sendto합니다."
+     ],
+     "trap": [
+      "서버는 bind로 포트를 정하지만, 클라이언트 소켓은 bind하지 않아도 OS가 포트를 정해 줍니다(교재 보충)."
+     ],
+     "recap": "UDPServer: socket(SOCK_DGRAM) → bind(('', 12000)) → 반복: recvfrom → upper() → sendto(clientAddress).",
+     "source": "PDF 100쪽"
+    },
+    "quizzes": [
+     [
+      "UDP 서버가 소켓을 로컬 포트 12000에 묶는 함수는?",
+      [
+       "bind",
+       "listen",
+       "accept"
+      ],
+      "원문: serverSocket.bind(('', serverPort))."
+     ],
+     [
+      "UDP 서버가 응답을 돌려보낼 주소를 얻는 방법은?",
+      [
+       "recvfrom이 돌려주는 clientAddress",
+       "accept가 돌려주는 새 소켓",
+       "DNS 질의"
+      ],
+      "원문: message, clientAddress = serverSocket.recvfrom(2048)."
+     ]
+    ],
+    "image": "pages/dc12-100.jpg",
+    "text": "Example app: UDP server\nPython UDPServer\nfrom socket import *\nserverPort = 12000\ncreate UDP socket\nserverSocket = socket(AF_INET, SOCK_DGRAM)\nbind socket to local port\nnumber 12000\nserverSocket.bind(('', serverPort))\nprint (“The server is ready to receive”)\nloop forever\nRead from UDP socket into\nmessage, getting client’s\naddress (client IP and port)\nsend upper case string\nback to this client\nwhile True:\nmessage, clientAddress = serverSocket.recvfrom(2048)\nmodifiedMessage = message.decode().upper()\nserverSocket.sendto(modifiedMessage.encode(),\nclientAddress)",
+    "quiz": [
+     "UDP 서버가 소켓을 로컬 포트 12000에 묶는 함수는?",
+     [
+      "bind",
+      "listen",
+      "accept"
+     ],
+     "원문: serverSocket.bind(('', serverPort))."
+    ]
+   },
+   {
+    "page": 101,
+    "title": "TCP 소켓 프로그래밍",
+    "explanation": "TCP에서는 클라이언트가 서버에 먼저 접촉해야 합니다. 서버 프로세스가 먼저 실행 중이어야 하고, 클라이언트의 접촉을 맞이하는 소켓(문)을 만들어 두어야 합니다. 클라이언트는 서버 프로세스의 IP 주소와 포트 번호를 지정해 TCP 소켓을 만들어 접촉하고, 이때 클라이언트 TCP가 연결을 설정합니다. 접촉을 받은 서버 TCP는 그 클라이언트와 통신할 새 소켓을 만듭니다. 그래서 서버는 여러 클라이언트와 대화할 수 있고, 클라이언트는 출발지 포트 번호로 구분됩니다(3장). 응용 관점에서 TCP는 클라이언트와 서버 사이에 신뢰적이고 순서가 보장되는 바이트 스트림(\"pipe\")을 제공합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "서버 프로세스가 먼저 실행 중, 환영(welcoming) 소켓을 만들어 둠.",
+      "클라이언트: 서버 IP·포트를 지정해 TCP 소켓 생성 → 클라이언트 TCP가 연결 설정.",
+      "서버 TCP: 접촉한 클라이언트와 통신할 새 소켓 생성 → 여러 클라이언트와 동시에 대화 가능.",
+      "클라이언트 구분: 출발지 포트 번호(3장).",
+      "응용 관점: 신뢰적, 순서 보장 바이트 스트림(\"pipe\")."
+     ],
+     "analogy": "식당 정문(환영 소켓)에서 손님을 맞으면, 손님마다 전담 테이블(새 소켓)로 안내해 각자 대화합니다. 정문은 계속 열려 다음 손님을 기다립니다.",
+     "examples": [
+      {
+       "title": "소켓 개수",
+       "code": "서버: 환영 소켓 1개 + 연결된 클라이언트마다 연결 소켓 1개\n클라이언트 3명 접속 → 서버 소켓 4개(환영 1 + 연결 3)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "4개",
+       "note": "개수 계산 예",
+       "error": false,
+       "outLabel": "답"
+      }
+     ],
+     "steps": [
+      "서버가 환영 소켓을 만들고 기다립니다.",
+      "클라이언트가 서버 IP·포트로 연결을 요청합니다.",
+      "서버가 그 클라이언트 전용 새 소켓을 만듭니다.",
+      "양쪽이 그 연결로 바이트 스트림을 주고받습니다."
+     ],
+     "trap": [
+      "TCP 서버는 클라이언트마다 새 소켓을 만듭니다. 환영 소켓으로 데이터를 주고받는 것이 아닙니다."
+     ],
+     "recap": "TCP 소켓: 서버 환영 소켓 → 클라이언트 연결 요청 → 서버가 클라이언트별 새 소켓 생성. 신뢰적·순서 보장 바이트 스트림(pipe).",
+     "source": "PDF 101쪽"
+    },
+    "quizzes": [
+     [
+      "TCP 서버가 클라이언트의 접촉을 받으면 하는 일은?",
+      [
+       "그 클라이언트와 통신할 새 소켓을 만든다",
+       "환영 소켓을 닫는다",
+       "UDP로 응답한다"
+      ],
+      "원문: server TCP creates new socket for server process to communicate with that particular client."
+     ],
+     [
+      "원문에서 TCP가 응용에 제공하는 것을 비유한 말은?",
+      [
+       "pipe",
+       "door",
+       "cookie"
+      ],
+      "원문: reliable, in-order byte-stream transfer (\"pipe\")."
+     ],
+     [
+      "TCP 서버가 여러 클라이언트를 구분하는 데 쓰는 것은?",
+      [
+       "출발지 포트 번호(와 주소)",
+       "TTL",
+       "DNS 이름"
+      ],
+      "원문: source port numbers used to distinguish clients."
+     ]
+    ],
+    "image": "pages/dc12-101.jpg",
+    "text": "Socket programming with TCP\nclient must contact\nserver\n server process must\nfirst be running\n server must have\ncreated socket (door)\nthat welcomes client’s\ncontact\nclient contacts server\nby:\n Creating TCP socket,\nspecifying IP address,\nport number of server\nprocess\n when client creates\nsocket: client TCP\nestablishes connection\n when contacted by client,\nserver TCP creates new\nsocket for server process\nto communicate with that\nparticular client\n• allows server to talk\nwith multiple clients\n• source port numbers\nused to distinguish\nclients (more in Chap\n3)\napplication viewpoint:\nTCP provides reliable, in-order\nbyte-stream transfer (“pipe”)\nbetween client and server",
+    "quiz": [
+     "TCP 서버가 클라이언트의 접촉을 받으면 하는 일은?",
+     [
+      "그 클라이언트와 통신할 새 소켓을 만든다",
+      "환영 소켓을 닫는다",
+      "UDP로 응답한다"
+     ],
+     "원문: server TCP creates new socket for server process to communicate with that particular client."
+    ]
+   },
+   {
+    "page": 102,
+    "title": "TCP 클라이언트/서버 상호작용",
+    "explanation": "서버(hostid에서 실행): port = x로 들어오는 요청을 받을 소켓 serverSocket = socket() 생성 → TCP 연결 요청 대기 connectionSocket = serverSocket.accept() → connectionSocket에서 요청 읽기 → connectionSocket에 응답 쓰기 → connectionSocket 닫기. 클라이언트: clientSocket = socket() 생성, hostid의 port x로 connect(연결 설정) → clientSocket으로 요청 보내기 → clientSocket에서 응답 읽기 → clientSocket 닫기.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "서버: serverSocket(port x) → accept()로 대기 → connectionSocket 생성.",
+      "connection setup: 클라이언트 connect ↔ 서버 accept.",
+      "서버: connectionSocket에서 요청 읽기 → 응답 쓰기 → connectionSocket 닫기.",
+      "클라이언트: clientSocket 생성·connect(hostid, x) → 요청 보내기 → 응답 읽기 → 닫기."
+     ],
+     "analogy": "서버는 정문에서 기다리다(accept) 손님이 오면 전담 테이블(connectionSocket)을 배정하고, 대화가 끝나면 그 테이블만 정리합니다.",
+     "examples": [
+      {
+       "title": "순서",
+       "code": "서버: serverSocket 생성(port x) → accept() 대기\n클라이언트: clientSocket 생성 → connect(hostid, x)  ⇄ 연결 설정\n서버: accept() 반환 → connectionSocket\n클라이언트: send(요청) → 서버: recv → send(응답) → 클라이언트: recv\n양쪽 close",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "서버가 환영 소켓으로 accept 대기합니다.",
+      "클라이언트가 connect로 연결을 설정합니다.",
+      "서버는 accept가 돌려준 connectionSocket으로 주고받습니다.",
+      "끝나면 연결 소켓을 닫습니다."
+     ],
+     "trap": [
+      "UDP와 달리 TCP에는 connect–accept 연결 설정 단계가 있습니다."
+     ],
+     "recap": "TCP 상호작용: 서버 serverSocket·accept() ⇄ 클라이언트 connect → connectionSocket으로 요청·응답 → close.",
+     "source": "PDF 102쪽"
+    },
+    "quizzes": [
+     [
+      "TCP 서버에서 연결 요청을 기다렸다가 새 연결 소켓을 돌려주는 함수는?",
+      [
+       "accept",
+       "bind",
+       "recvfrom"
+      ],
+      "원문: connectionSocket = serverSocket.accept()."
+     ],
+     [
+      "TCP 서버가 클라이언트와 요청·응답을 주고받는 소켓은?",
+      [
+       "connectionSocket",
+       "serverSocket",
+       "clientSocket"
+      ],
+      "원문: read request from connectionSocket, write reply to connectionSocket."
+     ]
+    ],
+    "image": "pages/dc12-102.jpg",
+    "text": "Client/server socket interaction:\nTCP\nserver (running on hostid)\nclient\ncreate socket,\nport=x, for incoming\nrequest:\nserverSocket = socket()\nwait for incoming\nTCP\nconnection request\nconnectionSocket = connection setup\nserverSocket.accept()\nread request from\nconnectionSocket\nwrite reply to\nconnectionSocket\nclose\nconnectionSocket\ncreate socket,\nconnect to hostid, port=x\nclientSocket = socket()\nsend request using\nclientSocket\nread reply from\nclientSocket\nclose\nclientSocket",
+    "quiz": [
+     "TCP 서버에서 연결 요청을 기다렸다가 새 연결 소켓을 돌려주는 함수는?",
+     [
+      "accept",
+      "bind",
+      "recvfrom"
+     ],
+     "원문: connectionSocket = serverSocket.accept()."
+    ]
+   },
+   {
+    "page": 103,
+    "title": "예제: TCP 클라이언트 (Python)",
+    "explanation": "Python TCPClient: serverName = 'servername', serverPort = 12000, clientSocket = socket(AF_INET, SOCK_STREAM)으로 TCP 소켓을 만들고, clientSocket.connect((serverName, serverPort))로 원격 포트 12000에 연결합니다. 입력 sentence를 clientSocket.send(sentence.encode())로 보내는데, 서버 이름·포트를 붙일 필요가 없습니다. modifiedSentence = clientSocket.recv(1024)로 응답을 받아 출력하고 clientSocket.close()로 닫습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "clientSocket = socket(AF_INET, SOCK_STREAM) — TCP 소켓.",
+      "clientSocket.connect((serverName, serverPort)) — 연결 설정.",
+      "clientSocket.send(sentence.encode()) — 서버 이름·포트를 붙일 필요 없음.",
+      "modifiedSentence = clientSocket.recv(1024).",
+      "clientSocket.close()."
+     ],
+     "analogy": "TCP는 전화 연결과 같아서, 한 번 연결(connect)한 뒤에는 말할 때마다 번호를 다시 누르지 않습니다(send).",
+     "examples": [
+      {
+       "title": "UDP와 비교",
+       "code": "UDP: sendto(msg, (serverName, 12000)) — 매번 주소\nTCP: connect((serverName, 12000)) 한 번 → send(msg) — 주소 없음",
+       "lang": "",
+       "codeLabel": "코드",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "SOCK_STREAM 소켓을 만듭니다.",
+      "connect로 서버에 연결합니다.",
+      "send로 보내고 recv로 받습니다.",
+      "close로 닫습니다."
+     ],
+     "trap": [
+      "TCP 클라이언트의 send에는 주소가 없습니다(원문: No need to attach server name, port)."
+     ],
+     "recap": "TCPClient: socket(SOCK_STREAM) → connect((서버, 12000)) → send(주소 없이) → recv(1024) → close.",
+     "source": "PDF 103쪽"
+    },
+    "quizzes": [
+     [
+      "TCP 소켓을 만들 때 쓰는 소켓 타입은?",
+      [
+       "SOCK_STREAM",
+       "SOCK_DGRAM",
+       "SOCK_SEQ"
+      ],
+      "원문: clientSocket = socket(AF_INET, SOCK_STREAM)."
+     ],
+     [
+      "TCP 클라이언트의 send에 서버 이름·포트를 붙이지 않아도 되는 이유는?",
+      [
+       "connect로 이미 연결되어 있어서",
+       "UDP를 쓰기 때문에",
+       "서버가 DNS로 찾아 주어서"
+      ],
+      "원문: No need to attach server name, port (연결 후 전송)."
+     ]
+    ],
+    "image": "pages/dc12-103.jpg",
+    "text": "Example app: TCP client\nPython TCPClient\nfrom socket import *\nserverName = ’servername’\ncreate TCP socket for\nserver, remote port 12000\nserverPort = 12000\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect((serverName,serverPort))\nsentence = raw_input(‘Input lowercase sentence:’)\nNo need to attach server\nname, port\nclientSocket.send(sentence.encode())\nmodifiedSentence = clientSocket.recv(1024)\nprint (‘From Server:’, modifiedSentence.decode())\nclientSocket.close()",
+    "quiz": [
+     "TCP 소켓을 만들 때 쓰는 소켓 타입은?",
+     [
+      "SOCK_STREAM",
+      "SOCK_DGRAM",
+      "SOCK_SEQ"
+     ],
+     "원문: clientSocket = socket(AF_INET, SOCK_STREAM)."
+    ]
+   },
+   {
+    "page": 104,
+    "title": "예제: TCP 서버 (Python)",
+    "explanation": "Python TCPServer: serverSocket = socket(AF_INET, SOCK_STREAM)으로 TCP 환영 소켓을 만들고 bind(('', 12000)), listen(1)로 들어오는 TCP 요청을 듣기 시작합니다. 무한 반복하며 connectionSocket, addr = serverSocket.accept()로 요청을 기다리고(반환 시 새 소켓 생성), sentence = connectionSocket.recv(1024).decode()로 읽고(UDP와 달리 주소는 함께 받지 않음), 대문자로 바꿔 connectionSocket.send(...)로 보낸 뒤, connectionSocket.close()로 이 클라이언트와의 연결만 닫습니다(환영 소켓은 닫지 않음).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "serverSocket = socket(AF_INET, SOCK_STREAM) — 환영 소켓.",
+      "bind(('', 12000)), listen(1) — 들어오는 요청 듣기 시작.",
+      "while True: connectionSocket, addr = serverSocket.accept() — 요청마다 새 소켓.",
+      "sentence = connectionSocket.recv(1024).decode() — 바이트만 읽음(UDP처럼 주소를 받지 않음).",
+      "connectionSocket.send(sentence.upper().encode()).",
+      "connectionSocket.close() — 이 클라이언트 연결만 닫음, 환영 소켓은 유지."
+     ],
+     "analogy": "정문(serverSocket)은 계속 열어 두고, 손님마다 전담 테이블(connectionSocket)을 차렸다가 손님이 가면 그 테이블만 치웁니다.",
+     "examples": [
+      {
+       "title": "핵심 줄",
+       "code": "serverSocket = socket(AF_INET, SOCK_STREAM)\nserverSocket.bind(('', 12000))\nserverSocket.listen(1)\nwhile True:\n    connectionSocket, addr = serverSocket.accept()\n    sentence = connectionSocket.recv(1024).decode()\n    connectionSocket.send(sentence.upper().encode())\n    connectionSocket.close()",
+       "lang": "",
+       "codeLabel": "코드",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "환영 소켓을 만들고 bind, listen합니다.",
+      "accept로 클라이언트마다 연결 소켓을 받습니다.",
+      "recv → 대문자 → send.",
+      "연결 소켓만 닫고 다시 accept로 돌아갑니다."
+     ],
+     "trap": [
+      "반복 안에서 닫는 것은 connectionSocket입니다. serverSocket을 닫으면 다음 클라이언트를 받을 수 없습니다.",
+      "TCP 서버는 recv로 바이트만 받습니다. 클라이언트 주소는 accept가 돌려준 addr에 있습니다."
+     ],
+     "recap": "TCPServer: socket(SOCK_STREAM) → bind → listen(1) → 반복: accept → recv → upper → send → connectionSocket.close().",
+     "source": "PDF 104쪽"
+    },
+    "quizzes": [
+     [
+      "TCP 서버가 들어오는 TCP 요청을 듣기 시작하게 하는 함수는?",
+      [
+       "listen",
+       "connect",
+       "sendto"
+      ],
+      "원문: serverSocket.listen(1) — server begins listening for incoming TCP requests."
+     ],
+     [
+      "원문 TCP 서버의 반복 안에서 닫는 소켓은?",
+      [
+       "connectionSocket",
+       "serverSocket",
+       "둘 다"
+      ],
+      "원문: close connection to this client (but not welcoming socket)."
+     ],
+     [
+      "TCP 서버의 recv가 UDP의 recvfrom과 다른 점은?",
+      [
+       "클라이언트 주소를 함께 돌려주지 않는다",
+       "최대 바이트 수를 받지 않는다",
+       "항상 대문자로 바꾼다"
+      ],
+      "원문: read bytes from socket (but not address as in UDP)."
+     ]
+    ],
+    "image": "pages/dc12-104.jpg",
+    "text": "Example app: TCP server\nPython TCPServer\ncreate TCP welcoming\nsocket\nserver begins listening for\nincoming TCP requests\nloop forever\nserver waits on accept()\nfor incoming requests, new\nsocket created on return\nread bytes from socket (but\nnot address as in UDP)\nclose connection to this\nclient (but not welcoming\nsocket)\nfrom socket import *\nserverPort = 12000\nserverSocket = socket(AF_INET,SOCK_STREAM)\nserverSocket.bind((‘’,serverPort))\nserverSocket.listen(1)\nprint ‘The server is ready to receive’\nwhile True:\nconnectionSocket, addr = serverSocket.accept()\nsentence = connectionSocket.recv(1024).decode()\ncapitalizedSentence = sentence.upper()\nconnectionSocket.send(capitalizedSentence.\nencode())\nconnectionSocket.close()",
+    "quiz": [
+     "TCP 서버가 들어오는 TCP 요청을 듣기 시작하게 하는 함수는?",
+     [
+      "listen",
+      "connect",
+      "sendto"
+     ],
+     "원문: serverSocket.listen(1) — server begins listening for incoming TCP requests."
+    ]
+   },
+   {
+    "page": 105,
+    "title": "2장 정리 (1): 배운 것",
+    "explanation": "2장에서 배운 것: 애플리케이션 구조(client-server, P2P), 애플리케이션 서비스 요구사항(신뢰성, 대역폭, 지연), 인터넷 트랜스포트 서비스 모델(연결 지향·신뢰적: TCP / 비신뢰적 datagram: UDP), 특정 프로토콜(HTTP, SMTP·POP·IMAP, DNS, P2P: BitTorrent), 비디오 스트리밍과 CDN, 소켓 프로그래밍(TCP, UDP 소켓).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "application architectures: client-server, P2P.",
+      "application service requirements: reliability, bandwidth, delay.",
+      "Internet transport service model: connection-oriented, reliable — TCP / unreliable, datagrams — UDP.",
+      "specific protocols: HTTP, SMTP·POP·IMAP, DNS, P2P(BitTorrent).",
+      "video streaming, CDNs.",
+      "socket programming: TCP, UDP sockets."
+     ],
+     "analogy": "2장 전체 지도를 한 장에 다시 펼친 것입니다.",
+     "examples": [
+      {
+       "title": "주제 → 쪽",
+       "code": "구조 6~8쪽 / 요구사항 13~14쪽 / TCP·UDP 15~16쪽 / HTTP 19~43쪽\n메일 45~55쪽 / DNS 57~70쪽 / P2P 72~80쪽 / 스트리밍·CDN 82~93쪽 / 소켓 95~104쪽",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "",
+       "error": false
+      }
+     ],
+     "steps": [
+      "구조와 요구사항을 먼저 정리합니다.",
+      "트랜스포트 서비스(TCP/UDP)를 정리합니다.",
+      "프로토콜별 핵심과 소켓 프로그래밍을 정리합니다."
+     ],
+     "trap": [
+      "TCP = 연결 지향·신뢰적, UDP = 비신뢰적 datagram입니다(정리 표현 그대로)."
+     ],
+     "recap": "2장 정리: 구조(C-S/P2P), 요구사항(신뢰성·대역폭·지연), TCP/UDP, HTTP·메일·DNS·BitTorrent, 스트리밍·CDN, 소켓.",
+     "source": "PDF 105쪽"
+    },
+    "quizzes": [
+     [
+      "2장 정리에서 \"connection-oriented, reliable\" 트랜스포트는?",
+      [
+       "TCP",
+       "UDP",
+       "DNS"
+      ],
+      "원문: connection-oriented, reliable: TCP."
+     ],
+     [
+      "2장 정리의 애플리케이션 서비스 요구사항에 없는 것은?",
+      [
+       "IP 주소 형식",
+       "reliability",
+       "bandwidth",
+       "delay"
+      ],
+      "원문: reliability, bandwidth, delay."
+     ]
+    ],
+    "image": "pages/dc12-105.jpg",
+    "text": "Chapter 2: summary\nour study of network apps now complete!\n application architectures\n• client-server\n• P2P\n application service\nrequirements:\n• reliability, bandwidth,\ndelay\n Internet transport service\nmodel\n• connection-oriented,\nreliable: TCP\n• unreliable, datagrams:\nUDP\n specific protocols:\n• HTTP\n• SMTP, POP, IMAP\n• DNS\n• P2P: BitTorrent\n video streaming, CDNs\n socket programming:\nTCP, UDP sockets",
+    "quiz": [
+     "2장 정리에서 \"connection-oriented, reliable\" 트랜스포트는?",
+     [
+      "TCP",
+      "UDP",
+      "DNS"
+     ],
+     "원문: connection-oriented, reliable: TCP."
+    ]
+   },
+   {
+    "page": 106,
+    "title": "2장 정리 (2): 프로토콜에 대해 배운 것",
+    "explanation": "가장 중요한 것은 프로토콜을 배웠다는 점입니다. 전형적인 요청/응답 메시지 교환(클라이언트가 정보나 서비스를 요청하고, 서버가 데이터와 상태 코드로 응답), 메시지 형식(헤더: 데이터에 대한 정보를 주는 필드, 데이터: 전달되는 정보 payload). 중요한 주제: 제어 vs 메시지(in-band, out-of-band), 중앙집중 vs 분산, 비상태 vs 상태 유지, 신뢰적 vs 비신뢰적 메시지 전달, \"복잡성은 네트워크 가장자리에\".",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "요청/응답: client가 정보·서비스 요청 → server가 데이터·상태 코드로 응답.",
+      "메시지 형식: headers(데이터에 대한 정보 필드) + data(payload).",
+      "주제: control vs. messages(in-band, out-of-band).",
+      "주제: centralized vs. decentralized / stateless vs. stateful / reliable vs. unreliable.",
+      "주제: \"complexity at network edge\"."
+     ],
+     "analogy": "웹, 메일, DNS가 모두 \"요청–응답, 헤더–데이터\"라는 같은 뼈대 위에 서로 다른 선택(상태 유지 여부, 중앙/분산 등)을 한 것입니다.",
+     "examples": [
+      {
+       "title": "주제별 예",
+       "code": "stateless vs stateful: HTTP(비상태) vs IMAP(상태 유지)\ncentralized vs decentralized: 단일 거대 서버 vs DNS 계층·CDN\nreliable vs unreliable: TCP vs UDP\ncomplexity at network edge: DNS가 응용 계층에 구현(57쪽)",
+       "lang": "",
+       "codeLabel": "풀이",
+       "out": "",
+       "note": "각 예는 2장 내용에서 고른 것",
+       "error": false
+      }
+     ],
+     "steps": [
+      "요청/응답 패턴을 확인합니다.",
+      "헤더와 데이터(payload) 구분을 확인합니다.",
+      "각 프로토콜이 주제별로 어떤 선택을 했는지 비교합니다."
+     ],
+     "trap": [
+      "\"complexity at network edge\"는 복잡한 기능을 네트워크 코어가 아니라 가장자리(종단 시스템, 응용 계층)에 둔다는 뜻입니다."
+     ],
+     "recap": "프로토콜 핵심: 요청/응답, 헤더+데이터. 주제: in/out-of-band, 중앙/분산, 비상태/상태, 신뢰/비신뢰, 가장자리의 복잡성.",
+     "source": "PDF 106쪽"
+    },
+    "quizzes": [
+     [
+      "2장 정리의 \"중요한 주제\"가 아닌 것은?",
+      [
+       "IPv4 vs IPv6 헤더 길이",
+       "centralized vs. decentralized",
+       "stateless vs. stateful",
+       "reliable vs. unreliable message transfer"
+      ],
+      "원문 important themes 목록에 IPv4/IPv6는 없습니다."
+     ],
+     [
+      "원문에서 메시지 형식의 헤더(headers)의 역할은?",
+      [
+       "데이터에 대한 정보를 주는 필드",
+       "전달되는 실제 정보(payload)",
+       "오류를 무시하는 필드"
+      ],
+      "원문: headers — fields giving info about data."
+     ]
+    ],
+    "image": "pages/dc12-106.jpg",
+    "text": "Chapter 2: summary\nmost importantly: learned about protocols!\n typical request/reply\nmessage exchange:\n• client requests info\nor service\n• server responds\nwith data, status\ncode\n message formats:\n• headers: fields\ngiving info about\ndata\n• data: info(payload)\nbeing\ncommunicated\nimportant themes:\n control vs. messages\n• in-band, out-of-band\n centralized vs.\ndecentralized\n stateless vs. stateful\n reliable vs. unreliable\nmessage transfer\n “complexity at network\nedge”",
+    "quiz": [
+     "2장 정리의 \"중요한 주제\"가 아닌 것은?",
+     [
+      "IPv4 vs IPv6 헤더 길이",
+      "centralized vs. decentralized",
+      "stateless vs. stateful",
+      "reliable vs. unreliable message transfer"
+     ],
+     "원문 important themes 목록에 IPv4/IPv6는 없습니다."
+    ]
+   }
+  ]
  }
 ]);

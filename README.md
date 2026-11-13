@@ -291,3 +291,9 @@ Page-level Explanation / Source / Quiz links appear beside the page title and at
 - 원문: `데이터통신 11주차.pdf`(37쪽, 영어 슬라이드, 황호영) → `original/DC-11-wireless-manet.pdf`, `pages/dc11-NN.jpg`. 해설은 한국어, 용어는 원문 영어 병기.
 - 원고 `dc11_a·b.py` → `build_dcx.py`(챕터 `dc11`). 학습 35쪽, 문제 84개. 그림만 있는 쪽(4·5·6·23)은 그림 해석임을 밝혀 둠. 자료 검토 1쪽(31쪽 "A void" → Avoid).
 - 문항 16개(단답 8·참거짓 6·계산 2), 카드 43장 + 단답 8.
+
+## 데이터통신 12주차 2장 애플리케이션 계층 (2026-11-13)
+
+- 원문: `데이터통신 12주차.pptx`(106쪽, Kurose·Ross 7판 2장 한국어판, 뒤쪽 소켓 프로그래밍은 영어) → `original/DC-12-application-layer.pdf`, `pages/dc12-NN.jpg`.
+- 원고 `dc12_a~c.py` → `build_dcx.py`(챕터 `dc12`). 학습 98쪽, 문제 234개, 예제 110개. 자료 검토 2쪽(54쪽 POP3 retr 2 응답 오기, 69쪽 networkuptopia 오타). 51쪽 "header & bod", 70쪽 "bogus relies" 오타는 해당 쪽 함정에 적음.
+- 문항 25개(단답 12·참거짓 8·계산 5), 카드 78장 + 단답 12.
