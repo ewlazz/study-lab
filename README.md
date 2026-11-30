@@ -297,3 +297,10 @@ Page-level Explanation / Source / Quiz links appear beside the page title and at
 - 원문: `데이터통신 12주차.pptx`(106쪽, Kurose·Ross 7판 2장 한국어판, 뒤쪽 소켓 프로그래밍은 영어) → `original/DC-12-application-layer.pdf`, `pages/dc12-NN.jpg`.
 - 원고 `dc12_a~c.py` → `build_dcx.py`(챕터 `dc12`). 학습 98쪽, 문제 234개, 예제 110개. 자료 검토 2쪽(54쪽 POP3 retr 2 응답 오기, 69쪽 networkuptopia 오타). 51쪽 "header & bod", 70쪽 "bogus relies" 오타는 해당 쪽 함정에 적음.
 - 문항 25개(단답 12·참거짓 8·계산 5), 카드 78장 + 단답 12.
+
+## 프로그래밍언어론 PL 10 Control I (2026-11-30)
+
+- 원문: `PL-10-control1.pdf`(67쪽, Louden & Lambert 9장. 표지 번호는 "11. Control I") → `original/PL-10-control1.pdf`, `pages/pl10-NN.jpg`.
+- 공용 `authoring/programming-languages/plx_common.py`(book(장id)) → `build_plx.py [장id=PDF]` → `pl-course2.js`. 원고 `pl10_a~c.py`. 학습 58쪽, 문제 148개, 예제 63개. 자료 검토 3쪽(19쪽 "Call by valie" 오타, 40쪽 break 후 제어 변수 표의 선언 위치 보충, 48쪽 C 코드의 boolean 타입).
+- 코드 예제의 실행 결과는 gcc 13·clang 18·g++·javac 21로 직접 확인(10쪽 p(x, f())는 gcc 4, clang 3).
+- 문항 `exam_plx.py` → `exam-bank-pl2.js` 26개(단답 12·참거짓 9·실행 결과 5), 카드 `authoring/cards/pl10.py` 63장 + 단답 12.
