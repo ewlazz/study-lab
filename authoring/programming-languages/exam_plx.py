@@ -44,6 +44,44 @@ K('pl10', 62, '다음 Java 메서드의 출력을 한 줄에 이어 쓰시오. (
   'try {\n    System.out.print("A");\n    int x = 10 / 0;\n    System.out.print("B");\n} catch (ArithmeticException e) {\n    System.out.print("C");\n}\nSystem.out.print("D");',
   ['ACD', 'A C D', 'A,C,D'], '종료 모델: 예외 이후 B는 버려지고 C, D (PL10 62쪽).')
 
+# ---- pl11: Control II (Procedures and Environments)
+S('pl11', 4, '프로시저의 두 구성 요소 중 이름·형식 매개변수·반환 타입을 담는 부분은?', ['명세', 'specification', '인터페이스', 'interface'], 'PL11 4쪽: Specification (or interface) + Body.')
+S('pl11', 14, '본문 없이 명세만 적어 타입을 알리는 것은? (선언 / 정의)', ['선언', 'declaration'], 'PL11 14쪽.')
+S('pl11', 24, 'C에서 배열 인자가 첫 원소의 주소로 바뀌어 전달되는 현상의 영어 이름은?', ['Array-to-Pointer Decay', 'array to pointer decay', 'decay', '배열-포인터 변환'], 'PL11 24쪽.')
+S('pl11', 26, '형식 매개변수가 실 매개변수의 별칭(alias)이 되는 전달 방식은?', ['참조 전달', 'pass by reference', 'call by reference'], 'PL11 26쪽.')
+S('pl11', 33, '"별칭 없는 참조 전달"이라 불리는 전달 방식은?', ['값-결과 전달', 'pass by value-result', 'call by value-result', '값 결과 전달'], 'PL11 33쪽.')
+S('pl11', 36, '이름 전달을 사용한 언어로 원문이 든 것은?', ['Algol 60', 'Algol60', 'ALGOL 60', '알골60'], 'PL11 36쪽.')
+S('pl11', 48, '안쪽 블록의 같은 이름 선언이 바깥 선언을 가리는 현상은?', ['범위 구멍', 'scope hole'], 'PL11 48쪽.')
+S('pl11', 50, '스택에서 이전 활성 레코드를 가리키는 링크는? (동적 링크의 다른 이름)', ['제어 링크', 'control link'], 'PL11 50·64쪽.')
+S('pl11', 62, '지역 변수의 주소를 구하는 식은? (ep 사용)', ['ep + offset', 'ep+offset'], 'PL11 62·66쪽.')
+S('pl11', 64, '비지역 변수 접근을 위해 정의 환경을 가리키는 링크는? (정적 링크의 다른 이름)', ['접근 링크', 'access link'], 'PL11 64쪽.')
+S('pl11', 74, '인접한 자유 블록을 합쳐 큰 연속 블록을 만드는 과정은?', ['병합', 'coalescing', '집약'], 'PL11 74쪽.')
+S('pl11', 78, '공간이 바닥날 때 도달 가능한 블록을 표시하고 나머지를 회수하는 GC 방법은?', ['mark and sweep', '표시-수거', '마크 앤 스윕', '표시 수거'], 'PL11 78쪽.')
+T('pl11', 13, 'C++에서 기본값이 있는 매개변수는 매개변수 목록의 어디에나 둘 수 있다.', False, '기본값 매개변수는 마지막(뒤쪽)에 있어야 합니다(PL11 13쪽).')
+T('pl11', 21, 'Java에서 객체를 인자로 넘기는 것은 참조 전달이다.', False, '객체 참조값의 값 전달입니다(PL11 21·25·40쪽).')
+T('pl11', 35, '값-결과 전달로 f(i, i)를 호출하면 끝날 때 i에 복사되는 순서가 정해져 있지 않아 결과가 미정일 수 있다.', True, 'PL11 35쪽: Unspecified Issues.')
+T('pl11', 40, 'Ada의 in out 매개변수는 값-결과 전달로 구현된다.', True, 'PL11 40쪽.')
+T('pl11', 53, '프로시저는 정의 환경을 여러 개 가질 수 있지만 호출 환경은 하나뿐이다.', False, '반대입니다. 정의 환경은 하나, 호출 환경은 여러 개(PL11 53쪽).')
+T('pl11', 55, '자기 재귀가 없는 초기 FORTRAN은 프로시저마다 활성 레코드 하나를 정적으로 할당할 수 있었다.', True, 'PL11 55쪽.')
+T('pl11', 64, '제어 링크는 프로그램 텍스트의 정적 형태에 따라 정해진다.', False, '제어 링크는 동적 동작(호출 관계), 접근 링크가 정적 형태에 따라 정해집니다(PL11 64쪽).')
+T('pl11', 76, '참조 계수는 참조 수가 0이 되는 즉시 회수하는 eager 방법이다.', True, 'PL11 76쪽.')
+T('pl11', 77, '참조 계수는 순환 참조된 블록도 항상 회수한다.', False, '순환 참조는 계수가 0이 되지 않아 회수되지 않을 수 있습니다(PL11 77쪽).')
+K('pl11', 23, '다음 C 프로그램의 출력은?',
+  'void f(int *p) {\n    p = (int *) malloc(sizeof(int));\n    *p = 0;\n}\nmain() {\n    int *q;\n    q = (int *) malloc(sizeof(int));\n    *q = 1;\n    f(q);\n    printf("%d\\n", q[0]);\n}',
+  ['1'], '값 전달이라 p에 새 주소를 넣어도 q는 원래 칸(1)을 가리킵니다. 새 칸은 메모리 누수(PL11 23쪽).')
+K('pl11', 31, '다음 C++ 프로그램의 출력은? (형식: q[0], a[0])',
+  'void f(int * &p) { p = new int; *p = 0; }\nint main() {\n    int *q;\n    int a[10];\n    a[0] = 1;\n    q = a;\n    f(q);\n    printf("%d, %d\\n", q[0], a[0]);\n}',
+  ['0, 1', '0,1'], 'p가 q의 별칭이라 q가 새 칸(0)을 가리키고 a[0]은 1 그대로(PL11 31쪽).')
+K('pl11', 37, '이름 전달(pass by name)로 실행하면 호출 후 a[1], a[2]는? (형식: a[1], a[2])',
+  'int i; int a[10];\nvoid inc(int x) { i++; x++; }\nmain() {\n    i = 1; a[1] = 1; a[2] = 2;\n    inc(a[i]);\n}',
+  ['1, 3', '1,3'], 'x → a[i]: i++로 i = 2, 그다음 a[2]++ → a[2] = 3, a[1]은 그대로(PL11 37쪽).')
+K('pl11', 39, '이름 전달로 실행하면 printf의 출력은? (형식: i, a[i])',
+  'int a[3] = {1, 2, 3};\nint i;\nvoid swap(int x, int y) { int temp; temp = x; x = y; y = temp; }\nmain() {\n    i = 1;\n    swap(i, a[i]);\n    printf("%d, %d\\n", i, a[i]);\n}',
+  ['2, 1', '2,1'], 'temp = i(1); i = a[1](2); a[2] = 1 → i = 2, a[2] = 1(PL11 39쪽).')
+K('pl11', 65, '정적 범위 규칙으로 g(12)가 돌려주는 값은?',
+  '{\n    int x = 1;\n    function g(z) { return x + z; }\n    function n() {\n        function f(y) { int x = y + 1; return g(x * y); };\n        f(3);\n    }\n    n();\n}',
+  ['13'], 'g의 접근 링크는 전역 → x = 1, z = 12 → 13. 동적 범위라면 f의 x = 4로 16(PL11 65쪽).')
+
 counters = {}
 out = []
 for it in ITEMS:

@@ -4777,5 +4777,5718 @@ window.COURSE_CHAPTERS=(window.COURSE_CHAPTERS||[]).concat([
     "quiz": null
    }
   ]
+ },
+ {
+  "id": "pl11",
+  "course": "programming-languages",
+  "title": "PL 11 · 제어 II: 프로시저와 환경",
+  "url": "original/PL-11-control2.pdf",
+  "startPage": 4,
+  "finalRange": "전체",
+  "quizVersion": "v2",
+  "imageRatio": "16/9",
+  "pages": [
+   {
+    "page": 1,
+    "title": "제어 II · 표지",
+    "explanation": "Programming Languages \"11. Control II — Procedures and Environments\"(교재 Louden & Lambert 10장) 표지입니다. 이 사이트에서는 PL 11로 분류했습니다. 학습 내용과 퀴즈는 4쪽부터 시작합니다.",
+    "kind": "structure",
+    "role": "표지",
+    "image": "pages/pl11-01.jpg",
+    "text": "Programming Languages\n11. Control II\nProcedures and Environments\n(Chapter 10)\nJi Eun Kim\nFall 2026",
+    "quiz": null
+   },
+   {
+    "page": 2,
+    "title": "이 장의 주제",
+    "explanation": "이 장은 프로시저(함수)가 어떻게 정의·호출되고, 실행 중 메모리에 어떻게 자리 잡는지를 다룹니다.\n① 프로시저 정의와 활성화: 명세와 본문, 프로시저 vs 함수, 매개변수 대응(위치·키워드)\n② 매개변수 전달 방식: 값 전달, 참조 전달, 값-결과 전달, 이름 전달\n③ 프로시저 환경·활성화·할당: 블록 구조, 활성 레코드, 스택 기반 실행 환경, 제어 링크와 접근 링크\n④ 동적 메모리 관리: 자유 공간 관리, 참조 계수, 표시-수거(mark and sweep), stop and copy, 세대별 GC",
+    "kind": "structure",
+    "role": "목차",
+    "image": "pages/pl11-02.jpg",
+    "text": "Topics\n● Procedure Definition and Activation\n● Parameter Passing Mechanism\n● Procedure Environment, Activations and Allocation\n● Dynamic Memory Management\n2",
+    "quiz": null
+   },
+   {
+    "page": 3,
+    "title": "구분 · 프로시저 정의와 활성화",
+    "explanation": "첫 단원 \"Procedure Definition and Activation\"의 구분 쪽입니다. 프로시저가 무엇으로 이루어지는지, 함수와 무엇이 다른지, 호출할 때 인자가 매개변수에 어떻게 짝지어지는지 배웁니다.",
+    "kind": "structure",
+    "role": "구분 쪽",
+    "image": "pages/pl11-03.jpg",
+    "text": "Procedure Definition and Activation\n3",
+    "quiz": null
+   },
+   {
+    "page": 4,
+    "title": "프로시저 정의: 명세와 본문",
+    "explanation": "프로시저는 여러 동작이나 계산을 하나로 묶어 추상화하는 장치입니다. 프로시저는 명세(인터페이스)와 본문으로 이루어집니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "프로시저 = 동작·계산 묶음을 추상화하는 메커니즘.",
+      "구성: 명세(specification, 인터페이스) + 본문(body).",
+      "명세: 프로시저 이름, 형식 매개변수의 타입과 이름, (함수라면) 반환값 타입.",
+      "본문: 실제로 실행할 동작들의 묶음."
+     ],
+     "analogy": "명세는 가전제품 상자에 붙은 \"제품명·입력 단자·출력\"(겉모습)이고, 본문은 상자 안의 회로(실제 동작)입니다. 사용자는 명세만 보고 쓸 수 있습니다.",
+     "examples": [
+      {
+       "title": "명세와 본문 구분",
+       "code": "int max(int x, int y)        /* 명세: 이름 max, 매개변수 int x, int y, 반환 타입 int */\n{                            /* 본문 시작 */\n    return x > y ? x : y;\n}",
+       "lang": "C",
+       "out": "",
+       "note": "첫 줄이 명세(인터페이스), 중괄호 안이 본문입니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "프로시저의 이름을 찾는다.",
+      "형식 매개변수의 이름과 타입을 찾는다.",
+      "반환 타입이 있는지 본다(함수).",
+      "나머지 { } 부분이 본문이다."
+     ],
+     "trap": [
+      "명세에는 본문이 들어가지 않습니다. 명세만 있는 것을 \"선언\", 명세 + 본문을 \"정의\"라고 합니다(14쪽)."
+     ],
+     "recap": "프로시저 = 명세(이름, 형식 매개변수의 타입·이름, 반환 타입) + 본문(동작 묶음).",
+     "source": "PDF 4쪽"
+    },
+    "quizzes": [
+     [
+      "원문에 따르면 프로시저의 명세(specification)에 들어가지 않는 것은?",
+      [
+       "실행할 동작들의 묶음",
+       "프로시저 이름",
+       "형식 매개변수의 타입과 이름"
+      ],
+      "동작 묶음은 본문(body)입니다.",
+      [
+       "본문에 해당합니다.",
+       "명세의 요소입니다.",
+       "명세의 요소입니다."
+      ]
+     ],
+     [
+      "프로시저를 이루는 두 부분은?",
+      [
+       "명세(인터페이스)와 본문",
+       "선언과 주석",
+       "매개변수와 반환값"
+      ],
+      "원문 4쪽: Specification (or interface) + Body."
+     ]
+    ],
+    "image": "pages/pl11-04.jpg",
+    "text": "Procedure Definition\n● Procedure: a mechanism for abstracting a group of actions or\ncomputations\n○\nSpecification (or interface) + Body\n● Specification:\n○\nthe procedure name\n○\ntypes and names of the formal parameters\n○\nthe return value type (if any, in function)\n● Body :\n○\nthe group of actions\n4",
+    "quiz": [
+     "원문에 따르면 프로시저의 명세(specification)에 들어가지 않는 것은?",
+     [
+      "실행할 동작들의 묶음",
+      "프로시저 이름",
+      "형식 매개변수의 타입과 이름"
+     ],
+     "동작 묶음은 본문(body)입니다."
+    ],
+    "quizReasons": [
+     "본문에 해당합니다.",
+     "명세의 요소입니다.",
+     "명세의 요소입니다."
+    ]
+   },
+   {
+    "page": 5,
+    "title": "프로시저와 함수의 차이",
+    "explanation": "원문의 정의에서 함수는 부수 효과 없이 값을 돌려주고 호출이 식이 됩니다. 프로시저는 부수 효과를 위해 실행되고 값을 돌려주지 않으며 호출이 문장이 됩니다. PL 10의 식·문장 구분과 같은 구조입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "함수: 부수 효과 없음, 값을 돌려줌, 함수 호출은 식(expression).",
+      "프로시저: 부수 효과가 있고 그것을 위해 실행됨, 반환값 없음, 프로시저 호출은 문장(statement).",
+      "PL 10 5쪽의 \"식 vs 문장\"과 짝을 이룬다: 함수 ↔ 식, 프로시저 ↔ 문장."
+     ],
+     "analogy": "함수는 \"계산해서 답을 알려 주는 계산기\", 프로시저는 \"방을 청소해 주는 로봇\"입니다. 계산기는 결과값을, 로봇은 바뀐 방(부수 효과)을 남깁니다.",
+     "examples": [
+      {
+       "title": "호출 위치로 구분하기",
+       "code": "c = max(a, b);      /* 함수 호출: 식 — 값이 c에 들어간다 */\nswap(a, b);         /* 프로시저 호출: 문장 — 값 없이 실행만 */",
+       "lang": "C",
+       "out": "",
+       "note": "함수 호출은 다른 식 안에 쓸 수 있고, 프로시저 호출은 단독 문장으로 씁니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "값을 돌려주는지 본다 → 돌려주면 함수.",
+      "부수 효과를 위해 실행되는지 본다 → 그렇다면 프로시저.",
+      "호출이 식으로 쓰이는지(함수) 문장으로 쓰이는지(프로시저) 본다."
+     ],
+     "trap": [
+      "실제 언어에서는 함수도 부수 효과를 가질 수 있습니다(9쪽). 위 구분은 원문의 \"순수한\" 정의입니다."
+     ],
+     "recap": "함수: 부수 효과 없음, 값 반환, 호출 = 식. 프로시저: 부수 효과를 위해 실행, 반환값 없음, 호출 = 문장.",
+     "source": "PDF 5쪽"
+    },
+    "quizzes": [
+     [
+      "원문 정의에서 프로시저 호출은?",
+      [
+       "문장(statement)",
+       "식(expression)",
+       "선언(declaration)"
+      ],
+      "원문 5쪽: procedure call: statement.",
+      [
+       "원문 그대로입니다.",
+       "함수 호출입니다.",
+       "호출은 선언이 아닙니다."
+      ]
+     ],
+     [
+      "원문 정의에서 함수의 성질로 옳은 것은?",
+      [
+       "부수 효과가 없고 값을 돌려준다",
+       "부수 효과를 위해 실행되고 값이 없다",
+       "반드시 매개변수가 없다"
+      ],
+      "원문 5쪽: Function — no side effect, return a value."
+     ]
+    ],
+    "image": "pages/pl11-05.jpg",
+    "text": "Procedures vs. Functions\n● Function:\n○\n○\n○\nno side effect\nreturn a value\nfunction call: expression\n● Procedure:\n○\n○\n○\nside effect, executed for it\nno return value\nprocedure call: statement\n5",
+    "quiz": [
+     "원문 정의에서 프로시저 호출은?",
+     [
+      "문장(statement)",
+      "식(expression)",
+      "선언(declaration)"
+     ],
+     "원문 5쪽: procedure call: statement."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "함수 호출입니다.",
+     "호출은 선언이 아닙니다."
+    ]
+   },
+   {
+    "page": 6,
+    "title": "언어별 프로시저와 함수",
+    "explanation": "언어마다 프로시저와 함수를 다루는 방식이 다릅니다. C/C++는 모든 프로시저가 암묵적으로 함수이고, Ada·FORTRAN은 다른 키워드를 쓰며, 함수형 언어는 함수만 허용합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "C/C++: 모든 프로시저는 암묵적으로 함수다. 값을 돌려주지 않는 것은 void로 선언한다.",
+      "Ada, FORTRAN: 프로시저와 함수에 서로 다른 키워드를 쓴다(procedure / function).",
+      "함수형 언어: 함수만 허용한다 — 모든 프로시저가 반환값을 가져야 한다."
+     ],
+     "analogy": "같은 \"일하는 사람\"을 C는 모두 \"직원(함수)\"이라 부르고 결과 보고가 없는 사람에게 \"void\"라는 표시만 달아 줍니다. Ada는 아예 \"직원\"과 \"계산원\"을 다른 직함으로 부릅니다.",
+     "examples": [
+      {
+       "title": "같은 swap을 세 언어로",
+       "code": "/* C: 프로시저도 함수 형태, 반환 없음은 void */\nvoid swap(int *x, int *y) { ... }\n\n-- Ada: procedure 키워드\nprocedure swap (x, y: in out integer) is ...\n\n; Scheme(함수형): 모든 것이 값을 돌려주는 함수\n(define (swap-pair p) (cons (cdr p) (car p)))",
+       "lang": "",
+       "out": "",
+       "note": "함수형 언어에서는 두 값을 \"바꿔치기\"하는 대신 바뀐 새 값을 돌려줍니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "언어가 procedure/function 키워드를 따로 쓰는지 본다(Ada, FORTRAN).",
+      "C/C++이면 반환 타입이 void인지로 프로시저 역할을 알아본다.",
+      "함수형 언어면 모든 것이 값을 돌려준다."
+     ],
+     "trap": [
+      "C의 void 함수도 문법상 \"함수\"입니다. 원문 표현: all procedures are implicitly functions."
+     ],
+     "recap": "C/C++: 모두 함수, 반환 없으면 void. Ada·FORTRAN: procedure / function 키워드 구분. 함수형 언어: 함수만(모두 반환값).",
+     "source": "PDF 6쪽"
+    },
+    "quizzes": [
+     [
+      "C/C++에서 값을 돌려주지 않는 프로시저는 어떻게 선언하는가?",
+      [
+       "반환 타입을 void로 선언한다",
+       "procedure 키워드를 쓴다",
+       "선언할 수 없다"
+      ],
+      "원문 6쪽: Those that do not return values are declared void."
+     ],
+     [
+      "프로시저와 함수에 서로 다른 키워드를 쓰는 언어 쌍은?",
+      [
+       "Ada와 FORTRAN",
+       "C와 C++",
+       "Scheme과 Haskell"
+      ],
+      "원문 6쪽.",
+      [
+       "원문 그대로입니다.",
+       "모두 함수로 다룹니다.",
+       "함수형 언어는 함수만 허용합니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-06.jpg",
+    "text": "Procedures and Functions in Languages\n● C/C++: all procedures are implicitly functions\n○\nThose that do not return values are declared void\n● Ada, FORTRAN:\n○\nDifferent keywords are used for procedures and functions\n● Functional languages allow only functions\n○\nAll procedures must have return values\n6",
+    "quiz": [
+     "C/C++에서 값을 돌려주지 않는 프로시저는 어떻게 선언하는가?",
+     [
+      "반환 타입을 void로 선언한다",
+      "procedure 키워드를 쓴다",
+      "선언할 수 없다"
+     ],
+     "원문 6쪽: Those that do not return values are declared void."
+    ]
+   },
+   {
+    "page": 7,
+    "title": "Ada의 procedure와 function",
+    "explanation": "Ada는 procedure와 function을 키워드로 구분합니다. 원문의 swap은 매개변수를 in out으로 선언해 입력과 출력에 모두 쓰고, 프로시저 안에서 바꾸면 밖에서도 바뀝니다. max는 function으로 값을 return합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "procedure swap (x, y: in out integer) is … end swap; — in out 매개변수: 입력·출력 모두로 사용, 안에서 바꾸면 함수 밖에도 반영된다.",
+      "swap 안의 if (x = y) then return; end if; — 프로시저도 return으로 일찍 끝날 수 있다(값 없이).",
+      "function max (x, y: integer) return integer is … — 반환 타입을 return integer로 적는다.",
+      "max 본문은 return x; / return y;로 값을 돌려준다."
+     ],
+     "analogy": "in out 매개변수는 \"빌려 간 물건을 손봐서 돌려주는\" 방식입니다. 프로시저가 고친 결과가 원래 주인에게 돌아갑니다.",
+     "examples": [
+      {
+       "title": "원문 7쪽 Ada 코드",
+       "code": "-- Ada procedure\nprocedure swap ( x,y: in out integer) is\n  t: integer;\nbegin\n  if (x = y) then return;\n  end if;\n  t := x;\n  x := y;\n  y := t;\nend swap;\n\n-- Ada function\nfunction max ( x,y: integer ) return integer is\nbegin\n  if (x > y) then return x;\n  else return y;\n  end if;\nend max;",
+       "lang": "Ada",
+       "out": "a := 1; b := 2; swap(a, b);  →  a = 2, b = 1\nc := max(3, 7);              →  c = 7",
+       "note": "swap은 in out이라 바꾼 값이 호출자의 a, b에 반영됩니다. in out은 값-결과 전달로 구현됩니다(40쪽).",
+       "error": false,
+       "outLabel": "호출 결과"
+      }
+     ],
+     "steps": [
+      "procedure / function 키워드를 확인한다.",
+      "매개변수 모드(in, out, in out)를 본다.",
+      "in out이면 프로시저 안의 변경이 호출자에게 반영된다.",
+      "function은 return 타입과 return 문으로 값을 돌려준다."
+     ],
+     "trap": [
+      "Ada의 procedure 안 return은 값을 돌려주지 않고 실행만 끝냅니다. 값을 돌려주는 return은 function에서만 씁니다."
+     ],
+     "recap": "Ada: procedure(in out 매개변수로 입출력, 변경이 밖에도 반영) / function(return 타입 명시, return 값).",
+     "source": "PDF 7쪽"
+    },
+    "quizzes": [
+     [
+      "Ada swap의 매개변수 모드 in out의 의미로 원문이 적은 것은?",
+      [
+       "입력·출력 모두로 쓰이며 안에서 바꾸면 밖에도 반영된다",
+       "입력 전용이라 바꿀 수 없다",
+       "출력 전용이라 처음 값이 없다"
+      ],
+      "원문 7쪽 메모: 입력 출력으로도 사용, 변경하면 함수 외부에도 변경됨."
+     ],
+     [
+      "Ada에서 함수의 반환 타입을 적는 위치는?",
+      [
+       "매개변수 목록 뒤 return integer",
+       "함수 이름 앞",
+       "begin 뒤"
+      ],
+      "function max (x, y: integer) return integer is."
+     ],
+     [
+      "a = 1, b = 2에서 Ada swap(a, b) 후 a, b는?",
+      [
+       "a = 2, b = 1",
+       "a = 1, b = 2",
+       "a = 2, b = 2"
+      ],
+      "in out 매개변수라 교환 결과가 호출자에게 반영됩니다."
+     ]
+    ],
+    "image": "pages/pl11-07.jpg",
+    "text": "Ada\n● Procedure and\nfunction\n입력 출력으로도 사용\n변경 하면 함수 외부에도 변경됨\n7",
+    "quiz": [
+     "Ada swap의 매개변수 모드 in out의 의미로 원문이 적은 것은?",
+     [
+      "입력·출력 모두로 쓰이며 안에서 바꾸면 밖에도 반영된다",
+      "입력 전용이라 바꿀 수 없다",
+      "출력 전용이라 처음 값이 없다"
+     ],
+     "원문 7쪽 메모: 입력 출력으로도 사용, 변경하면 함수 외부에도 변경됨."
+    ]
+   },
+   {
+    "page": 8,
+    "title": "프로시저 예제: 호출자와 피호출자",
+    "explanation": "프로시저를 부르는 쪽이 호출자(caller), 불리는 쪽이 피호출자(callee)입니다. 명세의 x, y는 형식 매개변수, 호출에 쓴 a, b는 실 매개변수(인자)입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void swap(int x, int y) — 명세. { … } — 본문.",
+      "x, y: 형식 매개변수(formal parameters, parameters).",
+      "a, b: 실 매개변수(actual parameters, arguments).",
+      "호출 시 제어가 호출자에서 피호출자로 넘어간다.",
+      "본문 끝에 도달하면 제어가 호출자에게 돌아온다. return으로 일찍 돌아올 수도 있다."
+     ],
+     "analogy": "형식 매개변수는 신청서의 \"이름: ____\" 빈칸이고, 실 매개변수는 실제로 적어 넣은 \"홍길동\"입니다.",
+     "examples": [
+      {
+       "title": "용어 대응",
+       "code": "/* callee (피호출자) */\nvoid swap(int x, int y)   /* x, y: 형식 매개변수 */\n{\n    int t = x;\n    x = y;\n    y = t;\n}\n/* caller (호출자) */\nswap(a, b);               /* a, b: 실 매개변수(인자) */",
+       "lang": "C",
+       "out": "",
+       "note": "C는 값 전달이라 이 swap은 a, b를 바꾸지 못합니다(17·20쪽에서 다룸). 원문 8쪽은 용어와 제어 흐름 설명용입니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출 문장(swap(a, b))을 실행하면 제어가 swap으로 간다.",
+      "a, b의 값이 x, y에 짝지어진다.",
+      "본문을 실행한다.",
+      "본문 끝(또는 return)에서 호출자의 다음 문장으로 돌아온다."
+     ],
+     "trap": [
+      "\"인자(argument)\"는 실 매개변수, \"매개변수(parameter)\"는 형식 매개변수를 뜻하는 것이 보통입니다. 둘을 바꿔 쓰지 마세요."
+     ],
+     "recap": "호출자(caller) ↔ 피호출자(callee). 형식 매개변수 = 정의의 x, y / 실 매개변수(인자) = 호출의 a, b. 호출 시 제어 이동, 본문 끝이나 return에서 복귀.",
+     "source": "PDF 8쪽"
+    },
+    "quizzes": [
+     [
+      "swap(a, b) 호출에서 a, b를 부르는 이름은?",
+      [
+       "실 매개변수(actual parameters, arguments)",
+       "형식 매개변수(formal parameters)",
+       "지역 변수"
+      ],
+      "원문 8쪽: a, b: actual parameters / arguments.",
+      [
+       "원문 그대로입니다.",
+       "정의의 x, y입니다.",
+       "호출자 쪽 값입니다."
+      ]
+     ],
+     [
+      "프로시저 본문 끝에 도달하면 제어는?",
+      [
+       "호출자에게 돌아간다",
+       "프로그램이 끝난다",
+       "본문 처음으로 돌아간다"
+      ],
+      "원문 8쪽: Transferred back to caller when execution reaches the end of body."
+     ]
+    ],
+    "image": "pages/pl11-08.jpg",
+    "text": "Procedure Example\n//callee\nvoid swap(int x, int y) // specification\n{\n// body\nint t = x;\nx, y: formal parameters / parameters\nx = y;\ny = t;\n}\na, b: actual parameters / arguments\n//caller\nswap (a, b);\n• Control transferred from caller to callee, at procedure call\n• Transferred back to caller when execution reaches the end of body\n• Can return early (if any in function)\n8",
+    "quiz": [
+     "swap(a, b) 호출에서 a, b를 부르는 이름은?",
+     [
+      "실 매개변수(actual parameters, arguments)",
+      "형식 매개변수(formal parameters)",
+      "지역 변수"
+     ],
+     "원문 8쪽: a, b: actual parameters / arguments."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "정의의 x, y입니다.",
+     "호출자 쪽 값입니다."
+    ]
+   },
+   {
+    "page": 9,
+    "title": "함수 정의 예제",
+    "explanation": "max 함수는 두 값 중 큰 값을 돌려줍니다. 함수는 호출자에게 값을 돌려주며, 매개변수나 비지역 변수를 바꿀 수도 있고 바꾸지 않을 수도 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "int max(int x, int y) — 명세, { return x > y ? x : y; } — 본문.",
+      "호출: c = max(a, b); — 반환값이 c에 대입된다.",
+      "함수는 매개변수와 비지역 변수를 바꿀 수도, 바꾸지 않을 수도 있다(A function may or may not change its parameters and nonlocal variables).",
+      "즉 실제 언어의 함수는 5쪽의 \"순수한 함수\"와 달리 부수 효과를 가질 수 있다."
+     ],
+     "analogy": "자판기(함수)는 음료(반환값)를 주는 것이 목적이지만, 동전 통의 잔액(비지역 변수)을 바꾸는 부수 효과도 있을 수 있습니다.",
+     "examples": [
+      {
+       "title": "부수 효과가 있는 함수",
+       "code": "int count = 0;\nint max(int x, int y) {\n    count++;               /* 비지역 변수 변경(부수 효과) */\n    return x > y ? x : y;\n}\nint c = max(3, 7);         /* c = 7, count = 1 */",
+       "lang": "C",
+       "out": "c = 7, count = 1",
+       "note": "값을 돌려주면서 전역 변수도 바꿉니다. 원문의 \"may or may not change … nonlocal variables\"의 예입니다. (보충 예제)",
+       "error": false,
+       "outLabel": "결과"
+      }
+     ],
+     "steps": [
+      "함수 호출 식을 평가한다.",
+      "본문을 실행해 return 값을 얻는다.",
+      "그 값이 호출 식의 값이 된다(c에 대입).",
+      "본문이 비지역 변수나 매개변수를 바꿨는지 따로 확인한다."
+     ],
+     "trap": [
+      "x > y ? x : y는 PL 10 16쪽의 if식(조건 연산자)입니다."
+     ],
+     "recap": "함수는 값을 돌려준다(c = max(a, b)). 실제 언어의 함수는 매개변수·비지역 변수를 바꿀 수도 있다.",
+     "source": "PDF 9쪽"
+    },
+    "quizzes": [
+     [
+      "원문 9쪽에 따르면 함수는 매개변수와 비지역 변수를?",
+      [
+       "바꿀 수도 있고 바꾸지 않을 수도 있다",
+       "절대 바꿀 수 없다",
+       "반드시 바꿔야 한다"
+      ],
+      "원문 9쪽: A function may or may not change its parameters and nonlocal variables."
+     ],
+     [
+      "max(3, 7)의 반환값은?",
+      [
+       "7",
+       "3",
+       "10"
+      ],
+      "x > y ? x : y → 3 > 7은 거짓 → y = 7."
+     ]
+    ],
+    "image": "pages/pl11-09.jpg",
+    "text": "Function Definition Example\n//callee\nint max (int x, int y)\n{\nreturn x > y ? x: y;\n}\n// specification\n//body\n//caller\nc = max (a, b);\nA function may or may not change its parameters and nonlocal variables\n9",
+    "quiz": [
+     "원문 9쪽에 따르면 함수는 매개변수와 비지역 변수를?",
+     [
+      "바꿀 수도 있고 바꾸지 않을 수도 있다",
+      "절대 바꿀 수 없다",
+      "반드시 바꿔야 한다"
+     ],
+     "원문 9쪽: A function may or may not change its parameters and nonlocal variables."
+    ]
+   },
+   {
+    "page": 10,
+    "title": "실 매개변수와 형식 매개변수의 대응",
+    "explanation": "호출할 때 실 매개변수를 형식 매개변수에 짝짓는 것을 매개변수 바인딩이라 합니다. 위치로 짝짓는 위치 매개변수와, 이름을 적어 짝짓는 키워드 매개변수가 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "위치 매개변수(positional): 위치로 바인딩 — 첫 번째 실 매개변수는 첫 번째 형식 매개변수에, 그다음도 차례로.",
+      "위치 방식은 매개변수 목록이 비교적 짧을 때 효과적이다.",
+      "키워드 매개변수(keyword): 호출할 때 실 매개변수와 함께 형식 매개변수의 이름을 적는다.",
+      "키워드 매개변수는 실 매개변수 목록에서 아무 순서로 나와도 된다.",
+      "목록에 키워드 매개변수가 한 번 나오면 그 뒤의 모든 매개변수는 키워드여야 한다."
+     ],
+     "analogy": "위치 방식은 \"줄 선 순서대로 자리에 앉기\", 키워드 방식은 \"이름표를 보고 자기 자리 찾아 앉기\"입니다. 한 사람이 이름표로 앉기 시작하면 뒷사람들도 이름표를 따라야 혼란이 없습니다.",
+     "examples": [
+      {
+       "title": "Python으로 보는 두 방식",
+       "code": "def area(width, height):\n    return width * height\n\nprint(area(3, 5))                    # 위치: width=3, height=5\nprint(area(height=5, width=3))       # 키워드: 순서 무관\nprint(area(3, height=5))             # 위치 뒤 키워드: OK\n# area(width=3, 5)                   # SyntaxError: 키워드 뒤 위치 불가",
+       "lang": "Python",
+       "out": "15\n15\n15",
+       "note": "키워드 다음에 위치 인자를 쓰면 SyntaxError(positional argument follows keyword argument)입니다. (보충 예제, Python 3로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "인자 목록을 왼쪽부터 읽는다.",
+      "키워드가 없는 인자는 위치 순서대로 형식 매개변수에 짝짓는다.",
+      "키워드가 있는 인자는 이름이 같은 형식 매개변수에 짝짓는다.",
+      "키워드 인자가 나온 뒤에 위치 인자가 오면 오류다."
+     ],
+     "trap": [
+      "\"키워드 매개변수는 순서가 자유\"라는 말은 키워드 인자들끼리의 이야기입니다. 위치 인자는 여전히 키워드 인자보다 앞에 와야 합니다."
+     ],
+     "recap": "매개변수 바인딩: 위치(순서대로, 목록이 짧을 때 효과적) / 키워드(이름 지정, 순서 자유). 키워드가 한 번 나오면 그 뒤는 모두 키워드.",
+     "source": "PDF 10쪽"
+    },
+    "quizzes": [
+     [
+      "키워드 매개변수에 대한 설명으로 옳지 않은 것은?",
+      [
+       "키워드 매개변수 뒤에 위치 매개변수를 쓸 수 있다",
+       "형식 매개변수의 이름을 함께 적는다",
+       "실 매개변수 목록에서 순서가 자유롭다"
+      ],
+      "원문 10쪽: After a keyword parameter appears in the list, all remaining parameters must be keyworded.",
+      [
+       "그 뒤는 모두 키워드여야 합니다.",
+       "원문 그대로입니다.",
+       "원문 그대로입니다."
+      ]
+     ],
+     [
+      "위치 매개변수 방식이 효과적인 경우는?",
+      [
+       "매개변수 목록이 비교적 짧을 때",
+       "매개변수가 매우 많을 때",
+       "기본값이 많을 때"
+      ],
+      "원문 10쪽: Effective as long as the parameter lists are relatively short."
+     ],
+     [
+      "Python area(height=5, width=3)의 값은? (area = width * height)",
+      [
+       "15",
+       "오류",
+       "8"
+      ],
+      "키워드로 짝지어 width = 3, height = 5."
+     ]
+    ],
+    "image": "pages/pl11-10.jpg",
+    "text": "Actual/Formal Parameter Correspondence\n(Parameter Binding)\n● Positional parameter\nBinding is done by position\n■ the first actual parameter is bound to the first formal\nparameter and so forth.\n○ Effective as long as the parameter lists are relatively short.\n● Keyword parameter\n○ The name of the formal parameter is specified with the actual\nparameter in a call\n○ Appear in any order in the actual parameter list\n○ After a keyword parameter appears in the list, all remaining\nparameters must be keyworded\n○\n10",
+    "quiz": [
+     "키워드 매개변수에 대한 설명으로 옳지 않은 것은?",
+     [
+      "키워드 매개변수 뒤에 위치 매개변수를 쓸 수 있다",
+      "형식 매개변수의 이름을 함께 적는다",
+      "실 매개변수 목록에서 순서가 자유롭다"
+     ],
+     "원문 10쪽: After a keyword parameter appears in the list, all remaining parameters must be keyworded."
+    ],
+    "quizReasons": [
+     "그 뒤는 모두 키워드여야 합니다.",
+     "원문 그대로입니다.",
+     "원문 그대로입니다."
+    ]
+   },
+   {
+    "page": 11,
+    "title": "Ada의 위치·키워드 호출",
+    "explanation": "Ada 프로시저 TEST(A, B, C)를 다섯 가지 방식으로 호출하는 예입니다. 순수 위치, 순수 키워드(순서대로·순서 무관), 섞은 호출은 되지만, 키워드 다음에 위치 인자를 쓰면 컴파일 오류입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "TEST(0.1, 100.0, 50); — 순수 위치 호출.",
+      "TEST(A=>0.1, B=>100.0, C=>50); — 순수 키워드 호출(순서대로).",
+      "TEST(B=>100.0, C=>50, A=>0.1); — 순수 키워드 호출(순서 무관).",
+      "TEST(0.1, 100.0, C=>50); — 섞은 호출(위치 뒤 키워드): 가능.",
+      "TEST(0.1, B=>100.0, 50); — 컴파일 오류: 키워드 B 뒤에 위치 인자 50. C=>50으로 써야 한다."
+     ],
+     "analogy": "이름표(=>)를 단 사람 뒤에는 모두 이름표를 달아야 한다는 규칙입니다. 마지막 예는 이름표 없는 50이 뒤에 서 있어서 거부됩니다.",
+     "examples": [
+      {
+       "title": "다섯 호출의 결과",
+       "code": "Procedure TEST(A, B: real; C: integer);\n\nTEST(0.1, 100.0, 50);             -- OK  A=0.1, B=100.0, C=50\nTEST(A=>0.1, B=>100.0, C=>50);    -- OK  같은 결과\nTEST(B=>100.0, C=>50, A=>0.1);    -- OK  같은 결과\nTEST(0.1, 100.0, C=>50);          -- OK  같은 결과\nTEST(0.1, B=>100.0, 50);          -- 컴파일 오류 (50 → C=>50)",
+       "lang": "Ada",
+       "out": "",
+       "note": "앞의 네 호출은 모두 A = 0.1, B = 100.0, C = 50으로 같습니다. 원문 선언의 쉼표(B: real, C: integer)는 실제 Ada 문법에서는 세미콜론(;)이고, real은 보통 Float입니다(개념 표기).",
+       "error": false
+      }
+     ],
+     "steps": [
+      "인자를 왼쪽부터 확인한다.",
+      "=>가 없으면 위치로 짝짓는다.",
+      "=>가 있으면 그 이름의 매개변수에 짝짓는다.",
+      "=>가 한 번 나온 뒤에 =>가 없는 인자가 나오면 컴파일 오류다."
+     ],
+     "trap": [
+      "원문 주석의 // 는 C 스타일입니다. Ada의 주석은 -- 입니다."
+     ],
+     "recap": "Ada: 순수 위치, 순수 키워드(순서 자유), 위치 뒤 키워드는 OK. 키워드 뒤 위치(TEST(0.1, B=>100.0, 50))는 컴파일 오류.",
+     "source": "PDF 11쪽"
+    },
+    "quizzes": [
+     [
+      "다음 중 컴파일 오류가 나는 Ada 호출은?",
+      [
+       "TEST(0.1, B=>100.0, 50);",
+       "TEST(0.1, 100.0, C=>50);",
+       "TEST(B=>100.0, C=>50, A=>0.1);"
+      ],
+      "키워드 B=>100.0 뒤에 위치 인자 50이 왔습니다(원문 11쪽).",
+      [
+       "원문의 오류 예입니다.",
+       "위치 뒤 키워드라 가능합니다.",
+       "순수 키워드 호출이라 순서가 자유입니다."
+      ]
+     ],
+     [
+      "TEST(B=>100.0, C=>50, A=>0.1);에서 A의 값은?",
+      [
+       "0.1",
+       "100.0",
+       "50"
+      ],
+      "키워드로 짝지으므로 순서와 상관없이 A => 0.1."
+     ]
+    ],
+    "image": "pages/pl11-11.jpg",
+    "text": "Actual/Formal Parameter Correspondence\n(Parameter Binding)\n•\nAda example\nProcedure TEST(A, B: real, C: integer);\nTEST(0.1, 100.0, 50); // pure positional call\nTEST(A=>0.1, B=>100.0, C=>50);//pure keyword call- ordered\nTEST(B=>100.0, C=>50, A=>0.1);// pure keyword –unordered\nTEST(0.1, 100.0,\nC=>50); // mixed call\nTEST(0.1, B=>100.0, 50); // Compile error in 50, C=>50\n11",
+    "quiz": [
+     "다음 중 컴파일 오류가 나는 Ada 호출은?",
+     [
+      "TEST(0.1, B=>100.0, 50);",
+      "TEST(0.1, 100.0, C=>50);",
+      "TEST(B=>100.0, C=>50, A=>0.1);"
+     ],
+     "키워드 B=>100.0 뒤에 위치 인자 50이 왔습니다(원문 11쪽)."
+    ],
+    "quizReasons": [
+     "원문의 오류 예입니다.",
+     "위치 뒤 키워드라 가능합니다.",
+     "순수 키워드 호출이라 순서가 자유입니다."
+    ]
+   },
+   {
+    "page": 12,
+    "title": "Python 키워드 매개변수와 기본값",
+    "explanation": "Python에서는 기본값이 있는 매개변수 뒤에 기본값이 없는 매개변수를 둘 수 없습니다. Python 3의 * 표기를 쓰면 * 뒤의 매개변수는 키워드 전용이 되어 이 문제를 풀 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "원문 규칙: 중간 인자를 생략(기본값 사용)했다면 그 뒤의 인자는 반드시 키워드로 써야 한다.",
+      "def compute_pay(income, exemptions = 1, tax_rate): → SyntaxError(기본값 없는 매개변수가 기본값 있는 매개변수 뒤에 옴).",
+      "해결(Python 3): def compute_pay(income, *, exemptions = 1, tax_rate): — * 뒤는 키워드 전용 매개변수.",
+      "income은 위치로, tax_rate는 키워드로: pay = compute_pay(20000.0, tax_rate = 0.15)"
+     ],
+     "analogy": "* 는 \"여기서부터는 이름표 필수\" 표지판입니다. 표지판 뒤에서는 이름표로 자리를 찾으니, 기본값 있는 자리와 없는 자리가 섞여 있어도 헷갈리지 않습니다.",
+     "examples": [
+      {
+       "title": "원문 12쪽 코드 실행",
+       "code": "def compute_pay(income, *, exemptions = 1, tax_rate):\n    return income * tax_rate * exemptions\n\nprint(compute_pay(20000.0, tax_rate = 0.15))\ncompute_pay(20000.0, 1, 0.15)",
+       "lang": "Python",
+       "out": "3000.0\nTypeError: compute_pay() takes 1 positional argument but 3 were given",
+       "note": "* 뒤의 exemptions, tax_rate는 키워드로만 줄 수 있어 위치로 넘기면 TypeError입니다. 본문 return 식은 실행을 위해 보충했습니다. (Python 3.12로 실행 확인)",
+       "error": false
+      },
+      {
+       "title": "* 없이 쓰면",
+       "code": "def compute_pay(income, exemptions = 1, tax_rate):\n    pass",
+       "lang": "Python",
+       "out": "SyntaxError: parameter without a default follows parameter with a default",
+       "note": "원문의 오류 메시지 \"non-default argument follows default argument\"는 예전 Python 버전의 표현이고, Python 3.12는 위처럼 표시합니다. 뜻은 같습니다.",
+       "error": true
+      }
+     ],
+     "steps": [
+      "매개변수 목록에서 기본값이 있는 것과 없는 것의 순서를 본다.",
+      "기본값 있는 매개변수 뒤에 없는 것이 오면(일반 매개변수라면) SyntaxError.",
+      "* 를 넣으면 그 뒤는 키워드 전용이 되어 순서 제약이 풀린다.",
+      "호출할 때 * 뒤의 매개변수는 반드시 이름=값으로 준다."
+     ],
+     "trap": [
+      "* 뒤 매개변수를 위치로 넘기면 TypeError입니다. \"키워드를 써도 되는\" 것이 아니라 \"키워드만 된다\"입니다."
+     ],
+     "recap": "Python: 기본값 있는 매개변수 뒤에 기본값 없는 것을 두면 SyntaxError. 해결: * 뒤는 키워드 전용 → compute_pay(20000.0, tax_rate = 0.15).",
+     "source": "PDF 12쪽"
+    },
+    "quizzes": [
+     [
+      "def compute_pay(income, *, exemptions = 1, tax_rate):에서 tax_rate를 넘기는 올바른 방법은?",
+      [
+       "tax_rate = 0.15처럼 키워드로",
+       "세 번째 위치 인자로",
+       "넘길 수 없다"
+      ],
+      "* 뒤는 키워드 전용 매개변수입니다(원문 12쪽).",
+      [
+       "원문의 호출 방식입니다.",
+       "위치로 넘기면 TypeError입니다.",
+       "키워드로 넘길 수 있습니다."
+      ]
+     ],
+     [
+      "def compute_pay(income, exemptions = 1, tax_rate):를 정의하면?",
+      [
+       "SyntaxError",
+       "정상 정의",
+       "실행할 때만 오류"
+      ],
+      "기본값 없는 매개변수(tax_rate)가 기본값 있는 매개변수 뒤에 있습니다."
+     ],
+     [
+      "compute_pay(20000.0, tax_rate = 0.15)에서 exemptions의 값은?",
+      [
+       "1",
+       "0.15",
+       "20000.0"
+      ],
+      "생략했으므로 기본값 1."
+     ]
+    ],
+    "image": "pages/pl11-12.jpg",
+    "text": "Keyword Parameter Examples\n● Python example with default value\nall actual parameters must be keyworded after an absent actual\nparameter (중간 인자를 생략(Default 사용)했을 때, 그 뒤에 오는\n인자들은 반드시 Keyword 사용)\ndef compute_pay(income, exemptions = 1, tax_rate)\n#syntaxError: non-default arguments follows default\nargument\npay = compute_pay(20000.0, tax_rate = 0.15)\n○\n● Solution in Python 3 Advanced: * 뒤는 keyword parameters\ndef compute_pay(income, *, exemptions = 1, tax_rate):\n# income: position, tax_rate: keyword\npay = compute_pay(20000.0, tax_rate = 0.15)\n12",
+    "quiz": [
+     "def compute_pay(income, *, exemptions = 1, tax_rate):에서 tax_rate를 넘기는 올바른 방법은?",
+     [
+      "tax_rate = 0.15처럼 키워드로",
+      "세 번째 위치 인자로",
+      "넘길 수 없다"
+     ],
+     "* 뒤는 키워드 전용 매개변수입니다(원문 12쪽)."
+    ],
+    "quizReasons": [
+     "원문의 호출 방식입니다.",
+     "위치로 넘기면 TypeError입니다.",
+     "키워드로 넘길 수 있습니다."
+    ]
+   },
+   {
+    "page": 13,
+    "title": "C++ 기본값 매개변수",
+    "explanation": "C++에서 기본값이 있는 매개변수는 목록의 마지막에 있어야 합니다. C++에는 키워드 인자가 없으므로, 생략할 수 있는 것은 뒤쪽 인자뿐입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "C++: 기본값 매개변수는 마지막에 와야 한다(should be last).",
+      "float compute_pay(float income, float tax_rate, int exemptions = 1);",
+      "pay = compute_pay(20000.0, 0.15); — exemptions는 기본값 1.",
+      "C++에는 키워드 인자가 없어서 중간 인자만 생략할 수 없다."
+     ],
+     "analogy": "줄 맨 끝 사람만 \"결석 시 기본 대체자\"를 둘 수 있는 규칙입니다. 이름표(키워드)가 없으니 중간 사람이 빠지면 뒷사람이 한 칸씩 밀려 엉뚱한 자리에 앉게 됩니다.",
+     "examples": [
+      {
+       "title": "기본값 위치 오류",
+       "code": "float compute_pay(float income, float tax_rate, int exemptions = 1);   // OK\nfloat compute_pay2(float income, int exemptions = 1, float tax_rate);  // 오류",
+       "lang": "C++",
+       "out": "error: default argument missing for parameter 3 of 'float compute_pay2(float, int, float)' ",
+       "note": "기본값이 있는 매개변수 뒤의 모든 매개변수도 기본값이 있어야 합니다. (보충 예제, g++ 오류 메시지)",
+       "error": true
+      }
+     ],
+     "steps": [
+      "기본값이 있는 매개변수를 찾는다.",
+      "그 뒤에 기본값 없는 매개변수가 있으면 오류.",
+      "호출할 때는 뒤에서부터만 인자를 생략할 수 있다."
+     ],
+     "trap": [
+      "C++는 Python처럼 tax_rate = 0.15 같은 키워드 인자 문법이 없습니다."
+     ],
+     "recap": "C++: 기본값 매개변수는 마지막에. compute_pay(20000.0, 0.15) → exemptions = 1. 키워드 인자가 없어 뒤쪽만 생략 가능.",
+     "source": "PDF 13쪽"
+    },
+    "quizzes": [
+     [
+      "C++에서 기본값이 있는 매개변수의 위치 규칙은?",
+      [
+       "매개변수 목록의 마지막(뒤쪽)에 있어야 한다",
+       "첫 번째에 있어야 한다",
+       "아무 곳이나 된다"
+      ],
+      "원문 13쪽: C++ with default value: should be last."
+     ],
+     [
+      "compute_pay(20000.0, 0.15) 호출에서 exemptions의 값은?",
+      [
+       "1",
+       "0.15",
+       "0"
+      ],
+      "생략된 마지막 매개변수는 기본값 1."
+     ]
+    ],
+    "image": "pages/pl11-13.jpg",
+    "text": "Keyword Parameter Examples\n● C++ with default value: should be last\nfloat compute_pay(float income, float tax_rate, int\nexemptions = 1);\npay = compute_pay(20000.0, 0.15);\n13",
+    "quiz": [
+     "C++에서 기본값이 있는 매개변수의 위치 규칙은?",
+     [
+      "매개변수 목록의 마지막(뒤쪽)에 있어야 한다",
+      "첫 번째에 있어야 한다",
+      "아무 곳이나 된다"
+     ],
+     "원문 13쪽: C++ with default value: should be last."
+    ]
+   },
+   {
+    "page": 14,
+    "title": "선언과 정의",
+    "explanation": "선언(declaration)은 본문 없이 명세(인터페이스)만 적은 것으로, 타입을 알려 주는 데 쓰입니다. 정의(definition)는 명세와 본문을 모두 적은 것입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "선언 = 본문 없는 명세. 타입을 정하는 데 쓰인다: int f(int y);",
+      "정의 = 명세 + 본문: int f(int y) { int x; x = y + 1; return x; }",
+      "선언 덕분에 정의가 뒤에 있거나 다른 파일에 있어도 먼저 호출할 수 있다(컴파일러가 타입을 안다)."
+     ],
+     "analogy": "선언은 \"다음 주에 ○○ 강의가 열립니다(제목·시간)\"라는 공지, 정의는 실제 강의 내용입니다. 공지만 있어도 수강 신청(호출)은 할 수 있습니다.",
+     "examples": [
+      {
+       "title": "선언으로 먼저 호출하기",
+       "code": "#include <stdio.h>\nint f(int y);                 /* 선언 */\nint main(void) {\n    printf(\"%d\\n\", f(4));     /* 정의보다 앞에서 호출 가능 */\n    return 0;\n}\nint f(int y) {                /* 정의 */\n    int x;\n    x = y + 1;\n    return x;\n}",
+       "lang": "C",
+       "out": "5",
+       "note": "선언 덕분에 컴파일러는 f가 int를 받아 int를 돌려준다는 것을 알고 호출을 검사합니다. (원문 14쪽 코드 보충, gcc로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "본문({ })이 있는지 본다.",
+      "없으면 선언(명세만), 있으면 정의(명세 + 본문).",
+      "선언은 타입 정보를 미리 알려 주는 역할이다."
+     ],
+     "trap": [
+      "선언은 여러 번 할 수 있지만 정의는 한 번만 해야 합니다(보충 설명)."
+     ],
+     "recap": "선언 = 명세만(타입 확립), 정의 = 명세 + 본문.",
+     "source": "PDF 14쪽"
+    },
+    "quizzes": [
+     [
+      "int f(int y);는?",
+      [
+       "선언(declaration)",
+       "정의(definition)",
+       "호출(call)"
+      ],
+      "본문이 없는 명세입니다(원문 14쪽).",
+      [
+       "원문 그대로입니다.",
+       "정의에는 본문이 있습니다.",
+       "호출은 f(3)처럼 씁니다."
+      ]
+     ],
+     [
+      "원문에 따르면 선언의 용도는?",
+      [
+       "타입을 정하는(알리는) 데 쓰인다",
+       "메모리를 해제하는 데 쓰인다",
+       "반복문을 만드는 데 쓰인다"
+      ],
+      "원문 14쪽: Used to establish types."
+     ]
+    ],
+    "image": "pages/pl11-14.jpg",
+    "text": "Declaration vs. Definition\n● Declaration: Specification (interface) without body\n○\nUsed to establish types\n● Definition: Specification + Body\nint f(int y);\n//declaration\nint f(int y){\n//definition\nint x;\nx=y+1;\nreturn x;\n}\n14",
+    "quiz": [
+     "int f(int y);는?",
+     [
+      "선언(declaration)",
+      "정의(definition)",
+      "호출(call)"
+     ],
+     "본문이 없는 명세입니다(원문 14쪽)."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "정의에는 본문이 있습니다.",
+     "호출은 f(3)처럼 씁니다."
+    ]
+   },
+   {
+    "page": 15,
+    "title": "구분 · 매개변수 전달 방식",
+    "explanation": "두 번째 단원 \"Parameter Passing Mechanism\"의 구분 쪽입니다. 같은 swap(i, j)가 전달 방식에 따라 다른 결과를 내는 것을 네 가지 방식(값, 참조, 값-결과, 이름)으로 비교합니다. 시험에서 코드 결과를 묻기 좋은 단원입니다.",
+    "kind": "structure",
+    "role": "구분 쪽",
+    "image": "pages/pl11-15.jpg",
+    "text": "Parameter Passing Mechanism\n15",
+    "quiz": null
+   },
+   {
+    "page": 16,
+    "title": "프로시저·함수 호출과 매개변수 전달의 질문",
+    "explanation": "호출자의 f(a)에서 a는 실 매개변수(인자), 피호출자 int f(int a)의 a는 형식 매개변수입니다. 매개변수 전달 방식은 세 가지 질문에 대한 답입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "실 매개변수(actual parameter, argument, 실인자): 호출에 쓴 값·식.",
+      "형식 매개변수(formal parameter, parameter): 정의에 쓴 이름.",
+      "질문 ① 매개변수를 언제, 어떻게 평가하는가? — 적용 순서 f(a+b)(먼저 계산) vs 정상 순서(필요할 때).",
+      "질문 ② 실 매개변수의 값이 형식 매개변수에 어떻게 전달되는가?",
+      "질문 ③ 형식 매개변수의 값이 실 매개변수에 어떻게 되돌려지는가?"
+     ],
+     "analogy": "물건을 빌려줄 때 \"복사본을 줄까(값), 원본을 줄까(참조), 복사본을 줬다가 끝나면 덮어쓸까(값-결과), 필요할 때마다 가지러 오라고 할까(이름)\"를 정하는 것과 같습니다.",
+     "examples": [
+      {
+       "title": "세 질문으로 네 방식 미리 보기",
+       "code": "               언제 평가?        들어갈 때         나올 때\n값 전달          호출 전           값 복사           없음\n참조 전달        호출 전(주소)     주소 전달(별칭)    (이미 같은 곳)\n값-결과 전달     호출 전           값 복사           값 복사해 돌려줌\n이름 전달        쓸 때마다          식 그대로          (식이 직접 바뀜)",
+       "lang": "",
+       "out": "",
+       "note": "다음 쪽들에서 하나씩 자세히 봅니다. (보충 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "인자식을 언제 평가하는지 본다.",
+      "들어갈 때 값이 복사되는지, 주소가 넘어가는지 본다.",
+      "끝날 때 형식 매개변수의 값이 실 매개변수에 반영되는지 본다."
+     ],
+     "trap": [
+      "PL 10에서 배운 적용 순서·정상 순서가 여기서 매개변수 전달 방식(값 전달·이름 전달)으로 다시 나옵니다."
+     ],
+     "recap": "매개변수 전달 방식 = ① 인자를 언제·어떻게 평가 ② 실 → 형식 전달 방법 ③ 형식 → 실 되돌림 방법.",
+     "source": "PDF 16쪽"
+    },
+    "quizzes": [
+     [
+      "f(a) 호출의 a와 int f(int a)의 a를 차례로 부르면?",
+      [
+       "실 매개변수, 형식 매개변수",
+       "형식 매개변수, 실 매개변수",
+       "둘 다 지역 변수"
+      ],
+      "원문 16쪽: actual parameter(실 매개변수) / formal parameter(형식 매개변수)."
+     ],
+     [
+      "원문이 든 매개변수 전달 방식의 질문이 아닌 것은?",
+      [
+       "매개변수 이름을 몇 글자로 할 것인가",
+       "매개변수를 언제, 어떻게 평가하는가",
+       "형식 매개변수 값이 실 매개변수에 어떻게 돌아가는가"
+      ],
+      "원문 16쪽의 세 질문은 평가 시점·방법, 실 → 형식 전달, 형식 → 실 되돌림입니다."
+     ]
+    ],
+    "image": "pages/pl11-16.jpg",
+    "text": "Procedure/Function Call\n● Caller:\nCallee:\n…\nint f(int a){\nf(a);\n… ;\n…\n… a …;formal parameter / parameter\n형식 매개변수\n…;\nactual parameter / argument\nreturn a;\n실 매개변수\n}\nParameter passing mechanisms:\n• When and how to evaluate parameters\n• applicative order f(a+b) vs. normal order\n• How actual parameter values are passed to formal parameters\n• How formal parameter values are passed back to actual parameters\n16",
+    "quiz": [
+     "f(a) 호출의 a와 int f(int a)의 a를 차례로 부르면?",
+     [
+      "실 매개변수, 형식 매개변수",
+      "형식 매개변수, 실 매개변수",
+      "둘 다 지역 변수"
+     ],
+     "원문 16쪽: actual parameter(실 매개변수) / formal parameter(형식 매개변수)."
+    ]
+   },
+   {
+    "page": 17,
+    "title": "예제: swap의 결과는?",
+    "explanation": "swap(i, j) 후 i, j의 값은 \"매개변수 전달 방식에 따라 다르다(It depends…)\". 이 한 예제를 네 방식으로 차례로 풀어 봅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void swap(int a, int b) { int temp; temp = a; a = b; b = temp; }",
+      "main에서 i = 1, j = 2로 swap(i, j) 호출 후 출력.",
+      "값 전달: i = 1, j = 2 (안 바뀜) — 20쪽.",
+      "참조 전달: i = 2, j = 1 (바뀜) — 27쪽.",
+      "값-결과 전달: i = 2, j = 1 — 34쪽. 이름 전달: i = 2, j = 1 — 38쪽."
+     ],
+     "analogy": "같은 \"바꿔 줘\" 부탁이라도, 복사본을 건네면(값 전달) 원본은 그대로고, 원본을 건네면(참조 전달) 원본이 바뀝니다.",
+     "examples": [
+      {
+       "title": "같은 코드, 방식별 결과",
+       "code": "void swap(int a, int b) {\n    int temp;\n    temp = a;\n    a = b;\n    b = temp;\n}\nmain() {\n    int i = 1, j = 2;\n    swap(i, j);\n    printf(\"i=%d, j=%d\\n\", i, j);\n}",
+       "lang": "C-like",
+       "out": "값 전달:      i=1, j=2\n참조 전달:    i=2, j=1\n값-결과 전달: i=2, j=1\n이름 전달:    i=2, j=1",
+       "note": "실제 C는 값 전달이라 i=1, j=2를 출력합니다(gcc로 확인). 나머지는 같은 코드를 각 방식으로 해석했을 때입니다.",
+       "error": false,
+       "outLabel": "방식별 출력"
+      }
+     ],
+     "steps": [
+      "전달 방식을 확인한다.",
+      "그 방식대로 a, b가 i, j와 어떤 관계인지(복사본 / 별칭 / 식) 정한다.",
+      "본문을 실행한다.",
+      "끝난 뒤 i, j에 무엇이 반영되는지 본다."
+     ],
+     "trap": [
+      "\"C에서 swap(i, j)가 안 되는 것은 버그\"가 아니라 C가 값 전달이기 때문입니다."
+     ],
+     "recap": "swap(i, j) 결과는 전달 방식에 따라 다르다: 값 전달 1, 2 / 참조·값-결과·이름 전달 2, 1.",
+     "source": "PDF 17쪽"
+    },
+    "quizzes": [
+     [
+      "실제 C에서 원문 17쪽 swap(i, j)(i = 1, j = 2) 후 출력은?",
+      [
+       "i=1, j=2",
+       "i=2, j=1",
+       "i=2, j=2"
+      ],
+      "C는 값 전달이라 a, b는 복사본입니다.",
+      [
+       "값 전달 결과입니다.",
+       "참조 전달이었을 때입니다.",
+       "어느 방식의 결과도 아닙니다."
+      ]
+     ],
+     [
+      "원문이 swap 예제의 결과에 대해 한 말은?",
+      [
+       "상황(전달 방식)에 따라 다르다",
+       "항상 i=2, j=1",
+       "항상 컴파일 오류"
+      ],
+      "원문 17쪽: It depends…"
+     ]
+    ],
+    "image": "pages/pl11-17.jpg",
+    "text": "Example\n● What is the result?\nvoid swap(int a, int b) {\nint temp;\ntemp = a;\na = b;\nb = temp;\n}\nmain(){\nint i=1, j=2;\nswap(i,j);\nprintf(“i=%d, j=%d\\n”, i, j);\n}\n•\nIt depends…\n17",
+    "quiz": [
+     "실제 C에서 원문 17쪽 swap(i, j)(i = 1, j = 2) 후 출력은?",
+     [
+      "i=1, j=2",
+      "i=2, j=1",
+      "i=2, j=2"
+     ],
+     "C는 값 전달이라 a, b는 복사본입니다."
+    ],
+    "quizReasons": [
+     "값 전달 결과입니다.",
+     "참조 전달이었을 때입니다.",
+     "어느 방식의 결과도 아닙니다."
+    ]
+   },
+   {
+    "page": 18,
+    "title": "네 가지 매개변수 전달 방식",
+    "explanation": "이 장에서 다루는 매개변수 전달 방식은 네 가지입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "값 전달(Pass/Call by Value)",
+      "참조 전달(Pass/Call by Reference)",
+      "값-결과 전달(Pass/Call by Value-Result)",
+      "이름 전달(Pass/Call by Name)"
+     ],
+     "analogy": "물건을 넘기는 네 방법: 복사본 주기, 원본 주기, 복사본 줬다가 끝나면 원본에 덮어쓰기, \"필요할 때 이 주소에서 가져가\"라는 쪽지 주기.",
+     "examples": [
+      {
+       "title": "한 줄 요약",
+       "code": "값 전달       : 값을 복사해 넘김. 원본 불변.\n참조 전달     : 주소를 넘겨 별칭(alias). 원본이 바로 바뀜.\n값-결과 전달  : 값 복사 → 끝날 때 다시 복사해 돌려줌. 별칭 없는 참조 전달.\n이름 전달     : 식을 그대로 넘겨 쓸 때마다 다시 평가(Algol 60).",
+       "lang": "",
+       "out": "",
+       "note": "(보충 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "값을 넘기는가, 주소를 넘기는가, 식을 넘기는가를 본다.",
+      "끝날 때 되돌려 주는지(값-결과) 본다."
+     ],
+     "trap": [
+      "call by와 pass by는 같은 뜻입니다."
+     ],
+     "recap": "네 방식: 값 전달, 참조 전달, 값-결과 전달, 이름 전달.",
+     "source": "PDF 18쪽"
+    },
+    "quizzes": [
+     [
+      "원문 18쪽의 네 가지 전달 방식에 들지 않는 것은?",
+      [
+       "Pass by Need",
+       "Pass by Value-Result",
+       "Pass by Name"
+      ],
+      "원문 18쪽: Value, Reference, Value-Result, Name. by need는 PL 10의 lazy evaluation에서 나왔습니다."
+     ],
+     [
+      "\"별칭 없는 참조 전달\"이라 불리는 방식은?",
+      [
+       "값-결과 전달",
+       "값 전달",
+       "이름 전달"
+      ],
+      "원문 33쪽: Pass-by-Reference without aliasing."
+     ]
+    ],
+    "image": "pages/pl11-18.jpg",
+    "text": "Parameter Passing Mechanisms\n●\nPass/Call by Value\n●\nPass/Call by Reference\n●\nPass/Call by Value-Result\n●\nPass/Call by Name\n18",
+    "quiz": [
+     "원문 18쪽의 네 가지 전달 방식에 들지 않는 것은?",
+     [
+      "Pass by Need",
+      "Pass by Value-Result",
+      "Pass by Name"
+     ],
+     "원문 18쪽: Value, Reference, Value-Result, Name. by need는 PL 10의 lazy evaluation에서 나왔습니다."
+    ]
+   },
+   {
+    "page": 19,
+    "title": "값 전달(Pass/Call by Value)",
+    "explanation": "값 전달은 가장 흔한 방식입니다. 형식 매개변수를 실 매개변수의 값으로 바꿔 넣으므로, 형식 매개변수는 지역 변수처럼 동작하고 실 매개변수는 바뀌지 않습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "가장 흔한 방식(Most common one).",
+      "형식 매개변수를 실 매개변수의 값으로 대체한다(값을 복사).",
+      "실 매개변수: 바뀌지 않는다.",
+      "형식 매개변수: 지역 변수처럼 동작한다(C, C++, Java, Pascal)."
+     ],
+     "analogy": "시험지 원본(실 매개변수)을 복사해 나눠 주는 것과 같습니다. 학생이 복사본에 낙서해도 원본은 깨끗합니다.",
+     "examples": [
+      {
+       "title": "값 전달은 원본을 바꾸지 못한다",
+       "code": "#include <stdio.h>\nvoid f(int a) { a = 100; }\nint main(void) {\n    int i = 1;\n    f(i);\n    printf(\"%d\\n\", i);\n    return 0;\n}",
+       "lang": "C",
+       "out": "1",
+       "note": "f 안의 a는 i의 복사본이라 a = 100은 i에 영향이 없습니다. (보충 예제, gcc로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "실 매개변수의 값을 계산한다.",
+      "그 값을 형식 매개변수(새 지역 변수)에 복사한다.",
+      "본문은 형식 매개변수만 바꾼다.",
+      "끝나면 형식 매개변수는 사라지고, 실 매개변수는 그대로다."
+     ],
+     "trap": [
+      "포인터·배열·객체를 넘길 때도 값 전달이지만, \"복사되는 값\"이 주소라서 가리키는 대상은 바뀔 수 있습니다(21~25쪽)."
+     ],
+     "recap": "값 전달: 실 매개변수의 값을 형식 매개변수에 복사. 실 매개변수 불변, 형식 매개변수는 지역 변수(C, C++, Java, Pascal).",
+     "source": "PDF 19쪽"
+    },
+    "quizzes": [
+     [
+      "값 전달에서 실 매개변수는?",
+      [
+       "바뀌지 않는다",
+       "형식 매개변수가 바뀌면 같이 바뀐다",
+       "호출이 끝나면 0이 된다"
+      ],
+      "원문 19쪽: Actual parameters: no change."
+     ],
+     [
+      "값 전달에서 형식 매개변수는 무엇처럼 동작하는가?",
+      [
+       "지역 변수",
+       "전역 변수",
+       "실 매개변수의 별칭"
+      ],
+      "원문 19쪽: Formal parameters: local variables.",
+      [
+       "원문 그대로입니다.",
+       "함수 안에서만 존재합니다.",
+       "별칭은 참조 전달입니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-19.jpg",
+    "text": "Pass/Call by Value\n● Caller:\n…\nf(i);\n…\nCallee:\ni\na\nint f(int a){\n...a...;\n}\n• Most common one\n• Replace formal parameters by the values of actual parameters\n• Actual parameters: no change\n• Formal parameters: local variables (C, C++, Java, Pascal)\n19",
+    "quiz": [
+     "값 전달에서 실 매개변수는?",
+     [
+      "바뀌지 않는다",
+      "형식 매개변수가 바뀌면 같이 바뀐다",
+      "호출이 끝나면 0이 된다"
+     ],
+     "원문 19쪽: Actual parameters: no change."
+    ]
+   },
+   {
+    "page": 20,
+    "title": "값 전달로 swap 추적",
+    "explanation": "값 전달에서는 a, b가 i, j의 값 1, 2를 복사해 받습니다. 본문에서 a와 b를 서로 바꿔도 복사본끼리 바뀔 뿐이라 i, j는 1, 2 그대로입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "호출 시: a = 1, b = 2 (i, j의 값 복사).",
+      "temp = a → temp = 1.",
+      "a = b → a = 2.  b = temp → b = 1.",
+      "끝난 뒤: a = 2, b = 1은 사라지고, i = 1, j = 2 그대로.",
+      "원문 그림의 상자(변수 칸)와 동그라미(값)로 i, j와 a, b가 따로 있음을 보여 준다."
+     ],
+     "analogy": "친구가 내 메모의 사진을 찍어 가서(복사) 사진 속 글자를 고쳐도 내 메모는 그대로입니다.",
+     "examples": [
+      {
+       "title": "단계별 표",
+       "code": "단계            i   j   a   b   temp\n호출 직후        1   2   1   2   -\ntemp = a        1   2   1   2   1\na = b           1   2   2   2   1\nb = temp        1   2   2   1   1\n반환 후          1   2   (사라짐)",
+       "lang": "",
+       "out": "i=1, j=2",
+       "note": "원문 20쪽 그림을 표로 옮겼습니다.",
+       "error": false,
+       "outLabel": "출력"
+      }
+     ],
+     "steps": [
+      "i, j의 값을 a, b에 복사한다.",
+      "본문을 a, b에 대해 실행한다.",
+      "i, j는 한 번도 바뀌지 않는다.",
+      "출력: i=1, j=2."
+     ],
+     "trap": [
+      "값 전달 swap에서도 본문 안의 교환은 제대로 일어납니다. 다만 복사본(a, b)에서만 일어나므로 밖에 보이지 않습니다."
+     ],
+     "recap": "값 전달 swap: a, b(복사본)만 2, 1로 바뀌고 i, j는 1, 2 그대로.",
+     "source": "PDF 20쪽"
+    },
+    "quizzes": [
+     [
+      "값 전달 swap(i, j)(i = 1, j = 2)에서 본문이 끝날 때 a, b의 값은?",
+      [
+       "a = 2, b = 1",
+       "a = 1, b = 2",
+       "a = 2, b = 2"
+      ],
+      "복사본끼리는 교환이 일어납니다."
+     ],
+     [
+      "같은 호출 후 i, j는?",
+      [
+       "i = 1, j = 2",
+       "i = 2, j = 1",
+       "i = 2, j = 2"
+      ],
+      "a, b는 복사본이라 i, j에 반영되지 않습니다(원문 20쪽)."
+     ]
+    ],
+    "image": "pages/pl11-20.jpg",
+    "text": "Example: Pass/Call By Value\ni\n1\na\nvoid swap(int a, int b){\nint temp;\ntemp = a;\na = b;\nb = temp;\n}\nmain(){\nint i=1, j=2;\nswap(i,j);\nprintf(“i=%d, j=%d\\n”, i, j);\n}\nj\n2\nb\ni\n1\na\n1\nj\n2\nb\n2\ni\n1\na\n2\nj\n2\nb\n1\n20",
+    "quiz": [
+     "값 전달 swap(i, j)(i = 1, j = 2)에서 본문이 끝날 때 a, b의 값은?",
+     [
+      "a = 2, b = 1",
+      "a = 1, b = 2",
+      "a = 2, b = 2"
+     ],
+     "복사본끼리는 교환이 일어납니다."
+    ]
+   },
+   {
+    "page": 21,
+    "title": "이것도 값 전달인가? (포인터·배열·객체)",
+    "explanation": "C의 void f(int *p) { *p = 0; }, void f(int a[]) { a[0] = 0; }, Java의 void f(Vector v) { v.removeAll(); }는 모두 값 전달입니다. 다만 복사되는 값이 포인터(주소)이므로 가리키는 대상을 바꿀 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "C 포인터: void f(int *p) { *p = 0; }",
+      "C 배열: void f(int a[]) { a[0] = 0; } — 배열은 첫 원소의 주소(포인터)로 전달된다.",
+      "Java 객체: void f(Vector v) { v.removeAll(); } — 객체 참조(주소)가 전달된다.",
+      "답: 예! 모두 (포인터의) 값 전달(Call by Value of Pointer)이다.",
+      "주소의 복사본을 받으므로 *p, a[0], v.메서드()로 원래 대상을 바꿀 수 있다. 하지만 p, a, v 자체에 다른 주소를 대입해도 호출자의 변수는 바뀌지 않는다."
+     ],
+     "analogy": "집 주소가 적힌 쪽지를 복사해 주는 것입니다. 복사한 쪽지로 그 집에 가서 가구를 옮길 수는 있지만(대상 변경), 쪽지에 다른 주소를 적어도 원래 쪽지(호출자의 변수)는 그대로입니다.",
+     "examples": [
+      {
+       "title": "대상 변경 vs 변수 변경",
+       "code": "void f(int *p) {\n    *p = 0;       /* 가리키는 대상을 바꿈 → 호출자에게 보임 */\n    p = NULL;     /* p 자체를 바꿈       → 호출자의 포인터는 그대로 */\n}",
+       "lang": "C",
+       "out": "",
+       "note": "이 차이가 22~25쪽 예제들의 핵심입니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "넘기는 것이 포인터·배열·객체 참조인지 확인한다.",
+      "전달 방식은 값 전달이고, 복사되는 값이 주소라는 것을 기억한다.",
+      "본문이 \"가리키는 대상\"을 바꾸면 호출자에게 보인다.",
+      "본문이 \"매개변수 자체\"에 새 주소를 넣으면 호출자에게 보이지 않는다."
+     ],
+     "trap": [
+      "Java의 객체 전달을 \"참조 전달\"이라고 부르면 틀립니다. Java는 항상 값 전달이고, 그 값이 참조(주소)일 뿐입니다(40쪽)."
+     ],
+     "recap": "포인터·배열·Java 객체 전달도 값 전달(주소의 값 전달). 대상 변경은 보이고, 매개변수 자체 재대입은 안 보인다.",
+     "source": "PDF 21쪽"
+    },
+    "quizzes": [
+     [
+      "Java의 void f(Vector v) { v.removeAll(); }의 전달 방식은?",
+      [
+       "값 전달(참조값의 값 전달)",
+       "참조 전달",
+       "이름 전달"
+      ],
+      "원문 21쪽: Yes! Call by Value (of Pointer).",
+      [
+       "원문 그대로입니다.",
+       "Java에는 참조 전달이 없습니다.",
+       "Algol 60의 방식입니다."
+      ]
+     ],
+     [
+      "void f(int *p)에서 호출자에게 영향을 주는 문장은?",
+      [
+       "*p = 0;",
+       "p = NULL;",
+       "int *r = p;"
+      ],
+      "가리키는 대상을 바꾸는 *p = 0만 호출자에게 보입니다."
+     ]
+    ],
+    "image": "pages/pl11-21.jpg",
+    "text": "Are these Pass/Call by Value?\n● C:\nvoid f(int *p) { *p = 0; }\nvoid f(int a[]) { a[0]=0; }\n● Java:\nvoid f(Vector v) { v.removeAll(); }\nYes! Call by Value (of Pointer)\n21",
+    "quiz": [
+     "Java의 void f(Vector v) { v.removeAll(); }의 전달 방식은?",
+     [
+      "값 전달(참조값의 값 전달)",
+      "참조 전달",
+      "이름 전달"
+     ],
+     "원문 21쪽: Yes! Call by Value (of Pointer)."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "Java에는 참조 전달이 없습니다.",
+     "Algol 60의 방식입니다."
+    ]
+   },
+   {
+    "page": 22,
+    "title": "포인터 값 전달: *p = 0",
+    "explanation": "q가 가리키는 칸의 값 1을, f가 받은 주소 복사본 p로 0으로 바꿉니다. p와 q는 같은 칸을 가리키므로 q[0]은 0이 됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "q = malloc(...)으로 칸 하나를 만들고 *q = 1.",
+      "f(q): q의 값(주소)이 p에 복사된다 → p와 q가 같은 칸을 가리킨다.",
+      "*p = 0: 그 칸의 값을 0으로 바꾼다.",
+      "printf(\"%d\\n\", q[0]); → 0",
+      "원문의 상자-동그라미 그림(box and circle diagram): 상자는 변수, 화살표는 가리킴."
+     ],
+     "analogy": "같은 사물함 번호를 적은 쪽지 두 장(q, p)입니다. p 쪽지로 사물함 안 물건을 바꾸면 q 쪽지로 열어도 바뀐 물건이 보입니다.",
+     "examples": [
+      {
+       "title": "원문 22쪽 코드 실행",
+       "code": "void f(int *p) {\n    *p = 0;\n}\nmain() {\n    int *q;\n    q = (int *) malloc(sizeof(int));\n    *q = 1;\n    f(q);\n    printf(\"%d\\n\", q[0]);\n}",
+       "lang": "C",
+       "out": "0",
+       "note": "q[0]은 *q와 같습니다. g++/gcc로 실행해 0을 확인했습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "q가 가리키는 칸을 그린다(값 1).",
+      "f(q) 호출: p 상자를 새로 그리고 q와 같은 칸을 가리키게 한다.",
+      "*p = 0: 그 칸의 값을 0으로 고친다.",
+      "q[0]을 읽으면 같은 칸이므로 0."
+     ],
+     "trap": [
+      "p와 q는 서로 다른 변수(상자)입니다. 같은 것은 \"가리키는 칸\"뿐입니다."
+     ],
+     "recap": "f(q)에서 p는 q의 주소 복사본 → *p = 0이 q가 가리키는 칸을 바꿈 → q[0] = 0 출력.",
+     "source": "PDF 22쪽"
+    },
+    "quizzes": [
+     [
+      "원문 22쪽 프로그램의 출력은?",
+      [
+       "0",
+       "1",
+       "쓰레기 값"
+      ],
+      "p와 q가 같은 칸을 가리키고 *p = 0으로 바꿨습니다.",
+      [
+       "원문 그림의 마지막 상태입니다.",
+       "값을 바꾸기 전입니다.",
+       "malloc 후 *q = 1로 초기화했습니다."
+      ]
+     ],
+     [
+      "f(q) 호출 직후 p와 q의 관계는?",
+      [
+       "서로 다른 변수지만 같은 칸을 가리킨다",
+       "같은 변수다(별칭)",
+       "p는 NULL이다"
+      ],
+      "값 전달로 주소가 복사됩니다."
+     ]
+    ],
+    "image": "pages/pl11-22.jpg",
+    "text": "Pass/Call by Value: Pointers\nvoid f(int *p){\n*p = 0;\n}\nmain() {\nint *q;\nq\nq = (int *)\nmalloc(sizeof(int));\n*q = 1;\nq\nf(q);\nprintf(\"%d\\n\", q[0]);\n}\n● What happens here?\nq\n?\nq\nq\n1\n?\np\nDraw Box and1Circle Diagram\nf(q);\n1\np\n0\np\n22",
+    "quiz": [
+     "원문 22쪽 프로그램의 출력은?",
+     [
+      "0",
+      "1",
+      "쓰레기 값"
+     ],
+     "p와 q가 같은 칸을 가리키고 *p = 0으로 바꿨습니다."
+    ],
+    "quizReasons": [
+     "원문 그림의 마지막 상태입니다.",
+     "값을 바꾸기 전입니다.",
+     "malloc 후 *q = 1로 초기화했습니다."
+    ]
+   },
+   {
+    "page": 23,
+    "title": "포인터 값 전달: p에 새 주소를 넣으면",
+    "explanation": "f 안에서 p = malloc(...)으로 p에 새 칸의 주소를 넣으면, 그 뒤의 *p = 0은 새 칸을 바꿉니다. q는 여전히 원래 칸(값 1)을 가리키므로 1이 출력되고, 새 칸은 해제되지 않아 메모리 누수가 생깁니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "f(q): p에 q의 주소가 복사된다.",
+      "p = malloc(...): p만 새 칸을 가리키게 된다. q는 그대로.",
+      "*p = 0: 새 칸이 0이 된다. 원래 칸은 1 그대로.",
+      "printf → 1 (원문: print 1).",
+      "f가 끝나면 p가 사라져 새 칸을 가리키는 포인터가 없다 → 메모리 누수(memory leak)."
+     ],
+     "analogy": "쪽지(p)에 적힌 사물함 번호를 지우고 새 사물함 번호를 적은 뒤 그 사물함에 물건을 넣은 것입니다. 원래 사물함(q)은 그대로고, 새 사물함은 번호를 아는 사람이 없어 영영 버려집니다.",
+     "examples": [
+      {
+       "title": "원문 23쪽 코드 실행",
+       "code": "void f(int *p) {\n    p = (int *) malloc(sizeof(int));\n    *p = 0;\n}\nmain() {\n    int *q;\n    q = (int *) malloc(sizeof(int));\n    *q = 1;\n    f(q);\n    printf(\"%d\\n\", q[0]);\n}",
+       "lang": "C",
+       "out": "1",
+       "note": "값 전달이라 p = malloc(...)은 q에 영향이 없습니다. 실행해 1을 확인했습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출 직후 p와 q는 같은 칸을 가리킨다.",
+      "p에 새 주소를 대입 → p만 새 칸으로 옮겨 간다.",
+      "*p = 0은 새 칸을 바꾼다.",
+      "q[0]은 원래 칸 → 1. 새 칸은 누수."
+     ],
+     "trap": [
+      "이 결과(1)가 바로 C가 \"참조 전달이 아니라 값 전달\"이라는 증거입니다. 참조 전달이었다면 q도 새 칸을 가리켜 0이 출력되었을 것입니다(31쪽 C++ 참조와 비교)."
+     ],
+     "recap": "f 안에서 p에 새 주소 대입 → q는 그대로 원래 칸 → 1 출력 + 새 칸은 메모리 누수.",
+     "source": "PDF 23쪽"
+    },
+    "quizzes": [
+     [
+      "원문 23쪽 프로그램의 출력은?",
+      [
+       "1",
+       "0",
+       "컴파일 오류"
+      ],
+      "원문 23쪽: print 1, memory leak.",
+      [
+       "원문 그대로입니다.",
+       "p가 가리키는 새 칸의 값입니다.",
+       "정상적으로 컴파일됩니다."
+      ]
+     ],
+     [
+      "이 프로그램에서 메모리 누수가 생기는 이유는?",
+      [
+       "f 안에서 할당한 칸을 가리키는 포인터가 f가 끝나면 사라지기 때문",
+       "q를 두 번 할당했기 때문",
+       "printf가 메모리를 쓰기 때문"
+      ],
+      "p는 지역 변수라 f가 끝나면 사라지고, 새 칸은 해제되지 않습니다."
+     ]
+    ],
+    "image": "pages/pl11-23.jpg",
+    "text": "Pass/Call by Value: Pointers\n● C:\nvoid f(int *p) {\np = (int *) malloc(sizeof(int));\n*p = 0;\n}\nmain() {\nint *q;\nq = (int *) malloc(sizeof(int));\n*q = 1;\nf(q);\nprintf(\"%d\\n\", q[0]); //print 1\n}\n•\nWhat happens here? print 1, memory leak\n23",
+    "quiz": [
+     "원문 23쪽 프로그램의 출력은?",
+     [
+      "1",
+      "0",
+      "컴파일 오류"
+     ],
+     "원문 23쪽: print 1, memory leak."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "p가 가리키는 새 칸의 값입니다.",
+     "정상적으로 컴파일됩니다."
+    ]
+   },
+   {
+    "page": 24,
+    "title": "배열의 값 전달: 배열→포인터 변환",
+    "explanation": "C에서 배열을 인자로 넘기면 배열 전체가 복사되지 않고 첫 원소의 주소(&q[0])로 바뀌어 전달됩니다(Array-to-Pointer Decay). 그래서 p[0] = 0이 원래 배열 q를 바꿔 0이 출력됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void f(int p[]) — 배열을 매개변수로 받는다(실제로는 int *p와 같다).",
+      "f(q): q는 &q[0]으로 바뀌어(Array-to-Pointer Decay) p에 복사된다.",
+      "p[0] = 0은 q[0]과 같은 칸을 바꾼다.",
+      "printf → 0.",
+      "여전히 값 전달이다 — 복사된 값이 주소일 뿐."
+     ],
+     "analogy": "책 전체(배열)를 복사해 주는 대신 \"책장 몇 번째 칸\"(첫 원소 주소)만 알려 주는 것입니다. 받은 사람이 그 칸의 책을 고치면 원래 책장이 바뀝니다.",
+     "examples": [
+      {
+       "title": "원문 24쪽 코드 실행",
+       "code": "void f(int p[]) {\n    p[0] = 0;\n}\nmain() {\n    int q[10];\n    q[0] = 1;\n    f(q);\n    printf(\"%d\\n\", q[0]);\n}",
+       "lang": "C",
+       "out": "0",
+       "note": "배열 이름 q가 첫 원소 주소로 변환되어 전달됩니다. 실행해 0을 확인했습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "배열 인자 q를 &q[0]으로 바꾼다.",
+      "그 주소를 p에 복사한다.",
+      "p[0]은 *(p + 0) = q[0]과 같은 칸.",
+      "그 칸을 0으로 바꾸면 q[0] = 0."
+     ],
+     "trap": [
+      "C 함수 안에서 sizeof(p)는 배열 크기가 아니라 포인터 크기입니다. 배열이 포인터로 바뀌었기 때문입니다(보충 설명)."
+     ],
+     "recap": "C 배열 인자 = 첫 원소 주소(Array-to-Pointer Decay)의 값 전달 → p[0] = 0이 q[0]을 바꿈 → 0 출력.",
+     "source": "PDF 24쪽"
+    },
+    "quizzes": [
+     [
+      "원문 24쪽 프로그램의 출력은?",
+      [
+       "0",
+       "1",
+       "쓰레기 값"
+      ],
+      "원문 24쪽: Array-to-Pointer Decay: &q[0] => p로, 0 출력."
+     ],
+     [
+      "C에서 배열을 함수 인자로 넘길 때 실제로 전달되는 것은?",
+      [
+       "첫 원소의 주소",
+       "배열 전체의 복사본",
+       "배열의 크기"
+      ],
+      "배열 → 포인터 변환(Array-to-Pointer Decay).",
+      [
+       "원문 그대로입니다.",
+       "배열은 통째로 복사되지 않습니다.",
+       "크기 정보는 전달되지 않습니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-24.jpg",
+    "text": "Pass/Call by Value: Arrays\n● C:\nvoid f(int p[]) { //배열을 매개 변수\np[0] = 0;\n}\nmain() {\nint q[10];\nq[0]=1;\nf(q);\nprintf(\"%d\\n\", q[0]);\n}\n•\nWhat happens here? Array-to-Pointer Decay: &q[0] => p로, 0 출력\n24",
+    "quiz": [
+     "원문 24쪽 프로그램의 출력은?",
+     [
+      "0",
+      "1",
+      "쓰레기 값"
+     ],
+     "원문 24쪽: Array-to-Pointer Decay: &q[0] => p로, 0 출력."
+    ]
+   },
+   {
+    "page": 25,
+    "title": "Java 객체의 값 전달",
+    "explanation": "Java에서 객체를 넘기면 vec이 가리키는 메모리 주소가 v로 복사됩니다. vec과 v가 같은 객체를 가리키므로 v.removeAllElements()로 원소를 모두 지우면 vec.size()는 0입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Vector<Integer> vec = new Vector<Integer>(); vec.addElement(1);",
+      "f(vec): vec이 가리키는 주소를 v에 복사 → vec과 v가 같은 객체를 가리킨다.",
+      "v.removeAllElements(): 그 객체의 원소를 모두 삭제.",
+      "System.out.println(vec.size()); → 0",
+      "Java는 값 전달이다. 객체 자체가 아니라 객체 참조(주소)가 복사된다."
+     ],
+     "analogy": "같은 쇼핑 카트를 가리키는 두 개의 카트 번호표입니다. 친구(v)가 카트를 비우면 내 번호표(vec)로 봐도 카트는 비어 있습니다.",
+     "examples": [
+      {
+       "title": "원문 25쪽 코드와 비교 예",
+       "code": "import java.util.*;\npublic class V {\n    static void f(Vector<Integer> v) { v.removeAllElements(); }\n    static void g(Vector<Integer> v) { v = new Vector<Integer>(); v.addElement(9); }\n    public static void main(String[] a) {\n        Vector<Integer> vec = new Vector<Integer>();\n        vec.addElement(1);\n        f(vec);\n        System.out.println(vec.size());\n        vec.addElement(1);\n        g(vec);\n        System.out.println(vec.size());\n    }\n}",
+       "lang": "Java",
+       "out": "0\n1",
+       "note": "f는 같은 객체를 비워 0. g는 v에 새 객체를 대입했을 뿐이라 vec은 그대로 원소 1개 → 1. Java가 값 전달이라는 증거입니다(23쪽 C 예제와 같은 구조). g는 보충 예제입니다. javac로 실행 확인.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "객체 참조(주소)가 v에 복사된다.",
+      "v.메서드()로 객체 내용을 바꾸면 vec으로도 보인다.",
+      "v = new …로 v 자체를 바꾸면 vec은 그대로다."
+     ],
+     "trap": [
+      "\"Java 객체는 참조로 전달된다\"는 말은 엄밀히 틀립니다. 참조값이 값으로 전달됩니다."
+     ],
+     "recap": "Java 객체 전달: vec의 주소가 v로 복사(값 전달) → 같은 객체 → removeAllElements 후 vec.size() = 0.",
+     "source": "PDF 25쪽"
+    },
+    "quizzes": [
+     [
+      "원문 25쪽 프로그램의 출력은?",
+      [
+       "0",
+       "1",
+       "예외 발생"
+      ],
+      "vec과 v가 같은 객체를 가리키고 원소를 모두 지웠습니다.",
+      [
+       "원문 그대로입니다.",
+       "객체를 공유하므로 1이 아닙니다.",
+       "정상 실행됩니다."
+      ]
+     ],
+     [
+      "Java에서 메서드 안에서 v = new Vector<Integer>();를 하면 호출자의 vec은?",
+      [
+       "바뀌지 않는다",
+       "새 객체를 가리키게 된다",
+       "null이 된다"
+      ],
+      "값 전달이므로 v 자체의 재대입은 호출자에게 보이지 않습니다."
+     ]
+    ],
+    "image": "pages/pl11-25.jpg",
+    "text": "Pass/Call by Value: Java Objects\n● Java:\nvoid f(Vector<Integer> v) {\nv.removeAllElements();\n}\nmain() {\nVector<Integer> vec = new Vector<Integer>();\nvec.addElement(1);\nf(vec);\nSystem.out.println(vec.size());\n}\n•\nWhat happens here? vec 이 가리키는 메모리 주소를 copy 후 (vec과 v 는\n같은 주소를 가리킴) elements 모두 삭제 => vec size 는 0\n25",
+    "quiz": [
+     "원문 25쪽 프로그램의 출력은?",
+     [
+      "0",
+      "1",
+      "예외 발생"
+     ],
+     "vec과 v가 같은 객체를 가리키고 원소를 모두 지웠습니다."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "객체를 공유하므로 1이 아닙니다.",
+     "정상 실행됩니다."
+    ]
+   },
+   {
+    "page": 26,
+    "title": "참조 전달(Pass/Call by Reference)",
+    "explanation": "참조 전달에서는 실 매개변수의 주소가 형식 매개변수에 전달되어, 형식 매개변수가 실 매개변수의 별칭(alias)이 됩니다. 형식 매개변수를 바꾸면 실 매개변수가 바로 바뀝니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "형식 매개변수가 실 매개변수의 별칭(alias)이 된다.",
+      "실 매개변수의 주소가 형식 매개변수에 전달된다.",
+      "실 매개변수: 형식 매개변수가 바뀌면 같이 바뀐다.",
+      "예: Fortran(유일한 전달 방식), C++(참조 타입 &), Pascal(var)."
+     ],
+     "analogy": "별칭은 같은 사람의 다른 이름입니다. \"재현\"과 \"jaehyun\"이 같은 사람이듯, a와 i는 같은 칸의 두 이름이 됩니다.",
+     "examples": [
+      {
+       "title": "C++ 참조 매개변수",
+       "code": "#include <cstdio>\nvoid f(int &a) { a = 100; }\nint main() {\n    int i = 1;\n    f(i);\n    printf(\"%d\\n\", i);\n}",
+       "lang": "C++",
+       "out": "100",
+       "note": "a는 i의 별칭이라 a = 100은 곧 i = 100입니다. 19쪽 값 전달 예제(결과 1)와 비교하세요. (보충 예제, g++로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "실 매개변수의 주소를 넘긴다.",
+      "형식 매개변수는 그 주소의 칸을 가리키는 다른 이름이 된다.",
+      "본문에서 형식 매개변수를 바꾸면 그 칸(= 실 매개변수)이 바뀐다."
+     ],
+     "trap": [
+      "C에는 참조 전달이 없습니다. int &a는 C++ 문법이고, C에서는 포인터로 흉내만 냅니다(28쪽)."
+     ],
+     "recap": "참조 전달: 주소를 넘겨 형식 매개변수 = 실 매개변수의 별칭. 변경이 바로 반영. Fortran(유일), C++ &, Pascal var.",
+     "source": "PDF 26쪽"
+    },
+    "quizzes": [
+     [
+      "참조 전달에서 형식 매개변수는 실 매개변수의 무엇이 되는가?",
+      [
+       "별칭(alias)",
+       "복사본",
+       "식(expression)"
+      ],
+      "원문 26쪽: Formal parameters become alias of actual parameters."
+     ],
+     [
+      "원문에 따르면 참조 전달만 유일한 전달 방식인 언어는?",
+      [
+       "Fortran",
+       "Java",
+       "C"
+      ],
+      "원문 26쪽: Fortran: the only parameter passing mechanism is this.",
+      [
+       "원문 그대로입니다.",
+       "Java는 값 전달뿐입니다.",
+       "C는 값 전달뿐입니다."
+      ]
+     ],
+     [
+      "Pascal에서 참조 전달을 나타내는 키워드는?",
+      [
+       "var",
+       "&",
+       "ref"
+      ],
+      "원문 26쪽: C++ (reference type, &), Pascal (var)."
+     ]
+    ],
+    "image": "pages/pl11-26.jpg",
+    "text": "Pass/Call by Reference\n● Caller:\n…\nf(i);\n…\ni\nCallee:\nint f(int &a){\n...a...;\n}\na\n● Formal parameters become alias of actual parameters\n○ actual parameters’ address is passed to formal parameters.\n● Actual parameters: changed by changes to formal parameters\n● Examples:\n○\n○\nFortran: the only parameter passing mechanism is this.\nC++ (reference type, &), Pascal (var)\n26",
+    "quiz": [
+     "참조 전달에서 형식 매개변수는 실 매개변수의 무엇이 되는가?",
+     [
+      "별칭(alias)",
+      "복사본",
+      "식(expression)"
+     ],
+     "원문 26쪽: Formal parameters become alias of actual parameters."
+    ]
+   },
+   {
+    "page": 27,
+    "title": "참조 전달로 swap 추적",
+    "explanation": "C++ 참조 매개변수 int &a, int &b를 쓰면 a, b가 i, j의 별칭이 되어 교환이 i, j에 그대로 일어납니다. 출력은 i=2, j=1입니다. 이 문법은 C에서는 쓸 수 없습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void swap(int &a, int &b) — C++ 문법(C에서는 유효하지 않음).",
+      "호출 시 a ≡ i, b ≡ j (별칭).",
+      "temp = a → 1, a = b → i = 2, b = temp → j = 1.",
+      "출력: i=2, j=1."
+     ],
+     "analogy": "같은 사물함을 두 이름으로 부르는 것이라, a 사물함과 b 사물함의 물건을 바꾸면 곧 i, j 사물함의 물건이 바뀐 것입니다.",
+     "examples": [
+      {
+       "title": "원문 27쪽 코드 실행(C++)",
+       "code": "#include <cstdio>\nvoid swap(int &a, int &b) {\n    int temp;\n    temp = a;\n    a = b;\n    b = temp;\n}\nint main() {\n    int i = 1, j = 2;\n    swap(i, j);\n    printf(\"i=%d, j=%d\\n\", i, j);\n}",
+       "lang": "C++",
+       "out": "i=2, j=1",
+       "note": "g++로 실행해 확인했습니다. (C++ 표준 라이브러리에도 std::swap이 있어 이름이 겹칠 수 있지만, using namespace std;가 없으면 문제없습니다.)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "a, b를 i, j의 다른 이름으로 본다.",
+      "temp = a: temp = i = 1.",
+      "a = b: i = j = 2.",
+      "b = temp: j = 1."
+     ],
+     "trap": [
+      "참조 전달 swap은 호출 즉시 i, j가 바뀝니다. 값-결과 전달은 끝날 때 한꺼번에 복사됩니다(34쪽). 이 예에서는 결과가 같지만 별칭 문제가 있으면 다를 수 있습니다(35쪽)."
+     ],
+     "recap": "참조 전달 swap: a, b가 i, j의 별칭 → 교환이 바로 반영 → i=2, j=1. (C++ 문법, C 불가)",
+     "source": "PDF 27쪽"
+    },
+    "quizzes": [
+     [
+      "원문 27쪽 C++ swap(i, j)(i = 1, j = 2) 후 출력은?",
+      [
+       "i=2, j=1",
+       "i=1, j=2",
+       "i=2, j=2"
+      ],
+      "참조 전달이라 교환이 i, j에 반영됩니다."
+     ],
+     [
+      "void swap(int &a, int &b)를 C 컴파일러로 컴파일하면?",
+      [
+       "오류(참조 &는 C++ 문법)",
+       "정상 컴파일",
+       "경고만 나고 값 전달로 동작"
+      ],
+      "원문 27쪽: C++ syntax. Not valid in C."
+     ]
+    ],
+    "image": "pages/pl11-27.jpg",
+    "text": "Example: Pass/Call By Reference\nC++ syntax. Not valid in C\nvoid swap(int &a, int &b) {\nint temp;\ntemp = a;\na = b;\nb = temp;\n}\nmain(){\nint i=1, j=2;\nswap(i,j);\nprintf(“i=%d, j=%d\\n”, i, j);\n}\ni\n1\na\nj\n2\nb\ni\n1\na\nj\n2\nb\ni\n2\na\nj\n1\nb\n27",
+    "quiz": [
+     "원문 27쪽 C++ swap(i, j)(i = 1, j = 2) 후 출력은?",
+     [
+      "i=2, j=1",
+      "i=1, j=2",
+      "i=2, j=2"
+     ],
+     "참조 전달이라 교환이 i, j에 반영됩니다."
+    ]
+   },
+   {
+    "page": 28,
+    "title": "C에서 참조 전달 흉내 내기",
+    "explanation": "C에는 참조 전달이 없어서 주소(&q)를 포인터 매개변수로 넘겨 흉내 냅니다. f(&q)로 *p = 0을 하면 q가 0이 됩니다. 하지만 이것은 여전히 \"주소의 값 전달\"입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void f(int *p) { *p = 0; }  …  int q = 1; f(&q);",
+      "&q(q의 주소)가 p에 복사된다 → *p는 q 자체.",
+      "*p = 0 → q = 0. printf → 0.",
+      "원문 질문: \"It is really pass-by-value. Why?\" — 전달된 것은 주소 값의 복사본이기 때문(다음 쪽)."
+     ],
+     "analogy": "친구에게 내 사물함 번호(주소)를 복사해 주면 친구가 내 사물함 물건을 바꿀 수 있습니다. 그래도 친구가 받은 것은 번호의 \"복사본\"입니다.",
+     "examples": [
+      {
+       "title": "원문 28쪽 코드 실행",
+       "code": "void f(int *p) {\n    *p = 0;\n}\nmain() {\n    int q;\n    q = 1;\n    f(&q);\n    printf(\"%d\\n\", q);\n}",
+       "lang": "C",
+       "out": "0",
+       "note": "참조 전달처럼 q가 바뀝니다. 실행해 0을 확인했습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출할 때 &로 변수의 주소를 넘긴다.",
+      "함수는 포인터 매개변수로 받는다.",
+      "*p로 원래 변수를 읽고 쓴다.",
+      "p 자체는 주소의 복사본이다(값 전달)."
+     ],
+     "trap": [
+      "C의 scanf(\"%d\", &x)가 x를 바꿀 수 있는 이유도 같습니다. 주소를 값으로 넘겼기 때문입니다."
+     ],
+     "recap": "C는 f(&q) + int *p + *p로 참조 전달을 흉내 낸다 → q = 0. 하지만 주소 값을 복사한 값 전달이다.",
+     "source": "PDF 28쪽"
+    },
+    "quizzes": [
+     [
+      "원문 28쪽 프로그램의 출력은?",
+      [
+       "0",
+       "1",
+       "주소 값"
+      ],
+      "*p = 0이 q를 바꿉니다."
+     ],
+     [
+      "C의 f(&q)가 \"실은 값 전달\"인 이유는?",
+      [
+       "q의 주소 값이 p에 복사되어 전달되기 때문",
+       "q가 전역 변수이기 때문",
+       "C++과 같은 참조 타입이기 때문"
+      ],
+      "원문 28쪽 질문 \"It is really pass-by-value. Why?\"의 답입니다."
+     ]
+    ],
+    "image": "pages/pl11-28.jpg",
+    "text": "Pass/Call by Reference: How to mimic it in C?\n•\nC:\nvoid f(int *p) {\n•\nIt is really pass-by-value. Why?\n*p = 0;\n}\nmain() {\nq\n1\np\nq\n0\np\nint q;\nq = 1;\nf(&q);\nprintf(“%d\\n”, q);\n}\n28",
+    "quiz": [
+     "원문 28쪽 프로그램의 출력은?",
+     [
+      "0",
+      "1",
+      "주소 값"
+     ],
+     "*p = 0이 q를 바꿉니다."
+    ]
+   },
+   {
+    "page": 29,
+    "title": "정말 값 전달이다: p에 새 주소를 넣으면",
+    "explanation": "f(&q)로 받은 p에 malloc으로 새 주소를 넣으면 *p = 0은 새 칸을 바꾸고 q는 1 그대로입니다. 진짜 참조 전달이라면 이런 일이 없었을 것입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "f(&q): p에 q의 주소가 복사된다.",
+      "p = malloc(...): p만 새 칸을 가리킨다(원문 그림의 빨간 화살표).",
+      "*p = 0: 새 칸이 0.",
+      "printf(\"%d\\n\", q); → 1. 새 칸은 메모리 누수.",
+      "결론: C의 포인터 전달은 참조 전달이 아니라 값 전달이다."
+     ],
+     "analogy": "받은 사물함 번호 쪽지에 새 번호를 적으면, 이후 작업은 새 사물함에서 일어납니다. 원래 사물함(q)은 손대지 않은 그대로입니다.",
+     "examples": [
+      {
+       "title": "원문 29쪽 코드 실행",
+       "code": "void f(int *p) {\n    p = (int *) malloc(sizeof(int));\n    *p = 0;\n}\nmain() {\n    int q;\n    q = 1;\n    f(&q);\n    printf(\"%d\\n\", q);\n}",
+       "lang": "C",
+       "out": "1",
+       "note": "23쪽과 같은 구조입니다. 실행해 1을 확인했습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "p가 처음에는 q를 가리킨다.",
+      "p에 새 주소를 대입 → p는 새 칸을 가리킨다.",
+      "*p = 0은 새 칸에만 영향.",
+      "q는 1 그대로."
+     ],
+     "trap": [
+      "\"포인터를 넘기면 참조 전달\"이라고 외우면 이 문제를 틀립니다. 포인터 변수 자체를 바꾸는 것은 호출자에게 보이지 않습니다."
+     ],
+     "recap": "f(&q) 안에서 p에 새 주소 → q는 1 그대로(+ 누수). C 포인터 전달은 값 전달.",
+     "source": "PDF 29쪽"
+    },
+    "quizzes": [
+     [
+      "원문 29쪽 프로그램의 출력은?",
+      [
+       "1",
+       "0",
+       "컴파일 오류"
+      ],
+      "p가 새 칸을 가리킨 뒤 *p = 0을 했으므로 q는 그대로입니다.",
+      [
+       "원문 그림의 결과입니다.",
+       "새 칸의 값입니다.",
+       "정상 컴파일됩니다."
+      ]
+     ],
+     [
+      "f 안의 p = (int *) malloc(sizeof(int));이 바꾸는 것은?",
+      [
+       "f의 지역 변수 p만(q는 그대로)",
+       "main의 q",
+       "q와 p 모두"
+      ],
+      "p는 &q 값의 복사본이므로 p에 새 주소를 넣어도 q에는 영향이 없습니다. 참조로 넘기는 31쪽 C++ int *&p 예제와 비교하세요.",
+      [
+       "값 전달이라 복사본만 바뀝니다.",
+       "q는 1 그대로 출력됩니다.",
+       "q는 바뀌지 않습니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-29.jpg",
+    "text": "It is really pass-by-value\n•\nC:\nvoid f(int *p) {\np = (int *) malloc(sizeof(int));\n*p = 0;\n}\nmain() {\nq\n1\nint q;\nq = 1;\nf(&q);\nprintf(“%d\\n”, q);\np\n0\n}\n•\nWhat happens here?\n29",
+    "quiz": [
+     "원문 29쪽 프로그램의 출력은?",
+     [
+      "1",
+      "0",
+      "컴파일 오류"
+     ],
+     "p가 새 칸을 가리킨 뒤 *p = 0을 했으므로 q는 그대로입니다."
+    ],
+    "quizReasons": [
+     "원문 그림의 결과입니다.",
+     "새 칸의 값입니다.",
+     "정상 컴파일됩니다."
+    ]
+   },
+   {
+    "page": 30,
+    "title": "C++ 포인터에 대한 참조: *p = 0",
+    "explanation": "C++의 int *&p는 \"포인터에 대한 참조\"입니다. p는 q의 별칭이므로 *p = 0은 q가 가리키는 a[0]을 바꿉니다. q[0]과 a[0] 모두 0이 됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void f(int * &p) — p는 포인터 변수 q의 별칭.",
+      "q = a: q가 배열 a의 첫 칸을 가리킨다(a[0] = 1).",
+      "f(q): p ≡ q.",
+      "*p = 0 → a[0] = 0.",
+      "출력: q[0] = 0, a[0] = 0."
+     ],
+     "analogy": "q라는 쪽지 자체를 p라는 다른 이름으로 빌려준 것입니다. 쪽지가 가리키는 사물함(a[0])의 물건을 바꾸면 q로 봐도, a로 봐도 바뀌어 있습니다.",
+     "examples": [
+      {
+       "title": "원문 30쪽 코드 실행",
+       "code": "#include <iostream>\nusing namespace std;\nvoid f(int * &p) { *p = 0; }\nint main() {\n    int *q;\n    int a[10];\n    a[0] = 1;\n    q = a;\n    f(q);\n    cout << q[0] << endl;\n    cout << a[0] << endl;\n}",
+       "lang": "C++",
+       "out": "0\n0",
+       "note": "이 예에서는 22쪽 C 포인터 값 전달과 결과가 같습니다. 차이는 p 자체에 새 주소를 넣을 때 드러납니다(31쪽). g++로 실행 확인.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "q가 a[0]을 가리키게 한다.",
+      "f(q)에서 p를 q의 별칭으로 둔다.",
+      "*p = 0은 q가 가리키는 a[0]을 바꾼다.",
+      "q[0], a[0] 모두 0."
+     ],
+     "trap": [
+      "int *&p는 오른쪽에서 왼쪽으로 읽습니다: p는 참조(&)인데, int 포인터(int *)에 대한 참조입니다."
+     ],
+     "recap": "int *&p = 포인터에 대한 참조(p ≡ q). *p = 0 → a[0] = 0 → q[0] = 0, a[0] = 0.",
+     "source": "PDF 30쪽"
+    },
+    "quizzes": [
+     [
+      "원문 30쪽 프로그램의 두 출력은?",
+      [
+       "0, 0",
+       "0, 1",
+       "1, 1"
+      ],
+      "p ≡ q이고 q는 a[0]을 가리키므로 a[0] = 0."
+     ],
+     [
+      "void f(int * &p)에서 p는?",
+      [
+       "int 포인터 변수에 대한 참조(별칭)",
+       "int 값의 복사본",
+       "배열 전체의 복사본"
+      ],
+      "원문 30쪽 제목: C++ Reference-to-Pointer."
+     ]
+    ],
+    "image": "pages/pl11-30.jpg",
+    "text": "Pass/Call by Reference: C++ Reference-to-Pointer\n● C++:\nvoid f(int * &p) { *p = 0; }\nmain(){\nint *q;\nint a[10];\na[0]=1;\nq=a;\nf(q);\ncout << q[0] << endl;\ncout << a[0] << endl;\n}\n•\nDraw box and circle diagram\nq\na\np\n1\n0\nq\n…\nq+1\nWhat happens here?\n30",
+    "quiz": [
+     "원문 30쪽 프로그램의 두 출력은?",
+     [
+      "0, 0",
+      "0, 1",
+      "1, 1"
+     ],
+     "p ≡ q이고 q는 a[0]을 가리키므로 a[0] = 0."
+    ]
+   },
+   {
+    "page": 31,
+    "title": "C++ 포인터에 대한 참조: p에 새 주소를 넣으면",
+    "explanation": "이번에는 f 안에서 p = new int로 p에 새 주소를 넣습니다. p가 q의 별칭이므로 q도 새 칸을 가리키게 됩니다. 그래서 q[0]은 새 칸의 0이고, a[0]은 1 그대로입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void f(int * &p) { p = new int; *p = 0; }",
+      "p ≡ q이므로 p = new int는 곧 q = new int (원문 그림의 X: q가 a를 가리키던 화살표가 끊김).",
+      "*p = 0 → 새 칸 = 0.",
+      "printf(\"%d, %d\\n\", q[0], a[0]); → 0, 1",
+      "29쪽 C 예제(값 전달, q 불변)와 정반대 — 이것이 참조 전달의 효과다."
+     ],
+     "analogy": "이번에는 쪽지 자체(q)를 빌려줬기 때문에, 친구가 쪽지에 새 사물함 번호를 적으면 내 쪽지(q)도 새 번호가 됩니다. 원래 사물함(a)은 그대로입니다.",
+     "examples": [
+      {
+       "title": "원문 31쪽 코드 실행",
+       "code": "#include <cstdio>\nvoid f(int * &p) { p = new int; *p = 0; }\nint main() {\n    int *q;\n    int a[10];\n    a[0] = 1;\n    q = a;\n    f(q);\n    printf(\"%d, %d\\n\", q[0], a[0]);\n}",
+       "lang": "C++",
+       "out": "0, 1",
+       "note": "g++로 실행해 0, 1을 확인했습니다. 29쪽 C 예제에서는 q가 바뀌지 않았던 것과 비교하세요.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "처음에 q는 a[0]을 가리킨다.",
+      "f(q)에서 p ≡ q.",
+      "p = new int → q도 새 칸을 가리킨다.",
+      "*p = 0 → 새 칸 0. a[0]은 1 그대로."
+     ],
+     "trap": [
+      "q[0]과 a[0]이 달라지는 이유는 q가 더 이상 a를 가리키지 않기 때문입니다."
+     ],
+     "recap": "int *&p에 새 주소 대입 → q도 새 칸을 가리킴 → q[0] = 0, a[0] = 1. 값 전달(29쪽)과 반대.",
+     "source": "PDF 31쪽"
+    },
+    "quizzes": [
+     [
+      "원문 31쪽 프로그램의 출력은?",
+      [
+       "0, 1",
+       "0, 0",
+       "1, 1"
+      ],
+      "q는 새 칸(0), a[0]은 그대로 1.",
+      [
+       "원문 주석 그대로입니다.",
+       "30쪽 예제의 결과입니다.",
+       "q가 새 칸을 가리키므로 q[0]은 0입니다."
+      ]
+     ],
+     [
+      "f(q) 호출 후 q가 가리키는 곳은?",
+      [
+       "f 안에서 new로 만든 새 칸",
+       "여전히 a[0]",
+       "NULL"
+      ],
+      "p가 q의 별칭이라 p = new int가 q를 바꿉니다."
+     ]
+    ],
+    "image": "pages/pl11-31.jpg",
+    "text": "Pass/Call-by-Reference: C++ Reference-to-Pointer\n● C++:\nvoid f(int * &p) { p = new int; *p = 0; }\nint main(){\nq\nint *q;\nint a[10];\nX\na[0]=1;\n1\nq=a;\na\nf(q);\nprintf(\"%d, %d\\n\", q[0], a[0]); // 0, 1\n}\n•\np\n0\n…\nWhat happens here?\n31",
+    "quiz": [
+     "원문 31쪽 프로그램의 출력은?",
+     [
+      "0, 1",
+      "0, 0",
+      "1, 1"
+     ],
+     "q는 새 칸(0), a[0]은 그대로 1."
+    ],
+    "quizReasons": [
+     "원문 주석 그대로입니다.",
+     "30쪽 예제의 결과입니다.",
+     "q가 새 칸을 가리키므로 q[0]은 0입니다."
+    ]
+   },
+   {
+    "page": 32,
+    "title": "C++ 배열에 대한 참조",
+    "explanation": "void f(int (&p)[10])는 크기 10인 int 배열에 대한 참조입니다. f(a)로 부르면 p ≡ a이므로 p[0] = 0이 a[0]을 바꿉니다. q도 a를 가리키므로 q[0], a[0] 모두 0입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void f(int (&p)[10]) { p[0] = 0; } — 배열 전체에 대한 참조(크기 10이 타입에 포함).",
+      "q = a: q가 a의 첫 칸을 가리킨다.",
+      "f(a): p ≡ a (배열이 포인터로 바뀌지 않는다).",
+      "p[0] = 0 → a[0] = 0.",
+      "printf(\"%d, %d\\n\", q[0], a[0]); → 0, 0"
+     ],
+     "analogy": "책장(배열) 자체를 다른 이름 p로 빌려준 것입니다. p 책장의 첫 칸을 바꾸면 a 책장의 첫 칸이 바뀐 것입니다.",
+     "examples": [
+      {
+       "title": "원문 32쪽 코드 실행",
+       "code": "#include <cstdio>\nvoid f(int (&p)[10]) {\n    p[0] = 0;\n}\nint main() {\n    int *q;\n    int a[10];\n    a[0] = 1;\n    q = a;\n    f(a);\n    printf(\"%d, %d\\n\", q[0], a[0]);\n}",
+       "lang": "C++",
+       "out": "0, 0",
+       "note": "g++로 실행해 확인했습니다. 원문 코드는 main의 닫는 중괄호 }가 빠져 있어 보충했습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "f(a)에서 p를 배열 a의 별칭으로 둔다.",
+      "p[0] = 0 → a[0] = 0.",
+      "q는 a를 가리키므로 q[0]도 0."
+     ],
+     "trap": [
+      "int (&p)[10]의 괄호가 없으면 int &p[10](참조의 배열)이 되어 C++에서 허용되지 않습니다. 또 크기가 다른 배열(int b[5])은 넘길 수 없습니다(보충 설명)."
+     ],
+     "recap": "int (&p)[10] = 크기 10 배열에 대한 참조. f(a)에서 p[0] = 0 → a[0] = 0 → q[0], a[0] 모두 0.",
+     "source": "PDF 32쪽"
+    },
+    "quizzes": [
+     [
+      "원문 32쪽 프로그램의 출력은?",
+      [
+       "0, 0",
+       "0, 1",
+       "1, 1"
+      ],
+      "p ≡ a이므로 a[0] = 0이고, q도 a를 가리킵니다."
+     ],
+     [
+      "void f(int (&p)[10])의 매개변수 p는?",
+      [
+       "크기 10인 int 배열에 대한 참조",
+       "int 포인터 10개",
+       "int 값의 복사본"
+      ],
+      "원문 32쪽 제목: C++ Reference-to-Array."
+     ]
+    ],
+    "review": {
+     "original": "원문 32쪽 코드: printf(\"%d, %d\\n\", q[0], a[0]); 다음에 main의 닫는 중괄호가 없음",
+     "checked": "코드가 슬라이드에서 잘린 것으로 보입니다. 실행 예제에는 }를 보충했고, 결과(0, 0)에는 영향이 없습니다.",
+     "label": "코드 확인",
+     "ask": "필요하면 강의에서 확인하세요."
+    },
+    "image": "pages/pl11-32.jpg",
+    "text": "Pass/Call-by-Reference: C++ Reference-to-Array\n● C++:\nvoid f(int (&p)[10]) {\np[0]=0;\n}\nq\nint main(){\nint *q;\nint a[10];\na[0]=1;\na\nq = a;\nf(a);\nprintf(\"%d, %d\\n\", q[0], a[0]);\n•\nWhat happens here?\np\n1\n0\n…\n32",
+    "quiz": [
+     "원문 32쪽 프로그램의 출력은?",
+     [
+      "0, 0",
+      "0, 1",
+      "1, 1"
+     ],
+     "p ≡ a이므로 a[0] = 0이고, q도 a를 가리킵니다."
+    ]
+   },
+   {
+    "page": 33,
+    "title": "값-결과 전달(Pass by Value-Result)",
+    "explanation": "값-결과 전달은 값 전달과 참조 전달을 합친 방식입니다. 호출할 때 실 매개변수의 값을 형식 매개변수에 복사하고, 끝날 때 형식 매개변수의 값을 실 매개변수에 다시 복사합니다. 별칭 없는 참조 전달이라고도 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "값 전달 + 참조 전달의 결합 = 별칭(aliasing) 없는 참조 전달.",
+      "들어갈 때: 형식 매개변수를 실 매개변수의 값으로 대체(복사).",
+      "나올 때: 형식 매개변수의 값을 실 매개변수에 다시 복사(copy back).",
+      "본문 실행 중에는 형식 매개변수가 독립된 지역 변수라 별칭 문제가 없다."
+     ],
+     "analogy": "문서를 복사해 가져가서(값 전달) 작업한 뒤, 퇴근할 때 고친 복사본으로 원본을 덮어쓰는 것(결과 복사)입니다. 작업 중에는 원본이 그대로라 다른 사람과 충돌하지 않습니다.",
+     "examples": [
+      {
+       "title": "참조 전달과 값-결과 전달이 다른 경우(보충)",
+       "code": "int g = 1;\nvoid f(int a) {          -- a를 바꾼 뒤 전역 g를 읽는다\n    a = 10;\n    print(g);\n}\nf(g);\n\n참조 전달:    a ≡ g → a = 10이 바로 g를 바꿈 → 10 출력\n값-결과 전달: a는 g의 복사본 → g는 아직 1 → 1 출력, 끝날 때 g = 10",
+       "lang": "",
+       "out": "참조 전달: 10\n값-결과 전달: 1 (호출 후 g = 10)",
+       "note": "호출이 끝난 뒤 g는 둘 다 10이지만, 본문 실행 중에 보이는 값이 다릅니다. 이것이 \"별칭이 없다\"는 뜻입니다. (보충 예제)",
+       "error": false,
+       "outLabel": "출력"
+      }
+     ],
+     "steps": [
+      "호출 시 실 매개변수 값을 형식 매개변수에 복사한다.",
+      "본문은 형식 매개변수(지역 복사본)만 바꾼다.",
+      "반환 직전에 형식 매개변수 값을 실 매개변수에 복사해 넣는다."
+     ],
+     "trap": [
+      "값-결과 전달은 호출 \"끝\"에 반영됩니다. 실행 중간에는 실 매개변수가 바뀌지 않습니다."
+     ],
+     "recap": "값-결과 전달 = 들어갈 때 값 복사 + 나올 때 결과 복사 = 별칭 없는 참조 전달.",
+     "source": "PDF 33쪽"
+    },
+    "quizzes": [
+     [
+      "값-결과 전달에서 형식 매개변수의 값이 실 매개변수에 반영되는 시점은?",
+      [
+       "프로시저가 끝날 때(복사해 돌려줌)",
+       "형식 매개변수가 바뀌는 즉시",
+       "반영되지 않는다"
+      ],
+      "원문 33쪽: Value of formal parameters are copied back to actual parameters.",
+      [
+       "원문 그대로입니다.",
+       "참조 전달의 특징입니다.",
+       "값 전달의 특징입니다."
+      ]
+     ],
+     [
+      "원문이 값-결과 전달을 다르게 부른 표현은?",
+      [
+       "별칭 없는 참조 전달(Pass-by-Reference without aliasing)",
+       "지연 평가",
+       "포인터의 값 전달"
+      ],
+      "원문 33쪽."
+     ]
+    ],
+    "image": "pages/pl11-33.jpg",
+    "text": "Pass by Value-Result\n● Caller:\n…\nf(i);\n…\nCallee:\nint f(int a){\n...a...;\n}\ni\na\n● Combination of Pass-by-Value and Pass-by-Reference (Pass-by-\nReference without aliasing)\n● Replace formal parameters by the values of actual parameters\n● Value of formal parameters are copied back to actual parameters\n33",
+    "quiz": [
+     "값-결과 전달에서 형식 매개변수의 값이 실 매개변수에 반영되는 시점은?",
+     [
+      "프로시저가 끝날 때(복사해 돌려줌)",
+      "형식 매개변수가 바뀌는 즉시",
+      "반영되지 않는다"
+     ],
+     "원문 33쪽: Value of formal parameters are copied back to actual parameters."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "참조 전달의 특징입니다.",
+     "값 전달의 특징입니다."
+    ]
+   },
+   {
+    "page": 34,
+    "title": "값-결과 전달로 swap 추적",
+    "explanation": "swap(i, j)를 값-결과 전달로 실행하면 a = 1, b = 2로 복사해 들어가 a = 2, b = 1로 바뀐 뒤, 끝날 때 i = 2, j = 1로 복사되어 돌아옵니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "들어갈 때: a = 1, b = 2.",
+      "본문: temp = 1, a = 2, b = 1. (i, j는 아직 1, 2)",
+      "나올 때: i ← a = 2, j ← b = 1.",
+      "출력: i=2, j=1."
+     ],
+     "analogy": "복사본을 들고 가서 교환 작업을 마친 뒤, 원본을 교환된 복사본으로 덮어씁니다.",
+     "examples": [
+      {
+       "title": "단계별 표",
+       "code": "단계            i   j   a   b\n호출(복사 입력)   1   2   1   2\ntemp = a        1   2   1   2   (temp = 1)\na = b           1   2   2   2\nb = temp        1   2   2   1\n반환(복사 출력)   2   1   -   -",
+       "lang": "",
+       "out": "i=2, j=1",
+       "note": "원문 34쪽 그림을 표로 옮겼습니다.",
+       "error": false,
+       "outLabel": "출력"
+      }
+     ],
+     "steps": [
+      "i, j 값을 a, b에 복사한다.",
+      "본문을 실행한다(i, j는 그대로).",
+      "끝날 때 a → i, b → j로 복사한다.",
+      "출력 i=2, j=1."
+     ],
+     "trap": [
+      "본문 실행 중 i, j는 1, 2 그대로라는 점이 참조 전달(27쪽)과 다릅니다. 최종 결과만 같습니다."
+     ],
+     "recap": "값-결과 swap: a, b에서 교환 → 끝날 때 i = 2, j = 1로 복사.",
+     "source": "PDF 34쪽"
+    },
+    "quizzes": [
+     [
+      "값-결과 전달로 swap(i, j)(i = 1, j = 2) 후 출력은?",
+      [
+       "i=2, j=1",
+       "i=1, j=2",
+       "i=1, j=1"
+      ],
+      "원문 34쪽 그림의 마지막 상태입니다."
+     ],
+     [
+      "값-결과 전달 swap 본문에서 a = b를 실행한 직후 i의 값은?",
+      [
+       "1",
+       "2",
+       "정의되지 않음"
+      ],
+      "본문 실행 중에는 i가 바뀌지 않습니다. 끝날 때 복사됩니다.",
+      [
+       "아직 복사 전입니다.",
+       "참조 전달이었을 때입니다.",
+       "i는 1로 정해져 있습니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-34.jpg",
+    "text": "Example: Pass By Value-Result\ni\n1\na\nj\n2\nb\ni\n1\na\n1\nj\n2\nb\n2\ni\n2\na\n2\nj\n1\nb\n1\n● C-like notation\nvoid swap(int a, int b) {\nint temp;\ntemp = a;\na = b;\nb = temp;\n}\nmain(){\nint i=1, j=2;\nswap(i,j);\nprintf(“i=%d, j=%d\\n”, i, j);\n}\n34",
+    "quiz": [
+     "값-결과 전달로 swap(i, j)(i = 1, j = 2) 후 출력은?",
+     [
+      "i=2, j=1",
+      "i=1, j=2",
+      "i=1, j=1"
+     ],
+     "원문 34쪽 그림의 마지막 상태입니다."
+    ]
+   },
+   {
+    "page": 35,
+    "title": "값-결과 전달의 미정 문제: f(i, i)",
+    "explanation": "같은 변수 i를 두 인자로 넘기는 f(i, i)를 값-결과 전달로 실행하면, 끝날 때 a = 1과 b = 2가 모두 i로 복사됩니다. 어느 것을 나중에 복사하느냐에 따라 i는 1 또는 2가 되며, 이 순서는 정해져 있지 않습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "void f(int a, int b) { a = 1; b = 2; }  …  int i = 0; f(i, i);",
+      "들어갈 때: a = 0, b = 0.",
+      "본문: a = 1, b = 2.",
+      "나올 때: i ← a(1), i ← b(2) — 복사 순서가 정해지지 않았다(Unspecified).",
+      "a를 나중에 복사하면 i = 1, b를 나중에 복사하면 i = 2. 원문 그림의 \"?\"가 이것이다."
+     ],
+     "analogy": "두 사람이 같은 원본 문서를 각자 복사해 고친 뒤 퇴근하면서 원본을 덮어씁니다. 누가 나중에 덮어썼는지에 따라 원본 내용이 달라집니다.",
+     "examples": [
+      {
+       "title": "복사 순서별 결과",
+       "code": "f(i, i), i = 0\n본문 후: a = 1, b = 2\n\n복사 순서 a → b :  i = 1 → i = 2   최종 i = 2\n복사 순서 b → a :  i = 2 → i = 1   최종 i = 1\n\n참조 전달이었다면:  a ≡ b ≡ i → a = 1, b = 2 차례로 → i = 2 (정해짐)",
+       "lang": "",
+       "out": "i = 1 또는 2 (미정)",
+       "note": "참조 전달에서는 본문 순서대로 바뀌어 항상 2입니다. 값-결과 전달은 복사 순서에 따라 달라집니다. (원문 35쪽 풀이)",
+       "error": false,
+       "outLabel": "결과"
+      }
+     ],
+     "steps": [
+      "같은 변수가 두 실 매개변수로 들어갔는지 본다.",
+      "본문 후 각 형식 매개변수 값을 구한다.",
+      "복사해 돌려줄 순서가 언어에서 정해졌는지 본다.",
+      "정해지지 않았다면 결과는 미정이다."
+     ],
+     "trap": [
+      "\"값-결과 전달은 별칭이 없어 항상 안전하다\"는 것은 본문 실행 중 이야기입니다. 복사해 돌려줄 때 같은 변수로 들어가면 결과가 미정입니다."
+     ],
+     "recap": "값-결과 전달 f(i, i): 끝날 때 a(1), b(2)가 둘 다 i로 복사 → 복사 순서 미정 → i = 1 또는 2.",
+     "source": "PDF 35쪽"
+    },
+    "quizzes": [
+     [
+      "원문 35쪽 f(i, i)를 값-결과 전달로 실행한 뒤 i는?",
+      [
+       "복사 순서에 따라 1 또는 2(미정)",
+       "항상 0",
+       "항상 3"
+      ],
+      "원문 35쪽 제목: Unspecified Issues.",
+      [
+       "원문 그림의 \"?\"입니다.",
+       "복사해 돌려주므로 0은 아닙니다.",
+       "값을 더하지 않습니다."
+      ]
+     ],
+     [
+      "같은 코드를 참조 전달로 실행하면 i는?",
+      [
+       "2",
+       "1",
+       "0"
+      ],
+      "a, b 모두 i의 별칭: a = 1 → i = 1, b = 2 → i = 2."
+     ]
+    ],
+    "image": "pages/pl11-35.jpg",
+    "text": "Unspecified Issues\nvoid f(int a, int b) {\na = 1;\nb = 2;\n}\nmain(){\nint i=0;\nf(i,i);\nprintf(“i=%d\\n”, i);\n}\ni\n0\na\nb\ni\n0\na\n?\nb\n35",
+    "quiz": [
+     "원문 35쪽 f(i, i)를 값-결과 전달로 실행한 뒤 i는?",
+     [
+      "복사 순서에 따라 1 또는 2(미정)",
+      "항상 0",
+      "항상 3"
+     ],
+     "원문 35쪽 제목: Unspecified Issues."
+    ],
+    "quizReasons": [
+     "원문 그림의 \"?\"입니다.",
+     "복사해 돌려주므로 0은 아닙니다.",
+     "값을 더하지 않습니다."
+    ]
+   },
+   {
+    "page": 36,
+    "title": "이름 전달과 지연 평가",
+    "explanation": "이름 전달에서 실 매개변수는 필요할 때만 평가되고(지연 평가), 같은 매개변수가 여러 번 평가될 수 있으며, 호출한 쪽의 환경에서 평가됩니다. 본질적으로 정상 순서 평가와 같습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "실 매개변수는 필요할 때만 평가된다(lazy evaluation).",
+      "같은 매개변수가 여러 번 평가될 수 있다.",
+      "호출 환경(calling environment)에서 평가된다.",
+      "본질적으로 정상 순서 평가와 같다 — 형식 매개변수를 실 매개변수의 \"이름(식)\"으로 치환한다.",
+      "예: Algol 60. 구현이 어려워 주요 언어에는 채택되지 않았다."
+     ],
+     "analogy": "\"사과 한 개\"를 건네는 대신 \"냉장고 맨 위 칸에 있는 것\"이라는 설명(이름)을 건네는 것입니다. 쓸 때마다 냉장고를 다시 열어 보므로, 그사이 냉장고 내용이 바뀌면 다른 것을 꺼내게 됩니다.",
+     "examples": [
+      {
+       "title": "이름 전달 = 글자 치환 후 실행",
+       "code": "void inc(int x) { i++; x++; }\ninc(a[i]);\n\n→ 이름 전달은 본문의 x를 \"a[i]\"로 바꿔 실행:\n   i++;\n   a[i]++;      ← 이때의 i(이미 증가한 값)로 a[i]를 찾음",
+       "lang": "",
+       "out": "",
+       "note": "다음 쪽(37쪽) 예제의 미리 보기입니다. x를 쓸 때마다 a[i]를 그 시점의 i로 다시 계산합니다. (보충 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "본문의 형식 매개변수를 실 매개변수의 식(이름)으로 바꿔 쓴다.",
+      "본문을 위에서부터 실행한다.",
+      "치환된 식을 만날 때마다 그 시점의 호출자 환경 값으로 계산한다."
+     ],
+     "trap": [
+      "이름 전달은 \"호출할 때 값을 정해 두는\" 방식이 아닙니다. 쓰는 순간마다 다시 계산합니다. PL 10의 call by need(최대 1번)와 구분하세요."
+     ],
+     "recap": "이름 전달: 필요할 때 평가, 여러 번 평가 가능, 호출자 환경에서 평가 ≈ 정상 순서 평가. Algol 60, 구현이 어려워 주요 언어에 미채택.",
+     "source": "PDF 36쪽"
+    },
+    "quizzes": [
+     [
+      "이름 전달에서 실 매개변수가 평가되는 환경은?",
+      [
+       "호출한 쪽(calling environment)",
+       "호출된 함수의 지역 환경",
+       "전역 환경만"
+      ],
+      "원문 36쪽: Evaluated in calling environment."
+     ],
+     [
+      "이름 전달이 주요 언어에 채택되지 않은 이유로 원문이 든 것은?",
+      [
+       "구현의 어려움",
+       "속도가 너무 빨라서",
+       "포인터를 쓸 수 없어서"
+      ],
+      "원문 36쪽: Not adopted by any major languages due to implementation difficulty."
+     ],
+     [
+      "이름 전달과 본질적으로 같은 평가 방식은?",
+      [
+       "정상 순서 평가",
+       "적용 순서 평가",
+       "단락 평가"
+      ],
+      "원문 36쪽: Essentially equivalent to normal order evaluation."
+     ]
+    ],
+    "image": "pages/pl11-36.jpg",
+    "text": "Pass by Name and Lazy Evaluation\n● Caller:\n…\nf(i);\n…\nCallee:\nint f(int a){\n...a...;\n}\n● Actual parameters only evaluated when they are needed (lazy Evaluation)\n● The same parameter can be evaluated multiple times\n● Evaluated in calling environment\n● Essentially equivalent to normal order evaluation\n○\nReplace formal parameters with actual parameters’ name\n● Example:\n○\nAlgol 60\n○\nNot adopted by any major languages due to implementation difficulty\n36",
+    "quiz": [
+     "이름 전달에서 실 매개변수가 평가되는 환경은?",
+     [
+      "호출한 쪽(calling environment)",
+      "호출된 함수의 지역 환경",
+      "전역 환경만"
+     ],
+     "원문 36쪽: Evaluated in calling environment."
+    ]
+   },
+   {
+    "page": 37,
+    "title": "이름 전달 예제: inc(a[i])",
+    "explanation": "이름 전달로 inc(a[i])를 부르면 x는 a[i]라는 식으로 치환됩니다. 본문에서 i++로 i가 2가 된 뒤 x++를 실행하면 a[2]++가 되어 a[2]가 3이 되고, a[1]은 바뀌지 않습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "전역: int i; int a[10];  main: i = 1; a[1] = 1; a[2] = 2; inc(a[i]);",
+      "호출 시 x → a[i]로 치환(값을 미리 계산하지 않음).",
+      "i++ → i = 2.",
+      "x++ → a[i]++ → 지금 i = 2이므로 a[2]++ → a[2] = 3.",
+      "효과: a[2]가 3이 되고, a[1]은 1 그대로."
+     ],
+     "analogy": "\"지금 서 있는 줄 번호의 사람\"에게 선물을 주라는 지시입니다. 선물을 주기 직전에 줄 번호가 1에서 2로 바뀌었으니, 2번 사람이 선물을 받습니다.",
+     "examples": [
+      {
+       "title": "값 전달·참조 전달과 비교",
+       "code": "처음: i = 1, a[1] = 1, a[2] = 2\n\n이름 전달:  x ≡ \"a[i]\" → i++ (i=2) → a[i]++ = a[2]++ → a[1]=1, a[2]=3\n참조 전달:  x ≡ a[1](호출 시 주소 고정) → i++ → a[1]++ → a[1]=2, a[2]=2\n값 전달:    x = 1(복사본) → i++ → x++ (x=2, 버려짐) → a[1]=1, a[2]=2",
+       "lang": "",
+       "out": "",
+       "note": "같은 호출이 세 방식에서 모두 다른 결과를 냅니다. i는 전역이라 세 경우 모두 2가 됩니다. (보충 비교)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "본문의 x를 a[i]로 바꿔 쓴다: i++; a[i]++;",
+      "i++ 실행 → i = 2.",
+      "a[i]++ 실행 → 지금의 i로 a[2]++.",
+      "a[2] = 3, a[1] = 1."
+     ],
+     "trap": [
+      "참조 전달이라면 호출 순간 a[1]의 주소가 고정되어 a[1]이 2가 됩니다. 이름 전달은 쓸 때마다 a[i]를 다시 계산합니다."
+     ],
+     "recap": "이름 전달 inc(a[i]): x → a[i] 치환 → i++ 후 a[i]++ = a[2]++ → a[2] = 3, a[1] 불변.",
+     "source": "PDF 37쪽"
+    },
+    "quizzes": [
+     [
+      "원문 37쪽 이름 전달 inc(a[i]) 후 a[1], a[2]는?",
+      [
+       "a[1] = 1, a[2] = 3",
+       "a[1] = 2, a[2] = 2",
+       "a[1] = 1, a[2] = 2"
+      ],
+      "원문 37쪽: effect is a[2] to 3, a[1] unchanged.",
+      [
+       "원문 그대로입니다.",
+       "참조 전달이었을 때입니다.",
+       "값 전달이었을 때입니다."
+      ]
+     ],
+     [
+      "같은 호출을 참조 전달로 하면 a[1]은?",
+      [
+       "2",
+       "1",
+       "3"
+      ],
+      "호출 시 x가 a[1]의 별칭으로 고정 → a[1]++."
+     ],
+     [
+      "이름 전달 inc 본문의 x++ 실행 시점에 i의 값은?",
+      [
+       "2",
+       "1",
+       "0"
+      ],
+      "i++가 먼저 실행되었습니다."
+     ]
+    ],
+    "image": "pages/pl11-37.jpg",
+    "text": "Pass by Name Example\nint i;\nint a[10];\n● void inc (int x) { //호출 시 x → a[i] 로 치환\ni++;\nx++;\n// i is 2\n// a[i]++ 즉, a[2]++\n}\nmain(){\ni = 1;\na[1] = 1;\na[2] = 2;\ninc (a[i]); // effect is a[2] to 3, a[1] unchanged\nreturn 0\n}\n37",
+    "quiz": [
+     "원문 37쪽 이름 전달 inc(a[i]) 후 a[1], a[2]는?",
+     [
+      "a[1] = 1, a[2] = 3",
+      "a[1] = 2, a[2] = 2",
+      "a[1] = 1, a[2] = 2"
+     ],
+     "원문 37쪽: effect is a[2] to 3, a[1] unchanged."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "참조 전달이었을 때입니다.",
+     "값 전달이었을 때입니다."
+    ]
+   },
+   {
+    "page": 38,
+    "title": "이름 전달로 swap 추적",
+    "explanation": "이름 전달로 swap(i, j)를 부르면 a는 i, b는 j로 치환됩니다. 본문은 temp = i; i = j; j = temp;가 되어 i=2, j=1이 출력됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "호출 시 a → i, b → j로 치환.",
+      "temp = a → temp = i → 1.",
+      "a = b → i = j → 2.",
+      "b = temp → j = temp → 1.",
+      "출력: i=2, j=1."
+     ],
+     "analogy": "\"a 자리에 i라고 써라\"는 찾아 바꾸기와 같습니다. 단순한 변수 이름끼리면 참조 전달과 같은 결과가 나옵니다.",
+     "examples": [
+      {
+       "title": "원문 38쪽 치환 결과",
+       "code": "swap 본문             이름 전달로 치환한 실행\ntemp = a;      →      temp = i;   // 1\na = b;         →      i = j;      // 2\nb = temp;      →      j = temp;   // 1",
+       "lang": "",
+       "out": "i=2, j=1",
+       "note": "인자가 단순 변수일 때는 참조 전달과 결과가 같습니다. 인자에 i가 들어간 식(a[i])이 있으면 달라집니다(39쪽).",
+       "error": false,
+       "outLabel": "출력"
+      }
+     ],
+     "steps": [
+      "형식 매개변수 a, b를 i, j로 바꿔 쓴다.",
+      "치환된 문장을 차례로 실행한다.",
+      "최종 i, j를 출력한다."
+     ],
+     "trap": [
+      "이 예만 보고 \"이름 전달 = 참조 전달\"이라고 결론 내리면 안 됩니다. 다음 쪽에서 다른 결과가 나옵니다."
+     ],
+     "recap": "이름 전달 swap(i, j): temp = i; i = j; j = temp; → i=2, j=1.",
+     "source": "PDF 38쪽"
+    },
+    "quizzes": [
+     [
+      "원문 38쪽 이름 전달 swap(i, j)(i = 1, j = 2) 후 출력은?",
+      [
+       "i=2, j=1",
+       "i=1, j=2",
+       "i=2, j=2"
+      ],
+      "원문 38쪽 주석: 출력: i=2, j=1."
+     ],
+     [
+      "이름 전달 swap에서 a = b; 는 무엇으로 치환되는가?",
+      [
+       "i = j;",
+       "a = 2;",
+       "j = i;"
+      ],
+      "a → i, b → j."
+     ]
+    ],
+    "image": "pages/pl11-38.jpg",
+    "text": "Example: Pass By Name\n● void swap(int a, int b) { // 호출 시 a→i, b→j 로 치환\nint temp;\ntemp = a; //temp=i; 1\na = b;\n//i=j; 2\nb = temp; //j=temp; 1\n}\nmain(){\nint i=1, j=2;\nswap(i,j); //호출\nprintf(“i=%d, j=%d\\n”, i, j); // 출력: i=2, j=1\n}\n38",
+    "quiz": [
+     "원문 38쪽 이름 전달 swap(i, j)(i = 1, j = 2) 후 출력은?",
+     [
+      "i=2, j=1",
+      "i=1, j=2",
+      "i=2, j=2"
+     ],
+     "원문 38쪽 주석: 출력: i=2, j=1."
+    ]
+   },
+   {
+    "page": 39,
+    "title": "이름 전달의 부수 효과: swap(i, a[i])",
+    "explanation": "swap(i, a[i])를 이름 전달로 실행하면 x → i, y → a[i]로 치환됩니다. 두 번째 문장에서 i가 바뀌므로, 세 번째 문장의 a[i]는 처음과 다른 원소를 가리킵니다. 결과는 교환이 아닌 2, 1이고 a[1]은 그대로 2입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "전역: int a[3] = {1, 2, 3}; int i;  main: i = 1; swap(i, a[i]);",
+      "temp = x → temp = i → 1.",
+      "x = y → i = a[i] → i = a[1] = 2. (이제 i = 2)",
+      "y = temp → a[i] = temp → a[2] = 1. (a[1]이 아니라 a[2]!)",
+      "printf(\"%d, %d\\n\", i, a[i]); → i = 2, a[2] = 1 → 2, 1. 배열은 {1, 2, 1}."
+     ],
+     "analogy": "\"현재 줄 번호(i)의 사람과 자리 바꾸기\"를 하다가 중간에 줄 번호가 바뀌어 버려, 엉뚱한 사람(a[2])과 바꾼 꼴입니다.",
+     "examples": [
+      {
+       "title": "단계별 표",
+       "code": "                      i   a[0] a[1] a[2]  temp\n시작                   1    1    2    3     -\ntemp = i               1    1    2    3     1\ni = a[i]  (a[1]=2)     2    1    2    3     1\na[i] = temp (a[2]=1)   2    1    2    1     1\n\nprintf(i, a[i]) → i = 2, a[2] = 1",
+       "lang": "",
+       "out": "2, 1",
+       "note": "의도한 교환이라면 i = 2, a[1] = 1이어야 하지만 실제로는 a[1]이 2 그대로이고 a[2]가 1로 바뀌었습니다. 원문 39쪽 주석과 같은 결과입니다.",
+       "error": false,
+       "outLabel": "출력"
+      }
+     ],
+     "steps": [
+      "x, y를 i, a[i]로 치환한다.",
+      "각 문장을 실행할 때 a[i]를 \"그 시점의 i\"로 계산한다.",
+      "i가 바뀐 뒤의 a[i]는 다른 원소다.",
+      "최종 상태를 출력한다."
+     ],
+     "trap": [
+      "출력 \"2, 1\"만 보면 교환된 것처럼 보이지만, 출력의 a[i]는 a[2]입니다. a[1]은 2 그대로라 교환은 실패했습니다."
+     ],
+     "recap": "이름 전달 swap(i, a[i]): temp = i(1); i = a[1](2); a[2] = 1 → 출력 2, 1, 배열 {1, 2, 1}. 인자 식이 재평가되어 의도와 다른 결과.",
+     "source": "PDF 39쪽"
+    },
+    "quizzes": [
+     [
+      "원문 39쪽 이름 전달 swap(i, a[i]) 실행 후 배열 a는?",
+      [
+       "{1, 2, 1}",
+       "{1, 1, 3}",
+       "{1, 2, 3}"
+      ],
+      "a[2] = 1로 바뀌고 a[1]은 2 그대로입니다.",
+      [
+       "이름 전달의 결과입니다.",
+       "정상 교환이었다면 a[1] = 1입니다.",
+       "a[2]가 바뀌었습니다."
+      ]
+     ],
+     [
+      "세 번째 문장 y = temp가 실제로 바꾸는 원소는?",
+      [
+       "a[2]",
+       "a[1]",
+       "a[0]"
+      ],
+      "두 번째 문장에서 i가 2가 되었으므로 a[i] = a[2]."
+     ],
+     [
+      "같은 swap(i, a[i])를 참조 전달로 하면 a[1]은?",
+      [
+       "1",
+       "2",
+       "3"
+      ],
+      "호출 시 y ≡ a[1]로 고정: temp = 1, i = 2, a[1] = 1. 정상 교환."
+     ]
+    ],
+    "image": "pages/pl11-39.jpg",
+    "text": "Pass-by-Name: Side Effects\nint a[3]={1,2,3};\nint i;\n● void swap(int x, int y) { // 호출 시 x→i, y→a[i] 로 치환\nint temp;\ntemp = x;\nx = y;\ny = temp;\n// temp = i, 1 , i는 1\n// i = a[i], 2 = a[1], i는 2\n// a[i] = temp, a[2] = 1, i는 2\n}\nmain(){\ni = 1;\nswap(i, a[i]);\nprintf(“%d, %d\\n”, i, a[i]); // 2, 1\n}\n•\nWhat happens here?\n39",
+    "quiz": [
+     "원문 39쪽 이름 전달 swap(i, a[i]) 실행 후 배열 a는?",
+     [
+      "{1, 2, 1}",
+      "{1, 1, 3}",
+      "{1, 2, 3}"
+     ],
+     "a[2] = 1로 바뀌고 a[1]은 2 그대로입니다."
+    ],
+    "quizReasons": [
+     "이름 전달의 결과입니다.",
+     "정상 교환이었다면 a[1] = 1입니다.",
+     "a[2]가 바뀌었습니다."
+    ]
+   },
+   {
+    "page": 40,
+    "title": "언어별 매개변수 전달 방식",
+    "explanation": "언어마다 채택한 매개변수 전달 방식이 다릅니다. 대부분 값 전달을 기본으로 하고, 참조 전달이나 값-결과 전달을 추가로 제공합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "Ada: in 매개변수 = 값 전달, in out 매개변수 = 값-결과 전달.",
+      "C: 값 전달만. 포인터로 참조 전달을 흉내 낸다.",
+      "C++, Pascal, Modula-2: 값 전달 + 참조 전달.",
+      "Java: 값 전달만.",
+      "Fortran: 참조 전달."
+     ],
+     "analogy": "나라마다 택배 방식이 다른 것과 같습니다. 대부분 \"복사본 배송\"(값 전달)이 기본이고, 어떤 나라는 \"원본 배송\"(참조)도, 어떤 나라는 \"복사본 배송 후 회수\"(값-결과)도 제공합니다.",
+     "examples": [
+      {
+       "title": "같은 swap을 언어별로",
+       "code": "C        void swap(int *a, int *b)        -- 포인터로 흉내 (값 전달)\nC++      void swap(int &a, int &b)        -- 참조 전달\nPascal   procedure swap(var a, b: integer) -- 참조 전달\nAda      procedure swap(a, b: in out integer) -- 값-결과 전달\nJava     int 두 개를 바꾸는 swap은 만들 수 없음 (값 전달만)",
+       "lang": "",
+       "out": "",
+       "note": "Java는 기본 타입 변수를 바꾸는 swap 메서드를 만들 수 없습니다. 배열이나 객체에 담아야 합니다. (보충 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "언어 이름을 보고 기본 전달 방식을 떠올린다.",
+      "참조 전달 문법(&, var)이 있는지 본다.",
+      "Ada는 매개변수 모드(in / in out)로 구분한다."
+     ],
+     "trap": [
+      "\"Java 객체는 참조 전달\"은 틀린 표현입니다. 원문 표: Java — Pass by Value."
+     ],
+     "recap": "Ada: in = 값, in out = 값-결과. C: 값(포인터로 흉내). C++·Pascal·Modula-2: 값 + 참조. Java: 값. Fortran: 참조.",
+     "source": "PDF 40쪽"
+    },
+    "quizzes": [
+     [
+      "원문 40쪽에 따르면 Ada의 in out 매개변수 전달 방식은?",
+      [
+       "값-결과 전달",
+       "참조 전달",
+       "이름 전달"
+      ],
+      "원문 40쪽: in out parameters: Pass by Value-Result.",
+      [
+       "원문 그대로입니다.",
+       "원문 표에서는 값-결과 전달입니다.",
+       "Algol 60의 방식입니다."
+      ]
+     ],
+     [
+      "값 전달과 참조 전달을 모두 제공하는 언어 묶음은?",
+      [
+       "C++, Pascal, Modula-2",
+       "C, Java",
+       "Fortran, Ada"
+      ],
+      "원문 40쪽."
+     ],
+     [
+      "Java의 매개변수 전달 방식은?",
+      [
+       "값 전달만",
+       "참조 전달만",
+       "값 전달과 이름 전달"
+      ],
+      "원문 40쪽: Java — Pass by Value."
+     ]
+    ],
+    "image": "pages/pl11-40.jpg",
+    "text": "Adoption in Languages\n● Ada\nin parameter: Pass by Value\n○ in out parameters: Pass by Value-Result\nC\n○ Pass by Value\n○ Use pointer to mimic pass by reference\nC++, Pascal, Modula-2\n○ Pass by Value\n○ Pass by Reference\nJava\n○ Pass by Value\nFortran\n○ Pass by Reference\n○\n●\n●\n●\n●\n40",
+    "quiz": [
+     "원문 40쪽에 따르면 Ada의 in out 매개변수 전달 방식은?",
+     [
+      "값-결과 전달",
+      "참조 전달",
+      "이름 전달"
+     ],
+     "원문 40쪽: in out parameters: Pass by Value-Result."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "원문 표에서는 값-결과 전달입니다.",
+     "Algol 60의 방식입니다."
+    ]
+   },
+   {
+    "page": 41,
+    "title": "구분 · 프로시저 환경, 활성화, 할당",
+    "explanation": "세 번째 단원 \"Procedure Environment, Activations and Allocation\"의 구분 쪽입니다. 블록과 프로시저가 실행될 때 런타임 스택에 활성 레코드가 어떻게 쌓이고 사라지는지, 지역·비지역 변수에 어떻게 접근하는지 배웁니다.",
+    "kind": "structure",
+    "role": "구분 쪽",
+    "image": "pages/pl11-41.jpg",
+    "text": "Procedure Environment, Activations and\nAllocation\n41",
+    "quiz": null
+   },
+   {
+    "page": 42,
+    "title": "프로시저 환경과 스택",
+    "explanation": "정적(어휘적) 범위를 쓰는 블록 구조 언어의 환경은 스택(후입선출) 방식으로 관리할 수 있습니다. 블록에 들어가면 활성 레코드(스택 프레임)를 스택에 만들고, 나오면 해제합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "정적(lexical) 범위의 블록 구조 언어 → 환경을 스택 기반(LIFO, 후입선출)으로 유지할 수 있다.",
+      "활성 레코드(Activation Record, Stack Frame): 블록에 들어갈 때 환경 스택에 생성, 나올 때 해제.",
+      "같은 구조를 프로시저 활성화로 확장할 수 있다. 단, 프로시저는 정의 환경과 호출 환경이 다르다.",
+      "그래서 비지역 변수 접근(Non-Local Variable Access)이 문제가 된다(52쪽 이후)."
+     ],
+     "analogy": "접시 쌓기와 같습니다. 새 블록(접시)에 들어가면 위에 올리고, 블록이 끝나면 맨 위 접시부터 치웁니다. 가장 나중에 들어간 블록이 가장 먼저 끝납니다.",
+     "examples": [
+      {
+       "title": "블록 진입·탈출과 스택",
+       "code": "{ int x;           push [x]\n   { int y;        push [y]      스택: [x] [y]\n   }               pop  [y]      스택: [x]\n}                  pop  [x]      스택: (빔)",
+       "lang": "",
+       "out": "",
+       "note": "안쪽 블록이 먼저 끝나므로 스택(후입선출)으로 관리하기 알맞습니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "블록(또는 프로시저)에 들어간다 → 활성 레코드를 스택에 push.",
+      "그 안에서 지역 변수는 맨 위 활성 레코드에 있다.",
+      "블록을 나온다 → 맨 위 활성 레코드를 pop."
+     ],
+     "trap": [
+      "블록은 정의된 곳에서 바로 실행되지만, 프로시저는 정의된 곳(정의 환경)과 호출된 곳(호출 환경)이 다릅니다. 이 차이가 이후 내용의 핵심입니다."
+     ],
+     "recap": "정적 범위 블록 구조 언어: 환경을 스택(LIFO)으로 관리. 블록 진입 시 활성 레코드 push, 탈출 시 pop. 프로시저는 정의·호출 환경이 달라 비지역 변수 접근이 문제.",
+     "source": "PDF 42쪽"
+    },
+    "quizzes": [
+     [
+      "블록 구조 언어의 환경을 관리하는 자료 구조로 원문이 든 것은?",
+      [
+       "스택(LIFO, 후입선출)",
+       "큐(FIFO)",
+       "해시 테이블"
+      ],
+      "원문 42쪽: stack-based fashion (LIFO, 후입선출)."
+     ],
+     [
+      "활성 레코드(스택 프레임)가 만들어지고 해제되는 시점은?",
+      [
+       "블록에 들어갈 때 생성, 나올 때 해제",
+       "프로그램 시작 때 생성, 끝날 때 해제",
+       "컴파일 시간에 생성"
+      ],
+      "원문 42쪽: created … when a block is entered, and released when the block is exited."
+     ],
+     [
+      "프로시저 활성화에서 블록과 다른 점으로 원문이 든 것은?",
+      [
+       "정의 환경과 호출 환경이 다르다",
+       "활성 레코드가 없다",
+       "지역 변수가 없다"
+      ],
+      "원문 42쪽: procedure activations in which the defining and calling environments differ."
+     ]
+    ],
+    "image": "pages/pl11-42.jpg",
+    "text": "Procedure Environment\n● The environment for a block-structured language with lexical\nscope can be maintained in a stack-based fashion (LIFO, 후입선출)\n○\nActivation Record (Stack Frame) is created on the environment\nstack when a block is entered, and released when the block is\nexited\n● Same structure can be extended to procedure activations in which\nthe defining and calling environments differ\n○\nNon-Local Variable Access\n42",
+    "quiz": [
+     "블록 구조 언어의 환경을 관리하는 자료 구조로 원문이 든 것은?",
+     [
+      "스택(LIFO, 후입선출)",
+      "큐(FIFO)",
+      "해시 테이블"
+     ],
+     "원문 42쪽: stack-based fashion (LIFO, 후입선출)."
+    ]
+   },
+   {
+    "page": 43,
+    "title": "블록 구조 언어",
+    "explanation": "블록 구조 언어는 블록 안에 블록을 중첩할 수 있고, 각 블록이 지역 변수를 가집니다. 블록에 들어가면 변수 공간을 할당하고, 나오면 일부 또는 전부를 해제합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "중첩 블록과 지역 변수: 바깥 블록 { int x = 2; 안쪽 블록 { int y = 3; x = y + 2; } }",
+      "안쪽 블록은 새 변수(y)를 선언하고, 바깥 변수(x)도 쓸 수 있다.",
+      "저장 공간 관리: 블록에 들어갈 때 변수 공간 할당.",
+      "블록에서 나올 때 일부(예: static 변수는 남음) 또는 전부(auto 변수)가 해제될 수 있다."
+     ],
+     "analogy": "방 안에 작은 방이 있는 집입니다. 작은 방에 들어가면 그 방 가구(y)를 새로 놓고, 큰 방 가구(x)도 쓸 수 있습니다. 작은 방에서 나오면 그 방 가구는 치웁니다.",
+     "examples": [
+      {
+       "title": "원문 43쪽 코드 추적",
+       "code": "{   int x = 2;              /* outer block */\n    {   int y = 3;          /* inner block */\n        x = y + 2;          /* 바깥 x를 5로 */\n    }\n    /* 여기서 y는 이미 해제됨, x = 5 */\n}",
+       "lang": "C",
+       "out": "x = 5",
+       "note": "안쪽 블록에서 바깥 변수 x를 바꿀 수 있습니다. 안쪽 블록을 나오면 y의 공간은 해제됩니다. (원문 43쪽 풀이)",
+       "error": false,
+       "outLabel": "결과"
+      }
+     ],
+     "steps": [
+      "블록에 들어가면 그 블록의 지역 변수 공간을 만든다.",
+      "안쪽 블록에서는 자기 변수와 바깥 블록 변수를 모두 쓸 수 있다.",
+      "블록을 나오면 auto 변수 공간은 해제된다(static 변수는 남는다)."
+     ],
+     "trap": [
+      "static 지역 변수는 블록을 나와도 값이 유지됩니다. 스택이 아니라 정적 영역에 있기 때문입니다(46쪽)."
+     ],
+     "recap": "블록 구조: 중첩 블록과 지역 변수. 진입 시 할당, 탈출 시 일부(static은 남음) 또는 전부(auto) 해제.",
+     "source": "PDF 43쪽"
+    },
+    "quizzes": [
+     [
+      "원문 43쪽 코드에서 안쪽 블록 실행 후 x의 값은?",
+      [
+       "5",
+       "2",
+       "3"
+      ],
+      "x = y + 2 = 3 + 2 = 5."
+     ],
+     [
+      "블록에서 나올 때 해제되지 않을 수 있는 변수의 예로 원문이 든 것은?",
+      [
+       "static 변수",
+       "auto 변수",
+       "매개변수"
+      ],
+      "원문 43쪽: some (e.g., static variable) or all space (auto) may be deallocated.",
+      [
+       "원문 그대로입니다.",
+       "auto 변수는 해제됩니다.",
+       "매개변수는 활성 레코드와 함께 해제됩니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-43.jpg",
+    "text": "Block-Structure Languages\n● Nested blocks, local variables\n{\nouter\nblock\nint x = 2;\n{ int y = 3 ;\nx = y + 2\nnew variables declared in nested block\ninner\nblock\n}\n}\n● Storage Management\n○ Enter block: allocate space for variables\n○ Exit block: some ( e.g., static variable) or all space (auto) may be\ndeallocated\n43",
+    "quiz": [
+     "원문 43쪽 코드에서 안쪽 블록 실행 후 x의 값은?",
+     [
+      "5",
+      "2",
+      "3"
+     ],
+     "x = y + 2 = 3 + 2 = 5."
+    ]
+   },
+   {
+    "page": 44,
+    "title": "여러 언어의 블록",
+    "explanation": "언어마다 블록 표기가 다릅니다. 블록은 if·for 안의 인라인 블록과, 함수·프로시저에 딸린 블록 두 종류가 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "C: { … }  예: { int x = 1; x = x + 1; }",
+      "Algol: begin … end  예: begin integer x; x := 1 end",
+      "ML: let … in … end  예: let val x = 1 in x + 1 end",
+      "블록의 두 형태: ① 인라인 블록(앞 쪽 예, for { }, if { }) ② 함수·프로시저에 딸린 블록.",
+      "이어서 다룰 주제: 블록 기반 메모리 관리, 지역 변수·매개변수·전역 변수 접근."
+     ],
+     "analogy": "블록은 \"괄호로 묶인 작업 구역\"입니다. 언어마다 구역 표시(중괄호, begin/end, let/in/end)만 다릅니다.",
+     "examples": [
+      {
+       "title": "ML let 블록의 값",
+       "code": "let val x = 1 in x + 1 end",
+       "lang": "ML",
+       "out": "2",
+       "note": "ML의 let 블록은 식이라 값을 돌려줍니다(x + 1 = 2). (원문 44쪽 예제 풀이)",
+       "error": false,
+       "outLabel": "값"
+      }
+     ],
+     "steps": [
+      "블록 시작·끝 표시를 찾는다.",
+      "그 안에서 선언된 변수가 블록의 지역 변수다.",
+      "블록이 if·for 안에 있는지(인라인) 함수 본문인지(프로시저 블록) 구분한다."
+     ],
+     "trap": [
+      "C의 { }와 ML의 let … in … end는 둘 다 블록이지만, ML의 let은 값을 갖는 식입니다."
+     ],
+     "recap": "블록 표기: C { }, Algol begin end, ML let in end. 두 형태: 인라인 블록 / 함수·프로시저 블록.",
+     "source": "PDF 44쪽"
+    },
+    "quizzes": [
+     [
+      "Algol의 블록 표기는?",
+      [
+       "begin … end",
+       "{ … }",
+       "let … in … end"
+      ],
+      "원문 44쪽.",
+      [
+       "원문 그대로입니다.",
+       "C의 표기입니다.",
+       "ML의 표기입니다."
+      ]
+     ],
+     [
+      "원문이 든 블록의 두 형태는?",
+      [
+       "인라인 블록과 함수·프로시저에 딸린 블록",
+       "정적 블록과 동적 블록",
+       "전역 블록과 지역 블록"
+      ],
+      "원문 44쪽: in-line blocks / Blocks associated with functions or procedures."
+     ]
+    ],
+    "image": "pages/pl11-44.jpg",
+    "text": "Block Examples\n● Blocks in common languages\n{ int x = 1; x = x + 1; }\nC\n{ …. }\nbegin integer x; x := 1 end\n○ Algol\nbegin …. end\n○ ML\nlet … in … end\nlet val x = 1 in x + 1 end\n● Two forms of blocks\n○ in-line blocks\n■ examples: previous slide, for {}, if {},\n○ Blocks associated with functions or procedures\n● Topic:\n○ block-based memory management\n○ access to local variables, parameters, global variables\n○\n44",
+    "quiz": [
+     "Algol의 블록 표기는?",
+     [
+      "begin … end",
+      "{ … }",
+      "let … in … end"
+     ],
+     "원문 44쪽."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "C의 표기입니다.",
+     "ML의 표기입니다."
+    ]
+   },
+   {
+    "page": 45,
+    "title": "단순화한 기계 모델",
+    "explanation": "실행 중인 프로그램의 메모리를 단순화하면 레지스터, 코드(텍스트), 정적(전역) 영역, 스택, 힙으로 나뉩니다. 스택은 런타임 시스템이, 힙은 프로그래머가 관리합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "레지스터: 프로그램 카운터(pc)는 코드의 현재 위치, 환경 포인터(ep)는 스택의 현재 위치를 가리킨다.",
+      "코드(text): 기계 명령어.",
+      "정적(전역) 영역: 전역·정적 변수.",
+      "스택: 자동 할당되는 공간(지역 변수, 프로시저 활성 레코드). 런타임 시스템이 관리.",
+      "힙: 수동 할당되는 공간. 프로그래머가 관리. 스택과 힙 사이는 할당되지 않은 영역이고, 서로를 향해 자란다."
+     ],
+     "analogy": "건물에 비유하면 코드 영역은 \"업무 매뉴얼 보관실\", 정적 영역은 \"상설 사무실\", 스택은 \"회의가 열릴 때마다 쌓았다 치우는 임시 회의실\", 힙은 \"필요할 때 직접 빌리고 반납하는 창고\"입니다.",
+     "examples": [
+      {
+       "title": "변수별 위치",
+       "code": "int g = 1;                 /* 정적(전역) 영역 */\nint main(void) {           /* main의 명령어: 코드 영역 */\n    int local = 2;         /* 스택 */\n    int *h = malloc(4);    /* h는 스택, h가 가리키는 칸은 힙 */\n    free(h);\n    return 0;\n}",
+       "lang": "C",
+       "out": "",
+       "note": "포인터 변수 h 자체는 지역 변수라 스택에 있고, malloc으로 얻은 칸은 힙에 있습니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "전역·정적 변수 → 정적 영역.",
+      "지역 변수·매개변수·반환 주소 → 스택(활성 레코드).",
+      "malloc/new로 만든 것 → 힙.",
+      "명령어 → 코드 영역. pc는 다음 명령어, ep는 현재 활성 레코드를 가리킨다."
+     ],
+     "trap": [
+      "포인터 변수가 힙에 있는 것이 아닙니다. 포인터가 \"가리키는 대상\"이 힙에 있습니다."
+     ],
+     "recap": "기계 모델: 레지스터(pc, ep), 코드, 정적(전역) 영역, 스택(자동 할당, 런타임 관리), 힙(수동 할당, 프로그래머 관리).",
+     "source": "PDF 45쪽"
+    },
+    "quizzes": [
+     [
+      "원문 45쪽에서 \"자동 할당 공간, 런타임 시스템이 관리\"하는 영역은?",
+      [
+       "스택",
+       "힙",
+       "코드"
+      ],
+      "원문 45쪽: stack: automatically-allocated spaces … under the control of runtime system.",
+      [
+       "원문 그대로입니다.",
+       "힙은 수동 할당, 프로그래머 관리입니다.",
+       "코드는 명령어 영역입니다."
+      ]
+     ],
+     [
+      "환경 포인터(ep)가 가리키는 것은?",
+      [
+       "스택의 현재 위치(현재 활성 레코드)",
+       "다음에 실행할 명령어",
+       "힙의 시작"
+      ],
+      "원문 45~46쪽: Environment pointer (ep) — Points to the current stack position. 다음 명령어는 pc입니다."
+     ],
+     [
+      "int *h = malloc(4);에서 malloc이 돌려준 칸이 있는 영역은?",
+      [
+       "힙",
+       "스택",
+       "정적 영역"
+      ],
+      "malloc은 힙에서 할당합니다(원문 47쪽)."
+     ]
+    ],
+    "image": "pages/pl11-45.jpg",
+    "text": "Simplified Machine Model\nregisters\ncode (text)\nstatic(global) area\nstack\nprogram\ncounter\npc\nenvironment\npointer\nep\nstack: automaticallyallocated spaces (e.g.,\nlocal variables,\nprocedures) under the\ncontrol of runtime system\n(unallocated)\nheap\nheap: manually-allocated\nspaces\nunder the control of\nprogrammer\n45",
+    "quiz": [
+     "원문 45쪽에서 \"자동 할당 공간, 런타임 시스템이 관리\"하는 영역은?",
+     [
+      "스택",
+      "힙",
+      "코드"
+     ],
+     "원문 45쪽: stack: automatically-allocated spaces … under the control of runtime system."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "힙은 수동 할당, 프로그래머 관리입니다.",
+     "코드는 명령어 영역입니다."
+    ]
+   },
+   {
+    "page": 46,
+    "title": "기계 모델: 레지스터, 코드, 데이터 영역",
+    "explanation": "기계 모델의 각 부분을 자세히 봅니다. 코드 영역은 읽기 전용이고 공유할 수 있으며, 데이터 영역은 초기화된 부분과 초기화되지 않은 부분으로 나뉩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "레지스터, 프로그램 카운터(pc).",
+      "코드(텍스트) 영역: 기계 명령어 — 읽기 전용, 공유 가능.",
+      "환경 포인터(ep): 현재 스택 위치를 가리킨다.",
+      "데이터 영역: 정적·전역 변수.",
+      "초기화된 데이터 영역(예: int max_count = 99;)과 초기화되지 않은 데이터 영역(예: long sum[1000];)."
+     ],
+     "analogy": "코드 영역은 \"모두가 돌려 보는 읽기 전용 매뉴얼\"이라 여러 사람(프로세스)이 한 권을 같이 봐도 됩니다.",
+     "examples": [
+      {
+       "title": "데이터 영역 구분",
+       "code": "int  max_count = 99;    /* 초기화된 데이터 영역 */\nlong sum[1000];         /* 초기화되지 않은 데이터 영역 (0으로 시작) */\nint main(void) { return 0; }",
+       "lang": "C",
+       "out": "",
+       "note": "초기화되지 않은 전역 변수는 실행 시작 때 0으로 채워집니다(흔히 BSS 영역이라 부름, 보충 설명).",
+       "error": false
+      }
+     ],
+     "steps": [
+      "명령어 → 코드 영역(읽기 전용).",
+      "초기값이 있는 전역·정적 변수 → 초기화된 데이터 영역.",
+      "초기값이 없는 전역·정적 변수 → 초기화되지 않은 데이터 영역."
+     ],
+     "trap": [
+      "지역 변수는 데이터 영역이 아니라 스택에 있습니다(47쪽)."
+     ],
+     "recap": "코드 영역: 명령어, 읽기 전용·공유 가능. 데이터 영역: 정적·전역 변수 — 초기화됨(int max_count = 99;) / 초기화 안 됨(long sum[1000];).",
+     "source": "PDF 46쪽"
+    },
+    "quizzes": [
+     [
+      "long sum[1000];(전역)은 어느 영역에 있는가?",
+      [
+       "초기화되지 않은 데이터 영역",
+       "초기화된 데이터 영역",
+       "스택"
+      ],
+      "원문 46쪽 예."
+     ],
+     [
+      "원문이 코드(텍스트) 영역에 대해 말한 성질은?",
+      [
+       "읽기 전용이고 공유할 수 있다",
+       "실행 중에 계속 커진다",
+       "프로그래머가 직접 해제한다"
+      ],
+      "원문 46쪽: read-only, sharable."
+     ]
+    ],
+    "image": "pages/pl11-46.jpg",
+    "text": "Simplified Machine Model (cont’d)\n● Registers, Program Counter (pc)\n● Code(Text) segment\nMachine instructions (read-only, sharable)\n● Environment pointer (ep)\n○ Points to the current stack position\n● Data segment\n○ Static & Global variables\n○ Initialized data segment\n■ e.g., int max_count = 99; (initialized)\n○ Uninitialized data segment\n■ e.g., long sum[1000];\n○\n46",
+    "quiz": [
+     "long sum[1000];(전역)은 어느 영역에 있는가?",
+     [
+      "초기화되지 않은 데이터 영역",
+      "초기화된 데이터 영역",
+      "스택"
+     ],
+     "원문 46쪽 예."
+    ]
+   },
+   {
+    "page": 47,
+    "title": "기계 모델: 스택과 힙",
+    "explanation": "스택에는 지역(자동) 변수, 임시 변수, 반환 주소, 호출자의 환경 정보가 들어갑니다. 힙은 동적 메모리 할당 영역으로, C의 malloc(), Java·C++·Pascal의 new가 사용합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "스택: 지역(자동) 변수, 임시 변수.",
+      "스택: 반환 주소, 호출자의 환경(caller’s environment).",
+      "힙: 동적 메모리 할당.",
+      "힙 할당 예: C의 malloc(), Java·C++·Pascal의 new."
+     ],
+     "analogy": "스택은 \"회의마다 쓰고 치우는 메모지와 돌아갈 자리 표시\", 힙은 \"직접 빌려서 쓰다가 반납해야 하는 창고\"입니다.",
+     "examples": [
+      {
+       "title": "스택에 생기고 사라지는 지역 변수",
+       "code": "#include <stdio.h>\nint *bad(void) {\n    int local = 7;      /* 스택 */\n    return &local;      /* 함수가 끝나면 사라질 칸의 주소! */\n}\nint main(void) {\n    int *p = bad();     /* p는 이미 해제된 칸을 가리킴(댕글링 포인터) */\n    return 0;\n}",
+       "lang": "C",
+       "out": "warning: function returns address of local variable",
+       "note": "bad가 끝나면 그 활성 레코드가 스택에서 pop되어 local의 칸이 사라집니다. 이 주소를 쓰면 정의되지 않은 동작입니다. 오래 남겨야 하는 값은 힙(malloc)에 둬야 합니다. (보충 예제, gcc 경고)",
+       "error": true,
+       "outLabel": "컴파일 경고"
+      }
+     ],
+     "steps": [
+      "지역 변수·임시 값·반환 주소·호출자 정보 → 스택.",
+      "malloc / new로 만든 것 → 힙.",
+      "스택 공간은 함수가 끝나면 자동으로 사라진다.",
+      "힙 공간은 해제할 때까지(또는 GC가 회수할 때까지) 남는다."
+     ],
+     "trap": [
+      "Java의 new도 힙 할당입니다. Java는 해제를 가비지 컬렉터가 대신합니다(69쪽)."
+     ],
+     "recap": "스택: 지역(자동) 변수, 임시 변수, 반환 주소, 호출자 환경. 힙: 동적 할당 — C malloc(), Java·C++·Pascal new.",
+     "source": "PDF 47쪽"
+    },
+    "quizzes": [
+     [
+      "원문 47쪽에서 스택에 들어간다고 한 것이 아닌 것은?",
+      [
+       "malloc으로 할당한 공간",
+       "반환 주소",
+       "지역(자동) 변수"
+      ],
+      "malloc 공간은 힙입니다.",
+      [
+       "힙 영역입니다.",
+       "스택에 들어갑니다.",
+       "스택에 들어갑니다."
+      ]
+     ],
+     [
+      "Java에서 new로 만든 객체가 있는 영역은?",
+      [
+       "힙",
+       "스택",
+       "코드"
+      ],
+      "원문 47쪽: Heap — new in Java, C++, Pascal."
+     ]
+    ],
+    "image": "pages/pl11-47.jpg",
+    "text": "Simplified Machine Model (cont’d)\n● Stack\nlocal (automatic) variables, temporary variables\n○ return address, caller’s environment\n● Heap\n○ dynamic memory allocation\n○ malloc()in C, new in Java, C++, Pascal\n○\n47",
+    "quiz": [
+     "원문 47쪽에서 스택에 들어간다고 한 것이 아닌 것은?",
+     [
+      "malloc으로 할당한 공간",
+      "반환 주소",
+      "지역(자동) 변수"
+     ],
+     "malloc 공간은 힙입니다."
+    ],
+    "quizReasons": [
+     "힙 영역입니다.",
+     "스택에 들어갑니다.",
+     "스택에 들어갑니다."
+    ]
+   },
+   {
+    "page": 48,
+    "title": "복습: 범위(scope)와 수명(lifetime)",
+    "explanation": "범위는 선언이 보이는 프로그램 텍스트의 영역이고, 수명은 실행 중 저장 장소가 할당되어 있는 시간입니다. 안쪽에 같은 이름을 선언하면 바깥 것이 가려지는 범위 구멍이 생기지만, 바깥 변수의 수명은 계속됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "범위(scope): 선언이 보이는 프로그램 텍스트의 영역.",
+      "수명(lifetime): 저장 장소(location)가 프로그램에 할당되어 있는 기간.",
+      "범위 구멍(scope hole): 안쪽 블록의 x 선언이 바깥 x를 가린다.",
+      "바깥 x의 수명은 안쪽 블록이 실행되는 동안에도 계속된다.",
+      "그래서 수명 ≠ 범위."
+     ],
+     "analogy": "바깥 x는 \"옆방에 있지만 문이 닫혀 안 보이는 사람\"입니다. 안쪽 방(블록)에 같은 이름(x)의 사람이 있으면 바깥 x는 보이지 않지만(범위 구멍), 사라진 것은 아닙니다(수명 계속).",
+     "examples": [
+      {
+       "title": "범위 구멍과 수명",
+       "code": "#include <stdio.h>\nint main(void) {\n    int x = 1;\n    {\n        int x = 2;               /* 바깥 x를 가림(범위 구멍) */\n        printf(\"%d\\n\", x);       /* 안쪽 x */\n    }\n    printf(\"%d\\n\", x);           /* 바깥 x는 살아 있었다(수명) */\n    return 0;\n}",
+       "lang": "C",
+       "out": "2\n1",
+       "note": "안쪽 블록 동안 바깥 x는 보이지 않았지만 값 1을 유지하고 있었습니다. (보충 예제, gcc로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "이름이 보이는가? → 범위의 문제(텍스트 영역).",
+      "저장 공간이 아직 있는가? → 수명의 문제(실행 시간).",
+      "안쪽에 같은 이름이 있으면 바깥 것은 범위 구멍에 들어간다.",
+      "범위 구멍 안에서도 바깥 변수의 수명은 끝나지 않는다."
+     ],
+     "trap": [
+      "static 지역 변수는 범위는 블록 안뿐이지만 수명은 프로그램 전체입니다. 범위와 수명이 다른 또 하나의 예입니다(보충)."
+     ],
+     "recap": "범위 = 선언이 보이는 텍스트 영역, 수명 = 저장 장소가 할당된 기간. 범위 구멍: 안쪽 선언이 바깥을 가림. 수명 ≠ 범위.",
+     "source": "PDF 48쪽"
+    },
+    "quizzes": [
+     [
+      "\"저장 장소가 프로그램에 할당되어 있는 기간\"은?",
+      [
+       "수명(lifetime)",
+       "범위(scope)",
+       "범위 구멍(scope hole)"
+      ],
+      "원문 48쪽: Lifetime — Period of time when location is allocated to program.",
+      [
+       "원문 그대로입니다.",
+       "범위는 텍스트 영역입니다.",
+       "가려지는 현상입니다."
+      ]
+     ],
+     [
+      "안쪽 블록의 x 선언이 바깥 x를 가리는 현상은?",
+      [
+       "범위 구멍(scope hole)",
+       "메모리 누수",
+       "댕글링 참조"
+      ],
+      "원문 48쪽: Scope hole: Inner declaration of x hides outer one."
+     ],
+     [
+      "위 예제의 두 번째 printf 출력은?",
+      [
+       "1",
+       "2",
+       "쓰레기 값"
+      ],
+      "바깥 x는 안쪽 블록 동안에도 살아 있었고 값 1을 유지합니다."
+     ]
+    ],
+    "image": "pages/pl11-48.jpg",
+    "text": "RECAP: Scope and Lifetime\n● Scope\nRegion of program text where declaration is visible\n● Lifetime\n○ Period of time when location is allocated to program\n○\n•\n•\n•\nScope hole: Inner declaration of x hides\nouter one\nLifetime of outer x includes time when\ninner block is executed\nLifetime ≠ scope\n48",
+    "quiz": [
+     "\"저장 장소가 프로그램에 할당되어 있는 기간\"은?",
+     [
+      "수명(lifetime)",
+      "범위(scope)",
+      "범위 구멍(scope hole)"
+     ],
+     "원문 48쪽: Lifetime — Period of time when location is allocated to program."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "범위는 텍스트 영역입니다.",
+     "가려지는 현상입니다."
+    ]
+   },
+   {
+    "page": 49,
+    "title": "인라인 블록과 활성 레코드",
+    "explanation": "활성 레코드는 런타임 스택에 저장되는 자료 구조로, 지역 변수 공간을 담습니다. 인라인 블록에 들어가면 레코드를 push하고 값을 넣으며, 나오면 pop합니다. (x+y), (x−y) 같은 중간 결과 공간도 필요할 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "활성 레코드(Activation Record): 런타임 스택에 저장되는 자료 구조, 지역 변수 공간을 가진다.",
+      "바깥 블록 진입: x, y 공간이 있는 레코드 push → x, y 값 설정.",
+      "안쪽 블록 진입: 레코드 push → z 값 설정.",
+      "안쪽 블록 탈출: 안쪽 레코드 pop. 바깥 블록 탈출: 바깥 레코드 pop.",
+      "변수 외에 (x+y), (x−y) 같은 중간 결과 공간이 필요할 수 있다."
+     ],
+     "analogy": "블록마다 메모 한 장(활성 레코드)을 쌓습니다. 계산 중간 값도 그 메모의 여백(중간 결과 칸)에 적습니다.",
+     "examples": [
+      {
+       "title": "원문 49쪽 순서",
+       "code": "{ int x = 0;                    Push record with space for x, y\n  int y = x+1;                  Set values of x, y\n    { int z = (x+y)*(x-y);      Push record for inner block\n                                Set value of z\n    };                          Pop record for inner block\n};                              Pop record for outer block",
+       "lang": "C",
+       "out": "",
+       "note": "오른쪽 열이 각 줄에서 스택에 일어나는 일입니다. (원문 49쪽)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "블록에 들어가면 그 블록 변수 공간을 가진 레코드를 push.",
+      "선언의 초기값을 계산해 칸에 넣는다(필요하면 중간 결과 칸 사용).",
+      "블록이 끝나면 그 레코드를 pop."
+     ],
+     "trap": [
+      "블록이 끝나는 순서는 들어간 순서의 반대입니다(안쪽 먼저 pop)."
+     ],
+     "recap": "활성 레코드 = 런타임 스택의 자료 구조(지역 변수 + 중간 결과). 블록 진입 시 push, 탈출 시 pop.",
+     "source": "PDF 49쪽"
+    },
+    "quizzes": [
+     [
+      "원문 49쪽 코드에서 가장 먼저 pop되는 레코드는?",
+      [
+       "안쪽 블록(z)의 레코드",
+       "바깥 블록(x, y)의 레코드",
+       "둘이 동시에"
+      ],
+      "후입선출: 안쪽 블록이 먼저 끝납니다."
+     ],
+     [
+      "활성 레코드에 변수 외에 필요할 수 있다고 원문이 든 것은?",
+      [
+       "(x+y), (x−y) 같은 중간 결과",
+       "소스 코드",
+       "컴파일러 정보"
+      ],
+      "원문 49쪽: intermediate results like (x+y), (x-y)."
+     ]
+    ],
+    "image": "pages/pl11-49.jpg",
+    "text": "In-line Blocks\n● Activation Record\nData structure stored on run-time stack\n○ Contains space for local variables\n● Example\n○\n{ int x = 0;\nint y = x+1;\n{ int z = (x+y)*(x–y);\n};\n};\n•\nPush record with space for x, y\nSet values of x, y\nPush record for inner block\nSet value of z\nPop record for inner block\nPop record for outer block\nMay need space for variables and intermediate results like (x+y), (x-y)\n49",
+    "quiz": [
+     "원문 49쪽 코드에서 가장 먼저 pop되는 레코드는?",
+     [
+      "안쪽 블록(z)의 레코드",
+      "바깥 블록(x, y)의 레코드",
+      "둘이 동시에"
+     ],
+     "후입선출: 안쪽 블록이 먼저 끝납니다."
+    ]
+   },
+   {
+    "page": 50,
+    "title": "인라인 블록의 활성 레코드: 제어 링크",
+    "explanation": "인라인 블록의 활성 레코드는 제어 링크(control link, 동적 링크)를 가집니다. 제어 링크는 스택에서 바로 이전 레코드를 가리켜, 블록이 끝날 때 환경 포인터를 되돌릴 수 있게 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "활성 레코드 구성: 제어 링크, 지역 변수, 중간 결과.",
+      "제어 링크(동적 링크): 스택의 이전 레코드를 가리키는 포인터.",
+      "push: 새 레코드의 제어 링크를 기존 환경 포인터(EP) 값으로 설정 → EP를 새 레코드로 설정.",
+      "pop: 현재 레코드의 제어 링크를 따라가 EP를 되돌린다.",
+      "환경 포인터(EP)는 프레임 포인터(Frame Pointer)라고도 한다."
+     ],
+     "analogy": "새 메모를 쌓을 때 \"아래 메모 위치\"를 적어 두고(제어 링크), 메모를 치울 때 그 적힌 위치로 손가락(EP)을 옮깁니다.",
+     "examples": [
+      {
+       "title": "push와 pop의 포인터 변화",
+       "code": "처음        EP → [바깥 레코드]\n\npush 안쪽:  새 레코드.제어링크 = EP(바깥)\n            EP → [안쪽 레코드] → (제어 링크) → [바깥 레코드]\n\npop 안쪽:   EP = 안쪽 레코드.제어링크\n            EP → [바깥 레코드]",
+       "lang": "",
+       "out": "",
+       "note": "제어 링크 덕분에 pop할 때 이전 레코드로 정확히 돌아갑니다. (원문 50쪽 설명 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "push: 새 레코드를 만든다.",
+      "새 레코드의 제어 링크 ← 현재 EP.",
+      "EP ← 새 레코드.",
+      "pop: EP ← 현재 레코드의 제어 링크."
+     ],
+     "trap": [
+      "제어 링크는 \"정의된 곳\"이 아니라 \"스택에서 바로 아래(이전) 레코드\"를 가리킵니다. 정의 환경을 가리키는 것은 접근 링크입니다(64쪽)."
+     ],
+     "recap": "제어 링크(동적 링크) = 스택의 이전 레코드 포인터. push: 제어 링크 ← EP, EP ← 새 레코드. pop: EP ← 제어 링크. EP = 프레임 포인터.",
+     "source": "PDF 50쪽"
+    },
+    "quizzes": [
+     [
+      "활성 레코드의 제어 링크가 가리키는 것은?",
+      [
+       "스택의 이전 활성 레코드",
+       "정의 환경의 레코드",
+       "힙의 시작"
+      ],
+      "원문 50쪽: Pointer to previous record on stack.",
+      [
+       "원문 그대로입니다.",
+       "그것은 접근 링크입니다.",
+       "힙과 무관합니다."
+      ]
+     ],
+     [
+      "레코드를 pop할 때 환경 포인터를 되돌리는 방법은?",
+      [
+       "현재 레코드의 제어 링크를 따라간다",
+       "EP를 0으로 만든다",
+       "접근 링크를 따라간다"
+      ],
+      "원문 50쪽: Follow control link of current record to reset environment pointer."
+     ],
+     [
+      "환경 포인터(EP)의 다른 이름은?",
+      [
+       "프레임 포인터(Frame Pointer)",
+       "프로그램 카운터",
+       "힙 포인터"
+      ],
+      "원문 50쪽: Environment Pointer (EP, a.k.a Frame Pointer)."
+     ]
+    ],
+    "image": "pages/pl11-50.jpg",
+    "text": "Activation Record for In-Line Block\n● Control link (dynamic link)\nPointer to previous record on stack\n● Push record on stack\n○ Set new control link to point to old\nenvironment pointer\n○ Set environment pointer to new\nrecord\n● Pop record off stack\n○ Follow control link of current record\nto reset environment pointer\n○\nControl link\nLocal variables\nIntermediate results\nControl link\nLocal variables\nIntermediate results\nEnvironment Pointer (EP,\na.k.a Frame Pointer)\n50",
+    "quiz": [
+     "활성 레코드의 제어 링크가 가리키는 것은?",
+     [
+      "스택의 이전 활성 레코드",
+      "정의 환경의 레코드",
+      "힙의 시작"
+     ],
+     "원문 50쪽: Pointer to previous record on stack."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "그것은 접근 링크입니다.",
+     "힙과 무관합니다."
+    ]
+   },
+   {
+    "page": 51,
+    "title": "예제: 인라인 블록의 활성 레코드 값",
+    "explanation": "원문 49쪽 코드를 활성 레코드 그림으로 봅니다. 바깥 레코드에 x = 0, y = 1이 들어가고, 안쪽 레코드에 x+y = 1, x−y = −1의 중간 결과와 z = −1이 들어갑니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "바깥 레코드: 제어 링크, x = 0, y = 1.",
+      "안쪽 레코드: 제어 링크(바깥 레코드를 가리킴), z, 중간 결과 x+y, x−y.",
+      "x + y = 0 + 1 = 1, x − y = 0 − 1 = −1.",
+      "z = (x+y) * (x−y) = 1 × (−1) = −1.",
+      "안쪽 블록이 끝나면 안쪽 레코드 pop, 바깥 블록이 끝나면 바깥 레코드 pop."
+     ],
+     "analogy": "바깥 메모에는 x, y를, 그 위 안쪽 메모에는 계산 과정(1, −1)과 답(z = −1)을 적은 그림입니다.",
+     "examples": [
+      {
+       "title": "원문 51쪽 레코드 그림",
+       "code": "[바깥 레코드]\n  Control link\n  x      0\n  y      1\n[안쪽 레코드]  ← EP\n  Control link → 바깥 레코드\n  z      -1\n  x+y     1\n  x-y    -1",
+       "lang": "",
+       "out": "",
+       "note": "원문 51쪽 그림을 글로 옮겼습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "x = 0, y = x + 1 = 1을 바깥 레코드에 넣는다.",
+      "안쪽 레코드를 push한다.",
+      "중간 결과 x+y = 1, x−y = −1을 계산해 안쪽 레코드에 둔다.",
+      "z = 1 × (−1) = −1."
+     ],
+     "trap": [
+      "z의 값은 0이 아니라 −1입니다. y = x + 1 = 1이기 때문입니다."
+     ],
+     "recap": "x = 0, y = 1 → x+y = 1, x−y = −1 → z = −1. 바깥 레코드(x, y), 안쪽 레코드(z, 중간 결과).",
+     "source": "PDF 51쪽"
+    },
+    "quizzes": [
+     [
+      "원문 51쪽 코드에서 z의 값은?",
+      [
+       "-1",
+       "0",
+       "1"
+      ],
+      "(0 + 1) × (0 − 1) = −1.",
+      [
+       "원문 그림 그대로입니다.",
+       "y를 0으로 잘못 계산한 값입니다.",
+       "중간 결과 x+y의 값입니다."
+      ]
+     ],
+     [
+      "중간 결과 x+y, x−y가 저장되는 레코드는?",
+      [
+       "안쪽 블록의 레코드",
+       "바깥 블록의 레코드",
+       "힙"
+      ],
+      "원문 51쪽 그림: 안쪽 레코드에 z, x+y, x−y."
+     ]
+    ],
+    "image": "pages/pl11-51.jpg",
+    "text": "Example\n{ int x = 0;\nint y = x+1;\n{ int z = (x+y)*(x–y);\n};\n};\nPush activation record with space for x, y\nSet values of x, y\nPush activation record for inner block\nSet value of z\nPop activation record for inner block\nPop activation record for outer block\nControl link\nx\n0\ny\n1\nControl link\nz\n-1\nx+y\n1\nx-y\n-1\nEnvironment Pointer\n51",
+    "quiz": [
+     "원문 51쪽 코드에서 z의 값은?",
+     [
+      "-1",
+      "0",
+      "1"
+     ],
+     "(0 + 1) × (0 − 1) = −1."
+    ],
+    "quizReasons": [
+     "원문 그림 그대로입니다.",
+     "y를 0으로 잘못 계산한 값입니다.",
+     "중간 결과 x+y의 값입니다."
+    ]
+   },
+   {
+    "page": 52,
+    "title": "프로시저의 활성 레코드",
+    "explanation": "프로시저 B는 전역 변수 x를 쓰고, 지역 변수 i를 가집니다. B를 부르는 A에도 지역 변수 x, y가 있지만, 정적 범위에서 B가 볼 수 있는 x는 정의 환경(전역)의 x뿐입니다. A의 지역 변수에는 직접 접근할 수 없습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "int x; (전역) void B(void) { int i; i = x/2; }  void A(void) { int x, y; x = y*10; B(); }  main() { A(); }",
+      "스택: 전역 환경(x) → A의 활성 레코드(x, y) → B의 활성 레코드(i).",
+      "B의 i = x/2에서 x는 B를 정의한 환경(defining environment)의 전역 x다.",
+      "호출 환경(calling environment, A)의 정보도 스택에 유지해야 한다(돌아갈 곳).",
+      "B는 정의 환경의 전역 변수만 접근할 수 있고, 호출 환경(A)의 지역 변수에 직접 접근할 수 없다 → 매개변수로 주고받아야 한다."
+     ],
+     "analogy": "B는 \"본사(전역)에서 만든 직원\"이라 본사 서류(전역 x)는 볼 수 있지만, 자기를 불러낸 A 팀의 서랍(A의 x, y)은 열 수 없습니다. 필요하면 A가 매개변수로 건네줘야 합니다.",
+     "examples": [
+      {
+       "title": "정적 범위로 x 찾기",
+       "code": "#include <stdio.h>\nint x = 8;                   /* 전역 */\nvoid B(void) {\n    int i;\n    i = x / 2;               /* 전역 x = 8 → i = 4 */\n    printf(\"%d\\n\", i);\n}\nvoid A(void) {\n    int x = 100, y = 1;      /* A의 지역 x (B에서는 안 보임) */\n    B();\n}\nint main(void) { A(); return 0; }",
+       "lang": "C",
+       "out": "4",
+       "note": "B가 A 안에서 호출되었어도 B의 x는 전역 x(8)입니다. 원문 코드는 y를 초기화하지 않고 x = y*10을 하므로 값 예시를 위해 초기값을 보충했습니다. (gcc로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "B 안에서 쓰인 이름 x를 찾는다.",
+      "B 안(지역)에 x가 없으면, B가 정의된 곳(전역)에서 찾는다 — 정적 범위.",
+      "A의 지역 x는 B의 정의 환경에 없으므로 보이지 않는다.",
+      "스택에는 A의 레코드가 B 아래에 있다(돌아갈 곳을 위해)."
+     ],
+     "trap": [
+      "스택에서 B 바로 아래에 A의 x가 있어도 정적 범위에서는 쓰이지 않습니다. 동적 범위라면 A의 x를 썼을 것입니다(보충)."
+     ],
+     "recap": "프로시저 B: 정의 환경(전역)의 x만 접근, 호출 환경(A)의 지역 변수는 직접 접근 불가(매개변수로 전달). 호출 환경 정보는 스택에 유지.",
+     "source": "PDF 52쪽"
+    },
+    "quizzes": [
+     [
+      "원문 52쪽에서 B의 i = x/2에 쓰이는 x는?",
+      [
+       "전역 변수 x(정의 환경)",
+       "A의 지역 변수 x(호출 환경)",
+       "B의 지역 변수 x"
+      ],
+      "원문 52쪽: x: global variable in defining environment.",
+      [
+       "원문 그대로입니다.",
+       "정적 범위에서는 호출 환경의 지역 변수가 보이지 않습니다.",
+       "B에는 지역 x가 없습니다."
+      ]
+     ],
+     [
+      "B가 A의 지역 변수를 쓰려면?",
+      [
+       "매개변수로 전달받아야 한다",
+       "그냥 이름으로 쓸 수 있다",
+       "전역 변수로 바꿀 수밖에 없다"
+      ],
+      "원문 52쪽: Need to communicate through parameters."
+     ],
+     [
+      "위 보충 예제의 출력은?",
+      [
+       "4",
+       "50",
+       "0"
+      ],
+      "전역 x = 8 → 8 / 2 = 4."
+     ]
+    ],
+    "image": "pages/pl11-52.jpg",
+    "text": "Activation Record for Procedures\nint x; //global\nx: global variable in\nGlobal\nvoid B(void) {\nx\ndefining environment\nenvironment\nint i;\ni = x/2;\nx\nNeed to retain\nActivation\n}\nrecord of A\ninformation in\nvoid A(void) {\ny\ncalling environment\nint x,y;\nx = y*10;\nActivation\nB();\ni\ni: local variable in\nrecord of B\n}\ncalled environment\nmain() {\nA();\n• Can only access global variables in defining environment\nreturn 0;\n• No direct access to the local variables in the calling environment\n}\n(Need to communicate through parameters.)\n52",
+    "quiz": [
+     "원문 52쪽에서 B의 i = x/2에 쓰이는 x는?",
+     [
+      "전역 변수 x(정의 환경)",
+      "A의 지역 변수 x(호출 환경)",
+      "B의 지역 변수 x"
+     ],
+     "원문 52쪽: x: global variable in defining environment."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "정적 범위에서는 호출 환경의 지역 변수가 보이지 않습니다.",
+     "B에는 지역 x가 없습니다."
+    ]
+   },
+   {
+    "page": 53,
+    "title": "프로시저 호출의 의미: 정의 환경과 호출 환경",
+    "explanation": "B의 정의 환경(정적 환경)은 전역 환경이고, 호출 환경(동적 환경)은 A의 활성 레코드입니다. 프로시저가 아닌 블록은 두 환경이 항상 같습니다. 프로시저는 여러 곳에서 불릴 수 있어 호출 환경이 여러 개일 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "정의 환경(defining, static environment): 프로시저가 정의된 곳. B의 경우 전역 환경.",
+      "호출 환경(calling, dynamic environment): 프로시저를 부른 곳. B의 경우 A의 활성 레코드.",
+      "프로시저가 아닌 블록은 정의 환경과 호출 환경이 항상 같다(정의된 자리에서 바로 실행되므로).",
+      "프로시저의 호출 환경은 몇 개일 수 있나? — 여러 개(얼마든지). 정의 환경은 하나."
+     ],
+     "analogy": "정의 환경은 \"출생지\"(하나뿐), 호출 환경은 \"지금 일하러 간 곳\"(그때그때 다름)입니다. 인라인 블록은 태어난 곳에서만 일하므로 둘이 같습니다.",
+     "examples": [
+      {
+       "title": "B를 두 곳에서 부르면",
+       "code": "int x;\nvoid B(void) { ... x ... }\nvoid A(void) { B(); }        /* 호출 환경 1: A */\nvoid C(void) { B(); }        /* 호출 환경 2: C */\nint main(void) { A(); C(); B(); return 0; }   /* 호출 환경 3: main */",
+       "lang": "C",
+       "out": "",
+       "note": "B의 정의 환경은 언제나 전역 하나지만, 호출 환경은 A, C, main 세 가지입니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "프로시저가 소스 코드에서 어디에 정의되었는지 본다 → 정의 환경(하나).",
+      "실행 중 누가 불렀는지 본다 → 호출 환경(호출마다 다름).",
+      "인라인 블록이면 둘이 같다."
+     ],
+     "trap": [
+      "정적 범위 언어에서 비지역 변수는 정의 환경에서 찾습니다. 호출 환경은 \"끝나면 돌아갈 곳\"을 위해 기억합니다."
+     ],
+     "recap": "정의 환경(정적) = 정의된 곳, 하나. 호출 환경(동적) = 부른 곳, 여러 개 가능. 블록은 둘이 항상 같다.",
+     "source": "PDF 53쪽"
+    },
+    "quizzes": [
+     [
+      "원문 52~53쪽 예제에서 B의 호출 환경(동적 환경)은?",
+      [
+       "A의 활성 레코드",
+       "전역 환경",
+       "B 자신의 활성 레코드"
+      ],
+      "원문 53쪽: Calling environment (or dynamic environment) of B is the activation record of A."
+     ],
+     [
+      "프로시저 하나가 가질 수 있는 호출 환경의 수는?",
+      [
+       "여러 개(얼마든지)",
+       "정확히 하나",
+       "0개"
+      ],
+      "원문 53쪽: many (any number of calling environments).",
+      [
+       "원문 그대로입니다.",
+       "정의 환경이 하나입니다.",
+       "호출되면 호출 환경이 있습니다."
+      ]
+     ],
+     [
+      "정의 환경과 호출 환경이 항상 같은 것은?",
+      [
+       "프로시저가 아닌(인라인) 블록",
+       "재귀 함수",
+       "전역 함수"
+      ],
+      "원문 53쪽: For blocks that are not procedures, the defining and calling environments are always the same."
+     ]
+    ],
+    "image": "pages/pl11-53.jpg",
+    "text": "Procedure Call Semantics\n● Defining environment (or static environment)\nof B is the global environment\n● Calling environment (or dynamic\nenvironment) of B is the activation record of A\n● For blocks that are not procedures, the defining\nand calling environments are always the same\n● How many calling environments can a\nprocedure have?\n○ many(any number of calling environments)\nx\nGlobal\nenvironment\nx\ny\ni\nActivation\nrecord of A\nActivation\nrecord of B\n53",
+    "quiz": [
+     "원문 52~53쪽 예제에서 B의 호출 환경(동적 환경)은?",
+     [
+      "A의 활성 레코드",
+      "전역 환경",
+      "B 자신의 활성 레코드"
+     ],
+     "원문 53쪽: Calling environment (or dynamic environment) of B is the activation record of A."
+    ]
+   },
+   {
+    "page": 54,
+    "title": "스택 기반 실행 환경과 활성 레코드의 내용",
+    "explanation": "의미상 프로시저는 선언과 실행이 분리된 블록입니다. 프로시저 호출과 반환에 필요한 실행 정보를 담는 자료 구조가 활성 레코드(스택 프레임)입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "프로시저 = 선언이 실행과 분리된 블록.",
+      "활성 레코드 = 프로시저 호출·반환에 필요한 실행 정보를 런타임 스택에 저장하는 자료 구조(스택 프레임).",
+      "내용: 매개변수, 지역 변수, 호출자의 실행 상태, 반환 주소(코드), 반환값.",
+      "제어 링크: 호출자의 활성 레코드를 가리킨다.",
+      "그림의 순서: 제어 링크 / 반환 주소 / 반환 결과 주소 / 매개변수 / 지역 변수 / 중간 결과."
+     ],
+     "analogy": "활성 레코드는 출장 갈 때 챙기는 \"출장 서류 봉투\"입니다. 받은 지시(매개변수), 작업 메모(지역 변수), 돌아갈 사무실 주소(반환 주소), 결과를 둘 곳(반환 결과 주소), 상사 연락처(제어 링크)가 들어 있습니다.",
+     "examples": [
+      {
+       "title": "활성 레코드 칸",
+       "code": "+---------------------+\n| Control link        |  → 호출자의 활성 레코드\n| Return address      |  → 돌아갈 명령어(코드 영역)\n| Return-result addr  |  → 반환값을 둘 곳\n| Parameters          |\n| Local variables     |\n| Intermediate results|\n+---------------------+   ← Environment Pointer",
+       "lang": "",
+       "out": "",
+       "note": "원문 54쪽 그림입니다. 인라인 블록 레코드(50쪽)에 반환 주소·반환 결과 주소·매개변수가 더해졌습니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출할 때 새 활성 레코드를 만든다.",
+      "매개변수, 제어 링크(호출자), 반환 주소, 반환 결과 주소를 채운다.",
+      "본문 실행 중 지역 변수·중간 결과를 쓴다.",
+      "반환할 때 결과를 반환 결과 주소에 넣고, 반환 주소로 돌아가며 레코드를 pop한다."
+     ],
+     "trap": [
+      "반환 주소는 데이터가 아니라 \"코드 영역의 위치\"를 가리킵니다(60쪽)."
+     ],
+     "recap": "활성 레코드(스택 프레임): 매개변수, 지역 변수, 호출자 실행 상태, 반환 주소, 반환값(반환 결과 주소), 제어 링크(호출자 레코드).",
+     "source": "PDF 54쪽"
+    },
+    "quizzes": [
+     [
+      "원문 54쪽에서 활성 레코드의 내용으로 들지 않은 것은?",
+      [
+       "프로그램의 소스 코드",
+       "반환 주소",
+       "매개변수"
+      ],
+      "원문 54쪽: Parameters, Local variables, Callers’ execution status, Return address, Return value, Control link."
+     ],
+     [
+      "활성 레코드의 제어 링크가 가리키는 것은?",
+      [
+       "호출자의 활성 레코드",
+       "프로시저가 정의된 곳의 레코드",
+       "반환할 명령어"
+      ],
+      "원문 54쪽: Control link: Caller’s activation record.",
+      [
+       "원문 그대로입니다.",
+       "그것은 접근 링크입니다(64쪽).",
+       "그것은 반환 주소입니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-54.jpg",
+    "text": "Stack-Based Runtime Environments\n● Semantically, a procedure is a block whose\ndeclaration is separated from its execution\n● Activation Record\n○ Data structure to store run-time stack\nneeded for procedure call and return\n○ Stack frame\n● Activation Record Content\n○ Parameters\n○ Local variables\n○ Callers’ execution status\n○ Return address (Code)\n○ Return value\n○ Control link: Caller’s activation record\nControl link\nReturn address\nReturn-result addr\nParameters\nLocal variables\nIntermediate results\nEnvironment Pointer\n54",
+    "quiz": [
+     "원문 54쪽에서 활성 레코드의 내용으로 들지 않은 것은?",
+     [
+      "프로그램의 소스 코드",
+      "반환 주소",
+      "매개변수"
+     ],
+     "원문 54쪽: Parameters, Local variables, Callers’ execution status, Return address, Return value, Control link."
+    ]
+   },
+   {
+    "page": 55,
+    "title": "활성 레코드 할당 시점: 정적 vs 동적",
+    "explanation": "초기 FORTRAN처럼 재귀가 없는 언어는 프로시저마다 활성 레코드를 하나씩 정적으로 할당할 수 있습니다. 재귀를 허용하는 현대 언어는 호출할 때마다 동적으로 할당해야 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "정적 할당: 초기 FORTRAN(자기 재귀 없음) — 프로시저마다 활성 레코드 하나.",
+      "동적 할당: 자기 재귀 프로시저가 있는 대부분의 현대 언어.",
+      "재귀가 없으면 한 프로시저가 동시에 두 번 활성화될 일이 없어 레코드 하나로 충분하다."
+     ],
+     "analogy": "정적 할당은 \"직원마다 책상 하나 고정 배정\", 동적 할당은 \"일이 생길 때마다 임시 책상을 새로 놓기\"입니다. 같은 직원이 동시에 여러 일(재귀)을 하려면 책상이 여러 개 필요합니다.",
+     "examples": [
+      {
+       "title": "재귀에는 레코드가 여러 개 필요하다",
+       "code": "fact(3) 실행 중 동시에 살아 있는 활성화:\nfact(3) → fact(2) → fact(1)\n  n=3       n=2       n=1      ← 세 개의 n이 동시에 필요\n\n정적 할당(레코드 하나)이면 n 칸이 하나뿐 → 3, 2, 1을 동시에 보관할 수 없음",
+       "lang": "",
+       "out": "",
+       "note": "그래서 재귀가 있는 언어는 활성 레코드를 호출마다 동적으로 만듭니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "언어가 재귀를 허용하는지 본다.",
+      "허용하지 않으면 프로시저마다 레코드 하나를 고정(정적)할 수 있다.",
+      "허용하면 호출마다 새 레코드를 스택에 만든다(동적)."
+     ],
+     "trap": [
+      "\"정적 할당\"은 레코드를 컴파일 시간에 자리 잡아 둔다는 뜻이고, \"정적 범위\"와는 다른 개념입니다."
+     ],
+     "recap": "정적 할당: 초기 FORTRAN(재귀 없음), 프로시저당 레코드 1개. 동적 할당: 재귀가 있는 현대 언어, 호출마다 새 레코드.",
+     "source": "PDF 55쪽"
+    },
+    "quizzes": [
+     [
+      "활성 레코드를 정적으로 할당한 언어의 예로 원문이 든 것은?",
+      [
+       "초기 FORTRAN",
+       "Java",
+       "C++"
+      ],
+      "원문 55쪽: Early FORTRAN (with no self-recursion)."
+     ],
+     [
+      "대부분의 현대 언어가 활성 레코드를 동적으로 할당하는 이유는?",
+      [
+       "자기 재귀 프로시저를 지원하기 때문",
+       "메모리를 아끼기 위해",
+       "전역 변수를 없애기 위해"
+      ],
+      "원문 55쪽: Most modern programming languages with self-recursive procedure."
+     ]
+    ],
+    "image": "pages/pl11-55.jpg",
+    "text": "Activation Record Allocation Time\n● Static Allocation of Activation Record\n○\nEarly FORTRAN (with no self-recursion)\n○\nOne activation record for each procedure\n● Dynamic Allocation of Activation Record\n○\nMost modern programming languages with self-recursive\nprocedure\n55",
+    "quiz": [
+     "활성 레코드를 정적으로 할당한 언어의 예로 원문이 든 것은?",
+     [
+      "초기 FORTRAN",
+      "Java",
+      "C++"
+     ],
+     "원문 55쪽: Early FORTRAN (with no self-recursion)."
+    ]
+   },
+   {
+    "page": 56,
+    "title": "블록 구조 언어의 특징: 재귀, 지역 변수, 비지역 변수",
+    "explanation": "블록 구조 언어는 재귀를 지원하고, 지역 변수를 호출할 때 동적으로 할당하며, 정적 범위로 비지역 변수에 접근합니다. 각각 새 활성 레코드 push, 독립 저장 공간, 정적 링크로 구현됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "재귀: 프로시저가 여러 번 활성화(호출)될 수 있다 → 호출마다 새 활성 레코드를 push.",
+      "지역 변수: 프로시저가 호출될 때 메모리를 동적으로 할당 → 재귀 단계마다 독립된 저장 공간.",
+      "비지역 변수: 정적 범위로 접근 → 정의 환경을 가리키는 정적 링크(Static Link)로 구현."
+     ],
+     "analogy": "같은 요리사(프로시저)가 동시에 여러 주문(재귀)을 받으면 주문마다 새 도마(활성 레코드)를 꺼내고, 도마 위 재료(지역 변수)는 서로 섞이지 않습니다. 공용 양념(비지역 변수)은 주방 위치표(정적 링크)를 보고 찾아갑니다.",
+     "examples": [
+      {
+       "title": "재귀 단계마다 독립된 지역 변수",
+       "code": "#include <stdio.h>\nvoid r(int n) {\n    int local = n * 10;          /* 호출마다 새 칸 */\n    if (n > 0) r(n - 1);\n    printf(\"%d \", local);        /* 각 단계의 local이 그대로 남아 있음 */\n}\nint main(void) { r(2); printf(\"\\n\"); return 0; }",
+       "lang": "C",
+       "out": "0 10 20",
+       "note": "안쪽 호출이 끝나고 돌아와도 바깥 호출의 local(10, 20)은 그대로입니다. 단계마다 다른 활성 레코드에 있기 때문입니다. (보충 예제, gcc로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출 → 새 활성 레코드 push.",
+      "그 레코드에 이 호출만의 지역 변수 공간을 둔다.",
+      "비지역 변수는 정적 링크를 따라 정의 환경에서 찾는다.",
+      "반환 → 레코드 pop."
+     ],
+     "trap": [
+      "비지역 변수 접근에 쓰는 것은 제어 링크(동적)가 아니라 정적 링크(접근 링크)입니다."
+     ],
+     "recap": "재귀 → 호출마다 새 레코드 push. 지역 변수 → 호출 시 동적 할당, 단계마다 독립. 비지역 변수 → 정적 범위, 정적 링크로 구현.",
+     "source": "PDF 56쪽"
+    },
+    "quizzes": [
+     [
+      "블록 구조 언어에서 비지역 변수 접근을 구현하는 방법은?",
+      [
+       "정의 환경을 가리키는 정적 링크",
+       "호출자를 가리키는 제어 링크",
+       "힙 포인터"
+      ],
+      "원문 56쪽: Implementation: Uses Static Links to defining environment.",
+      [
+       "원문 그대로입니다.",
+       "제어 링크는 동적 링크입니다.",
+       "힙과 무관합니다."
+      ]
+     ],
+     [
+      "위 보충 예제 r(2)의 출력은?",
+      [
+       "0 10 20",
+       "20 10 0",
+       "0 0 0"
+      ],
+      "가장 안쪽 r(0)이 먼저 출력하고, 돌아오며 10, 20이 출력됩니다."
+     ]
+    ],
+    "image": "pages/pl11-56.jpg",
+    "text": "Characteristics of Block Structured Languages\n● Recursion\n○\n○\nA procedure can be activated/called many times\nMechanism: New Activation Record pushed for each call.\n● Local variables\n○\n○\nMemory is dynamically allocated when a procedure is called\nBenefit: Independent storage for each recursive step.\n● Nonlocal variables\n○\n○\nStatic scope to access nonlocal variables\nImplementation: Uses Static Links to defining environment.\n56",
+    "quiz": [
+     "블록 구조 언어에서 비지역 변수 접근을 구현하는 방법은?",
+     [
+      "정의 환경을 가리키는 정적 링크",
+      "호출자를 가리키는 제어 링크",
+      "힙 포인터"
+     ],
+     "원문 56쪽: Implementation: Uses Static Links to defining environment."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "제어 링크는 동적 링크입니다.",
+     "힙과 무관합니다."
+    ]
+   },
+   {
+    "page": 57,
+    "title": "스택 기반 실행 환경 정리",
+    "explanation": "런타임 스택은 블록 구조 언어의 기본 실행 환경입니다. 프로시저를 호출하면 새 활성 레코드가 동적으로 만들어져 push되고, 반환하면 현재 레코드가 pop되어 이전 상태로 돌아갑니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "런타임 스택: 블록 구조 언어의 기본 실행 환경.",
+      "프로시저 호출: 새 활성 레코드(AR)를 동적으로 만들어 스택에 push.",
+      "프로시저 반환: 현재 활성 레코드를 pop해 제거하고 이전 상태를 복원."
+     ],
+     "analogy": "책상 위 서류철 쌓기입니다. 새 일을 시작하면 새 서류철을 위에 올리고, 끝나면 내려놓아 아래 서류철 작업으로 돌아갑니다.",
+     "examples": [
+      {
+       "title": "호출·반환과 스택",
+       "code": "main() → A() → B()\n\n호출 A:  [main] [A]\n호출 B:  [main] [A] [B]\n반환 B:  [main] [A]\n반환 A:  [main]",
+       "lang": "",
+       "out": "",
+       "note": "(보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출할 때 push.",
+      "실행 중에는 맨 위 레코드가 현재 프로시저.",
+      "반환할 때 pop하고 이전 레코드로 돌아간다."
+     ],
+     "trap": [
+      "반환할 때 레코드를 pop하면 그 안의 지역 변수도 함께 사라집니다(47쪽 댕글링 포인터 예)."
+     ],
+     "recap": "런타임 스택: 호출 = 새 AR 생성·push, 반환 = AR pop·이전 상태 복원.",
+     "source": "PDF 57쪽"
+    },
+    "quizzes": [
+     [
+      "프로시저가 반환될 때 런타임 스택에서 일어나는 일은?",
+      [
+       "현재 활성 레코드를 pop하고 이전 상태를 복원한다",
+       "새 활성 레코드를 push한다",
+       "스택 전체를 비운다"
+      ],
+      "원문 57쪽: Procedure Return."
+     ],
+     [
+      "main → A → B 호출 중 B 실행 시 스택 맨 위 레코드는?",
+      [
+       "B의 활성 레코드",
+       "main의 활성 레코드",
+       "A의 활성 레코드"
+      ],
+      "가장 나중에 호출된 B가 맨 위입니다."
+     ]
+    ],
+    "image": "pages/pl11-57.jpg",
+    "text": "The Stack-Based Runtime Environment\n● Runtime Stack: The fundamental execution environment for block-\nstructured languages.\n● Procedure Call: A new Activation Record (AR) is dynamically created\nand pushed onto the stack.\n● Procedure Return: The current Activation Record is popped and\nremoved from the stack, restoring the previous state.\n57",
+    "quiz": [
+     "프로시저가 반환될 때 런타임 스택에서 일어나는 일은?",
+     [
+      "현재 활성 레코드를 pop하고 이전 상태를 복원한다",
+      "새 활성 레코드를 push한다",
+      "스택 전체를 비운다"
+     ],
+     "원문 57쪽: Procedure Return."
+    ]
+   },
+   {
+    "page": 58,
+    "title": "왜 스택을 쓰는가?",
+    "explanation": "활성 레코드를 정적으로 할당할 수 없는 이유는 실행 전에는 활성화될 프로시저의 수를 모르기 때문입니다. 재귀를 지원하고, 프로시저가 시작될 때마다 독립된 레코드를 만들어야 하므로 스택을 씁니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "정적 할당 불가: 활성 프로시저의 수를 실행 전에는 알 수 없다.",
+      "재귀 지원: 프로시저가 끝나기 전에 다시 호출될 수 있다 → 이전 문맥을 보존하면서 새 문맥이 필요하다.",
+      "고유한 인스턴스: 프로시저가 시작될 때마다 별도의 활성 레코드를 만들어 지역 변수를 독립적으로 유지해야 한다."
+     ],
+     "analogy": "손님이 몇 명 올지 모르는 식당이라 테이블을 미리 고정 배치하지 않고, 손님이 올 때마다 테이블을 놓고 떠나면 치우는 방식입니다.",
+     "examples": [
+      {
+       "title": "호출 수는 입력에 따라 달라진다",
+       "code": "int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\n/* fact(3) → 레코드 3개, fact(1000) → 레코드 1000개 */",
+       "lang": "C",
+       "out": "",
+       "note": "입력 n을 알기 전에는 레코드가 몇 개 필요한지 알 수 없습니다. 그래서 정적 할당이 불가능합니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "필요한 활성 레코드 수가 실행 전에 정해지는지 본다 → 재귀가 있으면 정해지지 않는다.",
+      "호출마다 새 레코드를 만들고, 끝나면 버리는 구조가 필요하다.",
+      "이 순서(나중 호출이 먼저 끝남)에 스택이 딱 맞다."
+     ],
+     "trap": [
+      "재귀가 너무 깊으면 스택 공간이 부족해집니다(스택 오버플로, 보충 설명)."
+     ],
+     "recap": "스택을 쓰는 이유: ① 활성 프로시저 수를 실행 전에 모름(정적 할당 불가) ② 재귀(이전 문맥 보존 + 새 문맥) ③ 호출마다 고유한 레코드(독립된 지역 변수).",
+     "source": "PDF 58쪽"
+    },
+    "quizzes": [
+     [
+      "활성 레코드를 정적으로 할당할 수 없는 이유로 원문이 든 것은?",
+      [
+       "활성 프로시저의 수를 실행 전에는 알 수 없기 때문",
+       "지역 변수가 없기 때문",
+       "전역 변수가 너무 많기 때문"
+      ],
+      "원문 58쪽: the number of active procedures is unknown until runtime."
+     ],
+     [
+      "원문이 든 \"고유한 인스턴스(Unique Instances)\"의 의미는?",
+      [
+       "프로시저가 시작될 때마다 별도의 활성 레코드를 만들어 지역 변수를 독립적으로 유지한다",
+       "프로시저마다 레코드를 하나만 만든다",
+       "전역 변수를 복사한다"
+      ],
+      "원문 58쪽."
+     ]
+    ],
+    "image": "pages/pl11-58.jpg",
+    "text": "Why Use a Stack?\n● No Static Allocation\nActivation records cannot be statically allocated because the\nnumber of active procedures is unknown until runtime.\n● Recursion Support\n○ Procedures can be re-invoked before they finish. A procedure\nneeds to call itself, requiring a new context while preserving the\nold one.\n● Unique Instances\n○ A distinct Activation Record must be generated for every single\nprocedure start to maintain independent local variables.\n○\n58",
+    "quiz": [
+     "활성 레코드를 정적으로 할당할 수 없는 이유로 원문이 든 것은?",
+     [
+      "활성 프로시저의 수를 실행 전에는 알 수 없기 때문",
+      "지역 변수가 없기 때문",
+      "전역 변수가 너무 많기 때문"
+     ],
+     "원문 58쪽: the number of active procedures is unknown until runtime."
+    ]
+   },
+   {
+    "page": 59,
+    "title": "예제: fact의 활성 레코드",
+    "explanation": "fact(n) = if n <= 1 then 1 else n * fact(n−1)의 활성 레코드를 봅니다. 반환 결과 주소에는 fact(n)의 값을 넣을 위치가, 매개변수 칸에는 n이, 중간 결과 칸에는 fact(n−1)의 값이 들어갑니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "함수: fact(n) = if n <= 1 then 1 else n * fact(n−1)",
+      "반환 결과 주소(Return-result address): fact(n)의 값을 넣을 위치.",
+      "매개변수: 호출 과정(calling sequence)에서 n의 값으로 설정된다.",
+      "중간 결과(Intermediate result): fact(n−1)의 값을 담을 위치."
+     ],
+     "analogy": "각 단계의 서류 봉투에 \"내 n\", \"아래 단계에서 받아 올 답(fact(n−1)) 칸\", \"내 답을 넣어 줄 위 단계 칸의 위치\"를 적어 둡니다.",
+     "examples": [
+      {
+       "title": "fact(3)의 값 흐름",
+       "code": "fact(3): n = 3, fact(n-1) = fact(2)의 값을 기다림\n  fact(2): n = 2, fact(n-1) = fact(1)의 값을 기다림\n    fact(1): n = 1 → 1을 돌려줌 (반환 결과 주소 = fact(2) 레코드의 fact(n-1) 칸)\n  fact(2): fact(n-1) = 1 → 2 * 1 = 2를 돌려줌\nfact(3): fact(n-1) = 2 → 3 * 2 = 6",
+       "lang": "",
+       "out": "6",
+       "note": "아래 단계의 반환값이 위 단계 레코드의 중간 결과 칸(fact(n−1))에 채워집니다. (보충 예제)",
+       "error": false,
+       "outLabel": "fact(3)"
+      }
+     ],
+     "steps": [
+      "호출 과정에서 매개변수 n을 설정한다.",
+      "n <= 1이면 1을 반환 결과 주소에 넣는다.",
+      "아니면 fact(n−1)을 호출하고, 그 값을 중간 결과 칸에 받는다.",
+      "n * (중간 결과)를 반환 결과 주소에 넣는다."
+     ],
+     "trap": [
+      "반환 결과 주소는 \"내 결과를 넣을 곳\", 중간 결과 fact(n−1)은 \"아래 호출의 결과를 받을 곳\"입니다."
+     ],
+     "recap": "fact 활성 레코드: 반환 결과 주소(fact(n)을 넣을 곳), 매개변수 n, 중간 결과 fact(n−1).",
+     "source": "PDF 59쪽"
+    },
+    "quizzes": [
+     [
+      "fact의 활성 레코드에서 중간 결과 칸에 들어가는 것은?",
+      [
+       "fact(n−1)의 값",
+       "n의 값",
+       "반환 주소"
+      ],
+      "원문 59쪽: Intermediate result — locations to contain value of fact(n-1)."
+     ],
+     [
+      "반환 결과 주소(Return-result address)의 의미는?",
+      [
+       "fact(n)의 값을 넣을 위치",
+       "돌아갈 명령어의 위치",
+       "호출자의 활성 레코드"
+      ],
+      "원문 59쪽: location to put fact(n).",
+      [
+       "원문 그대로입니다.",
+       "그것은 반환 주소입니다.",
+       "그것은 제어 링크입니다."
+      ]
+     ]
+    ],
+    "image": "pages/pl11-59.jpg",
+    "text": "Example\n● Function\nfact(n) = if n <= 1 then 1\nelse n * fact (n-1)\n● Return-result address\n○ location to put fact(n)\n● Parameters\n○ set to value of n by calling\nsequence\n● Intermediate result\n○ locations to contain value of\nfact(n-1)\nControl link\nReturn address\nReturn-result addr\nParameters\nLocal variables\nIntermediate results\nEnvironment Pointer\n59",
+    "quiz": [
+     "fact의 활성 레코드에서 중간 결과 칸에 들어가는 것은?",
+     [
+      "fact(n−1)의 값",
+      "n의 값",
+      "반환 주소"
+     ],
+     "원문 59쪽: Intermediate result — locations to contain value of fact(n-1)."
+    ]
+   },
+   {
+    "page": 60,
+    "title": "함수 호출: fact(k)의 활성 레코드",
+    "explanation": "fact(k)를 호출하면 제어 링크, 반환 주소, 반환 결과 주소, 매개변수 n = k, 중간 결과 fact(n−1) 칸을 가진 활성 레코드가 만들어지고, 환경 포인터가 이 레코드를 가리킵니다. 반환 주소는 코드 영역을 가리키는 포인터입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "fact(k) 호출 → 새 레코드: Control link, Return address, Return-result addr., n = k, fact(n−1).",
+      "제어 링크와 반환 결과 주소는 호출자의 레코드 쪽을 가리킨다.",
+      "환경 포인터(EP)는 새 레코드를 가리킨다.",
+      "반환 주소: 코드 영역을 가리키는 포인터(돌아가서 실행할 명령어)."
+     ],
+     "analogy": "반환 주소는 \"읽던 책의 페이지 번호(코드 위치)\"이고, 반환 결과 주소는 \"답을 적어 줄 상대방 노트의 칸(데이터 위치)\"입니다.",
+     "examples": [
+      {
+       "title": "두 주소의 차이",
+       "code": "Return address       → 코드 영역: 호출 다음에 실행할 명령어 (예: \"n * □\" 계산 계속)\nReturn-result addr.  → 스택(데이터): 호출자 레코드의 fact(n-1) 칸",
+       "lang": "",
+       "out": "",
+       "note": "이름이 비슷하지만 하나는 코드, 하나는 데이터를 가리킵니다. (원문 60쪽 설명 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "호출자가 새 레코드를 만들고 n = k를 넣는다.",
+      "제어 링크 ← 호출자 레코드, 반환 주소 ← 호출 다음 명령어, 반환 결과 주소 ← 결과 받을 칸.",
+      "EP를 새 레코드로 옮긴다.",
+      "본문 실행 후 결과를 반환 결과 주소에 쓰고 반환 주소로 돌아간다."
+     ],
+     "trap": [
+      "반환 주소는 데이터 칸이 아니라 코드 영역을 가리킵니다(원문: pointer into code segment)."
+     ],
+     "recap": "fact(k) 레코드: 제어 링크, 반환 주소(코드 영역 포인터), 반환 결과 주소, n = k, fact(n−1). EP가 이 레코드를 가리킴.",
+     "source": "PDF 60쪽"
+    },
+    "quizzes": [
+     [
+      "원문 60쪽에서 반환 주소(Return address)가 가리키는 곳은?",
+      [
+       "코드 영역",
+       "힙",
+       "전역 변수 영역"
+      ],
+      "원문 60쪽: Return address: pointer into code segment."
+     ],
+     [
+      "fact(k) 호출 직후 환경 포인터가 가리키는 것은?",
+      [
+       "fact(k)의 새 활성 레코드",
+       "호출자의 활성 레코드",
+       "코드 영역"
+      ],
+      "원문 60쪽 그림: Environment Pointer → 새 레코드."
+     ]
+    ],
+    "image": "pages/pl11-60.jpg",
+    "text": "Function Call\nfact(k)\nfact(n) = if n <= 1 then 1\nelse n * fact (n-1)\nControl link\nReturn address\nReturn-result addr.\nn\nk\nfact(n-1)\nReturn address: pointer into code segment\nEnvironment Pointer\n60",
+    "quiz": [
+     "원문 60쪽에서 반환 주소(Return address)가 가리키는 곳은?",
+     [
+      "코드 영역",
+      "힙",
+      "전역 변수 영역"
+     ],
+     "원문 60쪽: Return address: pointer into code segment."
+    ]
+   },
+   {
+    "page": 61,
+    "title": "함수 호출과 반환: fact(3)의 스택",
+    "explanation": "fact(3)을 부르면 fact(3), fact(2), fact(1)의 레코드가 차례로 쌓입니다. fact(1)이 1을 돌려주면 fact(2)의 fact(n−1) 칸이 1, fact(2)가 2를 돌려주면 fact(3)의 fact(n−1) 칸이 2가 됩니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "fact(3) 레코드: n = 3, fact(n−1) = 2 (fact(2)가 돌려준 값).",
+      "fact(2) 레코드: n = 2, fact(n−1) = 1 (fact(1)이 돌려준 값).",
+      "fact(1) 레코드: n = 1 — 기저 사례라 1을 바로 돌려준다.",
+      "각 레코드의 제어 링크는 호출자 레코드를, 반환 결과 주소는 호출자의 fact(n−1) 칸을 가리킨다.",
+      "최종: fact(3) = 3 × 2 = 6."
+     ],
+     "analogy": "세 층으로 쌓인 서류철입니다. 맨 위(fact(1))가 답 1을 아래 서류철의 빈칸에 적고 치워지면, 그 아래(fact(2))가 2를 계산해 다시 아래 빈칸에 적고 치워집니다.",
+     "examples": [
+      {
+       "title": "반환 순서",
+       "code": "push fact(3)  n=3\npush fact(2)  n=2\npush fact(1)  n=1 → return 1   → fact(2).fact(n-1) = 1, pop fact(1)\nfact(2): 2*1 = 2 → return 2   → fact(3).fact(n-1) = 2, pop fact(2)\nfact(3): 3*2 = 6 → return 6   → pop fact(3)",
+       "lang": "",
+       "out": "6",
+       "note": "원문 61쪽 그림의 값(2, 1)이 어떻게 채워지는지 보여 줍니다.",
+       "error": false,
+       "outLabel": "fact(3)"
+      }
+     ],
+     "steps": [
+      "fact(3) → fact(2) → fact(1) 순서로 레코드를 push한다.",
+      "fact(1)이 1을 fact(2)의 fact(n−1) 칸에 넣고 pop.",
+      "fact(2)가 2 × 1 = 2를 fact(3)의 fact(n−1) 칸에 넣고 pop.",
+      "fact(3)이 3 × 2 = 6을 돌려준다."
+     ],
+     "trap": [
+      "원문 그림은 fact(1) 레코드의 fact(n−1) 칸에도 1이 적혀 있지만, fact(1)은 n <= 1이라 fact(0)을 부르지 않으므로 이 칸은 쓰이지 않습니다(검토 메모)."
+     ],
+     "recap": "fact(3): 레코드 3개(n = 3, 2, 1) push → fact(1)이 1 반환 → fact(2)의 fact(n−1) = 1 → fact(3)의 fact(n−1) = 2 → 6.",
+     "source": "PDF 61쪽"
+    },
+    "quizzes": [
+     [
+      "원문 61쪽 그림에서 fact(3) 레코드의 fact(n−1) 칸 값은?",
+      [
+       "2",
+       "1",
+       "6"
+      ],
+      "fact(2)가 돌려준 값 2입니다.",
+      [
+       "원문 그림 그대로입니다.",
+       "fact(2) 레코드의 값입니다.",
+       "fact(3)의 최종값입니다."
+      ]
+     ],
+     [
+      "fact(3) 실행 중 스택에 동시에 쌓이는 fact 레코드의 최대 개수는?",
+      [
+       "3",
+       "1",
+       "6"
+      ],
+      "fact(3), fact(2), fact(1)이 동시에 쌓입니다."
+     ],
+     [
+      "가장 먼저 pop되는 레코드는?",
+      [
+       "fact(1)",
+       "fact(3)",
+       "fact(2)"
+      ],
+      "가장 나중에 push된 fact(1)이 먼저 반환합니다."
+     ]
+    ],
+    "review": {
+     "original": "원문 61쪽 그림: fact(1) 레코드의 fact(n-1) 칸에 1이 적혀 있음",
+     "checked": "fact(1)은 n <= 1이라 바로 1을 돌려주고 fact(0)을 호출하지 않으므로, fact(1) 레코드의 fact(n-1) 칸은 쓰이지 않습니다. 그림의 1은 fact(1)이 돌려주는 값(반환 결과)을 나타낸 것으로 보입니다. fact(3)의 2, fact(2)의 1은 맞습니다.",
+     "label": "그림 확인",
+     "ask": "필요하면 강의에서 확인하세요."
+    },
+    "image": "pages/pl11-61.jpg",
+    "text": "Function Call and Return\nfact(3)\nControl link\nReturn-result addr.\nfact(n) = if n <= 1 then 1\nelse n * fact (n-1)\nfact(2)\nn\n3\nfact(n-1)\n2\nControl link\nReturn-result addr.\nfact(1)\nn\n2\nfact(n-1)\n1\nControl link\nReturn-result addr.\nn\n1\nfact(n-1)\n1\n61",
+    "quiz": [
+     "원문 61쪽 그림에서 fact(3) 레코드의 fact(n−1) 칸 값은?",
+     [
+      "2",
+      "1",
+      "6"
+     ],
+     "fact(2)가 돌려준 값 2입니다."
+    ],
+    "quizReasons": [
+     "원문 그림 그대로입니다.",
+     "fact(2) 레코드의 값입니다.",
+     "fact(3)의 최종값입니다."
+    ]
+   },
+   {
+    "page": 62,
+    "title": "지역 변수의 오프셋: ep + offset",
+    "explanation": "지역 변수는 정적으로(컴파일 시간에) 정해진 크기와 순서가 있으므로, 활성 레코드의 시작을 기준으로 항상 같은 위치(오프셋)에 놓입니다. 그래서 지역 변수의 주소는 ep + offset으로 구할 수 있습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "지역 변수의 오프셋: 활성 레코드 시작에서 항상 같은 위치에 할당된다.",
+      "이유: 지역 변수 선언은 정적이기 때문(컴파일 시간에 크기·순서를 안다).",
+      "지역 변수의 주소 = ep + offset.",
+      "Figure 10.12: p의 활성 레코드 — 제어 링크, 반환 주소, int 매개변수 y, int 변수 i, char 변수 c. y, i, c의 오프셋이 표시되어 있다."
+     ],
+     "analogy": "사물함 줄 번호(ep)는 호출마다 달라도, \"그 줄에서 세 번째 칸에 i\"라는 위치(offset)는 항상 같습니다. 그래서 줄 번호 + 칸 번호로 바로 찾습니다.",
+     "examples": [
+      {
+       "title": "p의 활성 레코드 오프셋(그림 10.12 정리)",
+       "code": "void p(int y) { int i = x; char c; ... }\n\noffset 0  : control link\noffset 1  : return address\noffset 2  : y   (int 매개변수)   ← offset of y\noffset 3  : i   (int 변수)       ← offset of i\noffset 4  : c   (char 변수)      ← offset of c\n\ni의 주소 = ep + offset(i)",
+       "lang": "",
+       "out": "",
+       "note": "칸 번호는 설명을 위한 예시이고, 실제 오프셋은 각 칸의 바이트 크기에 따라 정해집니다. 핵심은 \"호출마다 ep는 달라도 offset은 같다\"입니다. (원문 62쪽 그림 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "컴파일러가 활성 레코드 안 각 지역 변수의 오프셋을 정한다.",
+      "실행 중 ep는 현재 활성 레코드를 가리킨다.",
+      "지역 변수 접근 = ep + 그 변수의 오프셋."
+     ],
+     "trap": [
+      "재귀로 p가 여러 번 활성화되어도 오프셋은 같고 ep만 다릅니다."
+     ],
+     "recap": "지역 변수 오프셋은 정적으로 정해져 활성 레코드 시작 기준 항상 같은 위치 → 주소 = ep + offset.",
+     "source": "PDF 62쪽"
+    },
+    "quizzes": [
+     [
+      "지역 변수의 주소를 구하는 식은?",
+      [
+       "ep + offset",
+       "pc + offset",
+       "heap + offset"
+      ],
+      "원문 62쪽: local variable’s address: ep + offset.",
+      [
+       "원문 그대로입니다.",
+       "pc는 명령어 위치입니다.",
+       "지역 변수는 힙이 아닙니다."
+      ]
+     ],
+     [
+      "지역 변수의 오프셋이 활성 레코드마다 같은 이유는?",
+      [
+       "지역 변수 선언이 정적(컴파일 시간에 결정)이기 때문",
+       "모든 변수가 전역이기 때문",
+       "힙에 저장되기 때문"
+      ],
+      "원문 62쪽: (because they are static)."
+     ]
+    ],
+    "image": "pages/pl11-62.jpg",
+    "text": "Stack-Based Runtime\nEnvironments\n● The offset of the local variable\nallocated the same position\nin the activation record\nrelative to the beginning\nof the record\n○ (because they are static)\n● local variable’s address:\n○ ep + offset\n○\n62",
+    "quiz": [
+     "지역 변수의 주소를 구하는 식은?",
+     [
+      "ep + offset",
+      "pc + offset",
+      "heap + offset"
+     ],
+     "원문 62쪽: local variable’s address: ep + offset."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "pc는 명령어 위치입니다.",
+     "지역 변수는 힙이 아닙니다."
+    ]
+   },
+   {
+    "page": 63,
+    "title": "오프셋 예제 코드: p, q, main",
+    "explanation": "62쪽 그림 10.12의 활성 레코드가 나온 코드입니다. main이 q(2)를 부르고, q가 p(1)을 부릅니다. p의 매개변수 y와 지역 변수 i, c가 p의 활성 레코드에 오프셋 순서로 놓입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "int x; (전역)",
+      "void p(int y) { int i = x; char c; … }",
+      "void q(int a) { int x; … p(1); }",
+      "main() { q(2); return 0; }",
+      "p의 i = x에서 x는 정적 범위로 전역 x다(q의 지역 x가 아니다)."
+     ],
+     "analogy": "62쪽은 서류 봉투(활성 레코드)의 칸 배치도, 63쪽은 그 봉투가 쓰이는 실제 업무 흐름입니다.",
+     "examples": [
+      {
+       "title": "호출 시 스택",
+       "code": "main() 호출 → [main]\nq(2)         → [main] [q: a=2, x]\np(1)         → [main] [q: a=2, x] [p: y=1, i, c]   ← ep\n\np의 i = x: 정적 범위 → 전역 x (q의 x 아님)",
+       "lang": "",
+       "out": "",
+       "note": "스택에서 p 바로 아래 q의 x가 있어도, p가 정의된 곳(전역)의 x를 씁니다. 52쪽 B·A 예제와 같은 구조입니다. (원문 63쪽 코드 풀이)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "main → q(2) → p(1) 순서로 레코드를 push한다.",
+      "p의 레코드에 y = 1, i, c 칸이 오프셋 순서로 있다.",
+      "i = x의 x는 p의 정의 환경(전역)에서 찾는다."
+     ],
+     "trap": [
+      "q의 지역 변수 x와 전역 x는 이름만 같은 다른 변수입니다."
+     ],
+     "recap": "main → q(2) → p(1). p의 레코드: y, i, c(그림 10.12의 오프셋). p의 x는 전역 x(정적 범위).",
+     "source": "PDF 63쪽"
+    },
+    "quizzes": [
+     [
+      "원문 63쪽 코드에서 p가 호출될 때 스택 순서(아래 → 위)는?",
+      [
+       "main → q → p",
+       "p → q → main",
+       "q → main → p"
+      ],
+      "main이 q(2)를, q가 p(1)을 부릅니다."
+     ],
+     [
+      "p의 int i = x;에서 x는? (정적 범위)",
+      [
+       "전역 x",
+       "q의 지역 x",
+       "p의 매개변수"
+      ],
+      "p는 전역에 정의되어 있으므로 전역 x를 봅니다."
+     ]
+    ],
+    "image": "pages/pl11-63.jpg",
+    "text": "63",
+    "quiz": [
+     "원문 63쪽 코드에서 p가 호출될 때 스택 순서(아래 → 위)는?",
+     [
+      "main → q → p",
+      "p → q → main",
+      "q → main → p"
+     ],
+     "main이 q(2)를, q가 p(1)을 부릅니다."
+    ]
+   },
+   {
+    "page": 64,
+    "title": "동적 링크(제어 링크)와 정적 링크(접근 링크)",
+    "explanation": "활성 레코드에는 두 링크가 있습니다. 제어 링크(동적 링크)는 호출자의 레코드를, 접근 링크(정적 링크)는 프로시저가 정의된 곳(어휘적 환경)의 레코드를 가리킵니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "제어 링크 = 동적 링크: 이전 활성 레코드(호출자의 레코드)를 가리킨다.",
+      "접근 링크 = 정적 링크: 비지역 변수에 접근하기 위한 링크.",
+      "어휘적(정적) 범위를 구현하려면 프로시저가 자신의 어휘적·정의 환경에 대한 링크를 유지해야 한다.",
+      "차이: 제어 링크는 프로그램의 동적 동작(누가 불렀나)에 따라, 접근 링크는 프로그램 텍스트의 정적 형태(어디에 정의되었나)에 따라 정해진다.",
+      "레코드 구성: 제어 링크, 접근 링크, 반환 주소, 반환 결과 주소, 매개변수, 지역 변수, 중간 결과."
+     ],
+     "analogy": "제어 링크는 \"나를 부른 사람의 연락처\"(돌아갈 곳), 접근 링크는 \"내가 태어난 집 주소\"(공용 물건을 찾으러 갈 곳)입니다.",
+     "examples": [
+      {
+       "title": "두 링크 비교",
+       "code": "              제어 링크 (control, dynamic)     접근 링크 (access, static)\n가리키는 곳     호출자의 활성 레코드               정의 환경의 활성 레코드\n결정 기준       실행 중 호출 관계(동적)            소스 코드 중첩 구조(정적)\n용도           반환 시 EP 복원                    비지역 변수 찾기",
+       "lang": "",
+       "out": "",
+       "note": "(원문 64쪽 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "함수가 호출되면 제어 링크 ← 호출자의 레코드.",
+      "접근 링크 ← 그 함수를 감싸 정의한 함수의 (가장 최근) 레코드.",
+      "반환할 때는 제어 링크를 따라간다.",
+      "비지역 변수를 찾을 때는 접근 링크를 따라간다."
+     ],
+     "trap": [
+      "호출자와 정의 환경이 같으면 두 링크가 같은 레코드를 가리킬 수도 있습니다. 다른 경우가 65쪽 예제입니다."
+     ],
+     "recap": "제어 링크(동적 링크) = 호출자 레코드, 동적 동작에 의존. 접근 링크(정적 링크) = 정의 환경 레코드, 정적 텍스트에 의존, 비지역 변수 접근용.",
+     "source": "PDF 64쪽"
+    },
+    "quizzes": [
+     [
+      "접근 링크(정적 링크)가 결정되는 기준은?",
+      [
+       "프로그램 텍스트의 정적 형태(어디에 정의되었나)",
+       "실행 중 호출 관계(누가 불렀나)",
+       "힙의 크기"
+      ],
+      "원문 64쪽: Access link depends on static form of program text.",
+      [
+       "원문 그대로입니다.",
+       "그것은 제어 링크의 기준입니다.",
+       "무관합니다."
+      ]
+     ],
+     [
+      "제어 링크의 다른 이름은?",
+      [
+       "동적 링크(dynamic link)",
+       "정적 링크(static link)",
+       "접근 링크(access link)"
+      ],
+      "원문 64쪽: Control link — Dynamic link."
+     ],
+     [
+      "비지역 변수에 접근할 때 따라가는 링크는?",
+      [
+       "접근 링크(정적 링크)",
+       "제어 링크(동적 링크)",
+       "반환 주소"
+      ],
+      "원문 64쪽: Access link — point to access non-local variables."
+     ]
+    ],
+    "image": "pages/pl11-64.jpg",
+    "text": "Dynamic Link and Static Link\n● Control link\n○ Dynamic link\n○ Point to the previous activation record\n(caller’s activation record)\n● Access link\n○ Static link\n○ point to access non-local variables\n○ To achieve lexical scope, a procedure\nmust maintain a link to its lexical or\ndefining environment\n● Differences\n○ Control link depends on dynamic\nbehavior of program\n○ Access link depends on static form of\nprogram text\nControl link\nAccess link\nReturn address\nReturn-result addr\nParameters\nLocal variables\nIntermediate results\nEnvironment Pointer\n64",
+    "quiz": [
+     "접근 링크(정적 링크)가 결정되는 기준은?",
+     [
+      "프로그램 텍스트의 정적 형태(어디에 정의되었나)",
+      "실행 중 호출 관계(누가 불렀나)",
+      "힙의 크기"
+     ],
+     "원문 64쪽: Access link depends on static form of program text."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "그것은 제어 링크의 기준입니다.",
+     "무관합니다."
+    ]
+   },
+   {
+    "page": 65,
+    "title": "접근 링크로 정적 범위 구현하기",
+    "explanation": "n()이 f(3)을, f가 g(12)를 호출합니다. g의 제어 링크는 호출자 f를 가리키지만, g는 전역에 정의되었으므로 접근 링크는 전역 레코드를 가리킵니다. 그래서 g의 x + z에서 x는 전역 x = 1이고 결과는 13입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "전역: int x = 1; function g(z) { return x + z; }  function n() { function f(y) { int x = y + 1; return g(x * y); }; f(3); }  n();",
+      "f(3): y = 3, x = y + 1 = 4 (f의 지역 x), g(x * y) = g(12).",
+      "g(12): z = 12. 제어 링크 → f(3) 레코드(호출자), 접근 링크 → 전역 레코드(g가 정의된 곳).",
+      "f의 접근 링크 → n() 레코드(f는 n 안에 정의), n의 접근 링크 → 전역.",
+      "g의 x + z: 접근 링크를 따라 전역 x = 1 → 1 + 12 = 13. (동적 범위였다면 f의 x = 4로 16.)"
+     ],
+     "analogy": "g는 \"전역에서 태어난 직원\"이라 f가 불러서 일하고 있어도 공용 물건(x)은 자기 고향(전역)에서 가져옵니다. f 팀의 x(4)를 쓰지 않습니다.",
+     "examples": [
+      {
+       "title": "링크와 결과",
+       "code": "레코드        제어 링크(호출자)    접근 링크(정의 환경)   변수\n전역          -                   -                    x = 1\nn()           전역                전역                  f\nf(3)          n()                 n()                  y = 3, x = 4\ng(12)         f(3)                전역                  z = 12\n\ng의 x → 접근 링크 → 전역 x = 1 → return 1 + 12 = 13",
+       "lang": "",
+       "out": "13",
+       "note": "원문 65쪽 그림의 링크를 표로 옮겼습니다. 결과 13은 정적 범위 규칙으로 계산한 값입니다(보충). 동적 범위라면 제어 링크를 따라 f의 x = 4를 찾아 16이 됩니다.",
+       "error": false,
+       "outLabel": "g(12)의 값"
+      }
+     ],
+     "steps": [
+      "각 함수가 소스에서 어디 안에 정의되었는지 본다(접근 링크).",
+      "실행 중 누가 불렀는지 본다(제어 링크).",
+      "비지역 변수 x를 찾을 때는 접근 링크를 따라간다.",
+      "g → 전역 x = 1 → 13."
+     ],
+     "trap": [
+      "g의 접근 링크가 f를 가리킨다고 착각하기 쉽습니다. g는 f 안이 아니라 전역에 정의되어 있습니다."
+     ],
+     "recap": "g(12)의 제어 링크 = f(3)(호출자), 접근 링크 = 전역(정의 환경). 정적 범위: g의 x는 전역 x = 1 → 13.",
+     "source": "PDF 65쪽"
+    },
+    "quizzes": [
+     [
+      "원문 65쪽에서 g(12)의 접근 링크가 가리키는 레코드는?",
+      [
+       "전역 레코드",
+       "f(3)의 레코드",
+       "n()의 레코드"
+      ],
+      "g는 전역에 정의되었습니다.",
+      [
+       "원문 그림 그대로입니다.",
+       "그것은 g의 제어 링크입니다.",
+       "f의 접근 링크가 가리키는 곳입니다."
+      ]
+     ],
+     [
+      "정적 범위에서 g(12)가 돌려주는 값은?",
+      [
+       "13",
+       "16",
+       "12"
+      ],
+      "전역 x = 1 + z = 12 → 13."
+     ],
+     [
+      "f(3)의 접근 링크가 가리키는 레코드는?",
+      [
+       "n()의 레코드",
+       "전역 레코드",
+       "g(12)의 레코드"
+      ],
+      "f는 n 안에 정의되어 있습니다."
+     ]
+    ],
+    "image": "pages/pl11-65.jpg",
+    "text": "Static Scope with Access Link Example\nx\n1\n{\nint x = 1;\nfunction g(z){\nreturn x+z;\n}\nfunction n(){\nfunction f(y){\nint x = y+1;\nreturn g(x*y);\n};\nf(3);\n}\nn();\n}\nn()\nControl link\nAccess link\nf\n…\nControl link\nf(3)\nAccess link\ny\n3\nx\n4\nControl link\ng(12)\nAccess link\nz\n12\n65",
+    "quiz": [
+     "원문 65쪽에서 g(12)의 접근 링크가 가리키는 레코드는?",
+     [
+      "전역 레코드",
+      "f(3)의 레코드",
+      "n()의 레코드"
+     ],
+     "g는 전역에 정의되었습니다."
+    ],
+    "quizReasons": [
+     "원문 그림 그대로입니다.",
+     "그것은 g의 제어 링크입니다.",
+     "f의 접근 링크가 가리키는 곳입니다."
+    ]
+   },
+   {
+    "page": 66,
+    "title": "지역 변수 접근",
+    "explanation": "현재 실행 중인 프로시저는 호출되어 활성 상태이고, ep가 그 활성 레코드를 가리킵니다. 그래서 지역 변수의 주소는 ep + offset, 즉 프레임 포인터 주소 + 상대 주소입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "프로시저가 호출되어 활성 상태 → ep가 현재 활성 레코드를 가리킨다.",
+      "지역 변수 주소 = ep + offset.",
+      "= 프레임 포인터의 주소 + 상대 주소(relative address)."
+     ],
+     "analogy": "지금 앉아 있는 책상(ep)에서 \"오른쪽 두 번째 서랍(offset)\"을 열면 됩니다. 다른 책상을 찾아갈 필요가 없습니다.",
+     "examples": [
+      {
+       "title": "ep가 바뀌어도 offset은 같다",
+       "code": "fact(3) 실행 중: ep = 1000, n의 offset = 12 → n의 주소 1012\nfact(2) 실행 중: ep = 1040, n의 offset = 12 → n의 주소 1052",
+       "lang": "",
+       "out": "",
+       "note": "주소 값은 설명용 예시입니다. 같은 함수의 서로 다른 활성화에서 offset은 같고 ep만 다릅니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "현재 활성 레코드의 시작(ep)을 안다.",
+      "컴파일러가 정한 변수의 offset을 더한다.",
+      "그 주소의 값을 읽거나 쓴다."
+     ],
+     "trap": [
+      "지역 변수 접근에는 링크를 따라갈 필요가 없습니다. 링크는 비지역 변수에 필요합니다(67쪽)."
+     ],
+     "recap": "지역 변수 접근: ep(현재 활성 레코드) + offset = 프레임 포인터 주소 + 상대 주소.",
+     "source": "PDF 66쪽"
+    },
+    "quizzes": [
+     [
+      "지역 변수에 접근할 때 기준이 되는 포인터는?",
+      [
+       "ep(환경 포인터, 프레임 포인터)",
+       "pc(프로그램 카운터)",
+       "접근 링크"
+      ],
+      "원문 66쪽: ep points to the current active record."
+     ],
+     [
+      "원문이 지역 변수 주소를 다르게 표현한 것은?",
+      [
+       "프레임 포인터의 주소 + 상대 주소",
+       "힙 시작 주소 + 크기",
+       "전역 변수 주소 + 1"
+      ],
+      "원문 66쪽: address of frame pointer + relative address."
+     ]
+    ],
+    "image": "pages/pl11-66.jpg",
+    "text": "Accessing Local Variables\n● Accessing local variables\n○\nsince the procedure is called and active; ep points to the current\nactive record\n● Address of local variable\n○\n○\nep + offset\naddress of frame pointer + relative address\n66",
+    "quiz": [
+     "지역 변수에 접근할 때 기준이 되는 포인터는?",
+     [
+      "ep(환경 포인터, 프레임 포인터)",
+      "pc(프로그램 카운터)",
+      "접근 링크"
+     ],
+     "원문 66쪽: ep points to the current active record."
+    ]
+   },
+   {
+    "page": 67,
+    "title": "비지역 변수 접근: 접근 체인",
+    "explanation": "비지역 변수는 정적 링크(접근 링크)를 따라 찾습니다. 정적 링크는 현재 프로시저를 선언한 프로시저(바로 감싸는 범위)를 가리키고, 링크를 차례로 따라가는 것을 접근 체인이라 합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "정적 링크(접근 링크) 사용: 정의 환경 = 현재 호출된 프로시저를 선언한 프로시저(바로 감싸는 범위)를 가리킨다.",
+      "접근 체인(Access Chain): 정적 링크를 차례로 따라가 비지역 변수를 찾는다.",
+      "비지역 변수 x의 주소 = (체인을 따라 도달한 활성 레코드의 주소) + (x의 오프셋)."
+     ],
+     "analogy": "내 책상에 없는 물건은 \"내 부서 → 상위 부서 → 본사\" 순서로 조직도(정적 링크)를 따라 올라가며 찾습니다. 찾은 사무실에서는 서랍 위치(offset)로 바로 꺼냅니다.",
+     "examples": [
+      {
+       "title": "65쪽 예제에서 체인 따라가기",
+       "code": "f(3) 안에서 n의 지역 변수를 쓴다면:\n  f의 접근 링크 1번 → n()의 레코드 → + offset\n\ng(12) 안에서 x를 쓰면:\n  g의 접근 링크 1번 → 전역 레코드 → x의 offset → x = 1",
+       "lang": "",
+       "out": "",
+       "note": "몇 번 따라갈지(중첩 깊이 차이)도 컴파일 시간에 정해집니다(보충 설명).",
+       "error": false
+      }
+     ],
+     "steps": [
+      "현재 레코드에 그 변수가 없으면 접근 링크를 한 번 따라간다.",
+      "도달한 레코드(바로 감싸는 범위)에 있는지 본다.",
+      "없으면 또 따라간다(접근 체인).",
+      "찾은 레코드 주소 + 변수 offset이 주소다."
+     ],
+     "trap": [
+      "비지역 변수를 찾을 때 제어 링크(호출자)를 따라가면 동적 범위가 되어 버립니다. 정적 범위는 접근 링크를 따라갑니다."
+     ],
+     "recap": "비지역 변수: 정적 링크(바로 감싸는 범위 = 정의 환경)를 따라가는 접근 체인. 주소 = 도달한 레코드 주소 + 변수 오프셋.",
+     "source": "PDF 67쪽"
+    },
+    "quizzes": [
+     [
+      "비지역 변수 x의 주소를 구하는 식은?",
+      [
+       "접근 체인으로 도달한 활성 레코드 주소 + x의 오프셋",
+       "ep + x의 오프셋",
+       "호출자 레코드 주소 + x의 오프셋"
+      ],
+      "원문 67쪽: addr(x) = (Address of Activation Record reached via chain) + (Offset of variable x).",
+      [
+       "원문 그대로입니다.",
+       "지역 변수의 주소입니다.",
+       "정적 범위에서는 호출자가 아니라 정의 환경을 따라갑니다."
+      ]
+     ],
+     [
+      "정적 링크가 가리키는 것은?",
+      [
+       "현재 프로시저를 선언한 프로시저(바로 감싸는 범위)",
+       "현재 프로시저를 호출한 프로시저",
+       "프로그램의 첫 명령어"
+      ],
+      "원문 67쪽: the procedure that declared the currently called procedure (the immediately enclosing scope)."
+     ]
+    ],
+    "image": "pages/pl11-67.jpg",
+    "text": "Accessing Nonlocal Variables\n● Use Static Links (Access Links).\n○\nThey point to the defining environment: the procedure that declared the currently\ncalled procedure (the immediately enclosing scope).\n● Access Chain:\nFollow the static links to locate non-local variables.\n● Address of Non-Local Variable x:\n○ addr(x) = (Address of Activation Record reached via chain) +\n(Offset of variable x)\n○\n67",
+    "quiz": [
+     "비지역 변수 x의 주소를 구하는 식은?",
+     [
+      "접근 체인으로 도달한 활성 레코드 주소 + x의 오프셋",
+      "ep + x의 오프셋",
+      "호출자 레코드 주소 + x의 오프셋"
+     ],
+     "원문 67쪽: addr(x) = (Address of Activation Record reached via chain) + (Offset of variable x)."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "지역 변수의 주소입니다.",
+     "정적 범위에서는 호출자가 아니라 정의 환경을 따라갑니다."
+    ]
+   },
+   {
+    "page": 68,
+    "title": "구분 · 동적 메모리 관리",
+    "explanation": "마지막 단원 \"Dynamic Memory Management\"의 구분 쪽입니다. 힙의 빈 공간을 어떻게 관리하는지(자유 리스트, 병합, 압축), 더 이상 쓰지 않는 공간을 어떻게 회수하는지(참조 계수, 표시-수거, stop and copy, 세대별 GC) 배웁니다.",
+    "kind": "structure",
+    "role": "구분 쪽",
+    "image": "pages/pl11-68.jpg",
+    "text": "Dynamic Memory Management\n68",
+    "quiz": null
+   },
+   {
+    "page": 69,
+    "title": "동적 메모리 관리: 스택과 힙",
+    "explanation": "C 같은 명령형 언어에서 자동 할당·해제는 스택의 활성 레코드에만 일어납니다. 힙은 프로그래머가 직접 할당하므로 가비지와 댕글링 참조 같은 문제가 생길 수 있어, Java·Python처럼 자동 가비지 컬렉션이 바람직합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "C 같은 전형적인 명령형 언어: 자동 할당·해제는 스택의 활성 레코드에만 일어난다.",
+      "힙: 프로그래머가 명시적으로 동적 메모리를 할당한다.",
+      "힙의 문제: 가비지(garbage) 생성, 댕글링 참조(dangling references).",
+      "힙에는 자동 가비지 컬렉션이 바람직하다 — Java, Python."
+     ],
+     "analogy": "스택은 \"회의가 끝나면 자동으로 치워지는 회의실\", 힙은 \"직접 빌리고 직접 반납해야 하는 창고\"입니다. 반납을 잊으면 창고가 차고(가비지), 반납한 칸을 계속 쓰면 남의 물건을 건드립니다(댕글링 참조).",
+     "examples": [
+      {
+       "title": "가비지와 댕글링 참조",
+       "code": "int *p = malloc(sizeof(int));\np = malloc(sizeof(int));   /* 첫 칸을 가리키는 포인터가 없어짐 → 가비지 */\n\nint *q = malloc(sizeof(int));\nfree(q);\n*q = 5;                    /* 해제된 칸을 사용 → 댕글링 참조(정의되지 않은 동작) */",
+       "lang": "C",
+       "out": "",
+       "note": "가비지는 \"아무도 가리키지 않지만 해제되지 않은 칸\", 댕글링 참조는 \"해제된 칸을 아직 가리키는 포인터\"입니다. 자동 GC는 가비지를 회수하고, 프로그래머가 free를 하지 않으므로 댕글링 참조도 막습니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "메모리가 스택(자동)인지 힙(수동)인지 구분한다.",
+      "힙 칸을 가리키는 포인터가 모두 사라졌는지 본다 → 가비지.",
+      "해제된 칸을 여전히 쓰는지 본다 → 댕글링 참조.",
+      "자동 GC 언어(Java, Python)는 회수를 런타임이 맡는다."
+     ],
+     "trap": [
+      "가비지와 댕글링 참조는 반대 방향의 문제입니다. 가비지는 \"해제를 너무 안 함\", 댕글링은 \"너무 일찍 해제함\"입니다."
+     ],
+     "recap": "C: 자동 관리는 스택 활성 레코드뿐. 힙은 프로그래머가 할당 → 가비지·댕글링 참조 문제 → 자동 GC가 바람직(Java, Python).",
+     "source": "PDF 69쪽"
+    },
+    "quizzes": [
+     [
+      "원문이 든 힙의 잠재적 문제는?",
+      [
+       "가비지 생성과 댕글링 참조",
+       "스택 오버플로와 재귀",
+       "구문 오류와 타입 오류"
+      ],
+      "원문 69쪽: creation of garbage and dangling references."
+     ],
+     [
+      "C에서 자동 할당·해제가 일어나는 곳은?",
+      [
+       "스택의 활성 레코드",
+       "힙",
+       "코드 영역"
+      ],
+      "원문 69쪽: automatic allocation and deallocation of storage occurs only for activation records on a stack.",
+      [
+       "원문 그대로입니다.",
+       "힙은 프로그래머가 관리합니다.",
+       "코드 영역은 할당 대상이 아닙니다."
+      ]
+     ],
+     [
+      "자동 가비지 컬렉션을 쓰는 언어로 원문이 든 것은?",
+      [
+       "Java, Python",
+       "C, C++",
+       "Fortran, Ada"
+      ],
+      "원문 69쪽."
+     ]
+    ],
+    "image": "pages/pl11-69.jpg",
+    "text": "Dynamic Memory Management\n●\nIn a typical imperative language such as C, automatic\nallocation and deallocation of storage occurs only for\nactivation records on a stack\n●\nHeap: Explicit dynamic memory allocation by programmer\n○\n○\nSuffers from a number of potential problems including the\ncreation of garbage and dangling references.\nAutomatic garbage collection is desirable for the heap\n■\nJava, Python\n69",
+    "quiz": [
+     "원문이 든 힙의 잠재적 문제는?",
+     [
+      "가비지 생성과 댕글링 참조",
+      "스택 오버플로와 재귀",
+      "구문 오류와 타입 오류"
+     ],
+     "원문 69쪽: creation of garbage and dangling references."
+    ]
+   },
+   {
+    "page": 70,
+    "title": "자동 메모리 관리의 두 범주",
+    "explanation": "자동 메모리 관리는 두 가지 일로 나뉩니다. 할당할 수 있는 빈 공간을 관리하는 일과, 더 이상 쓰지 않는 공간을 회수하는 일(가비지 컬렉션)입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "① 할당 가능한 자유 공간(free space)의 유지·관리.",
+      "② 더 이상 쓰이지 않는 저장 공간의 회수(reclamation) — 예전에는 가비지 컬렉션이라 불렀다."
+     ],
+     "analogy": "주차장 관리에 비유하면 ① \"빈자리 안내판 관리\"와 ② \"오래 방치된 차 견인\"입니다.",
+     "examples": [
+      {
+       "title": "두 범주와 다음 쪽들",
+       "code": "① 자유 공간 관리 → 71~74쪽: 자유 리스트, 할당, 반환, 병합(coalescing), 압축(compaction)\n② 저장 공간 회수 → 75~80쪽: 참조 계수, 표시-수거, stop and copy, 세대별 GC",
+       "lang": "",
+       "out": "",
+       "note": "(보충 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "새 할당 요청이 오면 → 자유 공간 관리(어디에 줄까).",
+      "쓰지 않는 공간이 생기면 → 회수(언제, 어떻게 돌려받을까)."
+     ],
+     "trap": [
+      "자유 공간 관리는 malloc/free만 쓰는 C에도 필요합니다. 회수(GC)는 자동 관리 언어의 일입니다."
+     ],
+     "recap": "자동 메모리 관리 = ① 자유 공간 유지·관리 ② 더 이상 쓰지 않는 공간 회수(가비지 컬렉션).",
+     "source": "PDF 70쪽"
+    },
+    "quizzes": [
+     [
+      "원문 70쪽의 자동 메모리 관리 두 범주는?",
+      [
+       "자유 공간 관리와 쓰지 않는 공간 회수",
+       "스택 관리와 레지스터 관리",
+       "컴파일과 링크"
+      ],
+      "원문 70쪽."
+     ],
+     [
+      "\"더 이상 쓰이지 않는 저장 공간의 회수\"를 예전에 부르던 이름은?",
+      [
+       "가비지 컬렉션",
+       "메모리 누수",
+       "스택 되감기"
+      ],
+      "원문 70쪽: previously called garbage collection."
+     ]
+    ],
+    "image": "pages/pl11-70.jpg",
+    "text": "Dynamic Memory Management\n●\nTwo categories of automatic memory management:\n○\n○\nMaintenance of free space available for allocation\nReclamation of storage no longer used (previously called\ngarbage collection)\n70",
+    "quiz": [
+     "원문 70쪽의 자동 메모리 관리 두 범주는?",
+     [
+      "자유 공간 관리와 쓰지 않는 공간 회수",
+      "스택 관리와 레지스터 관리",
+      "컴파일과 링크"
+     ],
+     "원문 70쪽."
+    ]
+   },
+   {
+    "page": 71,
+    "title": "자유 공간 유지: 자유 리스트",
+    "explanation": "실행 중인 프로그램에 주어진 연속된 메모리 블록의 빈 공간은 자유 블록 리스트로 관리하며, 연결 리스트로 구현할 수 있습니다. 자유 공간 포인터가 리스트의 시작을 가리킵니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "자유 공간은 자유 블록의 리스트(list of free blocks)로 관리한다.",
+      "연결 리스트(linked list)로 구현할 수 있다.",
+      "Figure 10.18: 회색 = 사용 중인 블록, 흰색 = 자유 블록. 자유 블록끼리 화살표로 연결되고, free space pointer가 리스트를 가리킨다."
+     ],
+     "analogy": "빈 주차 칸마다 \"다음 빈 칸은 저기\" 화살표를 붙여 두고, 입구 안내판(자유 공간 포인터)에는 첫 빈 칸만 적어 둔 것입니다.",
+     "examples": [
+      {
+       "title": "자유 리스트 그림(Figure 10.18 정리)",
+       "code": "메모리: [사용][자유][사용][자유][사용][자유]\n                ↑          ↑          ↑\nfree space pointer → 자유1 → 자유2 → 자유3",
+       "lang": "",
+       "out": "",
+       "note": "자유 블록들이 서로 떨어져 있어도 연결 리스트로 이어집니다. (원문 71쪽 그림 정리)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "free space pointer에서 시작한다.",
+      "각 자유 블록의 다음 링크를 따라간다.",
+      "리스트에 있는 블록이 현재 할당 가능한 공간이다."
+     ],
+     "trap": [
+      "자유 리스트는 사용 중인 블록이 아니라 비어 있는 블록만 연결합니다."
+     ],
+     "recap": "자유 공간 = 자유 블록의 리스트(연결 리스트), free space pointer가 시작을 가리킴.",
+     "source": "PDF 71쪽"
+    },
+    "quizzes": [
+     [
+      "원문 71쪽에서 자유 공간을 관리하는 방법은?",
+      [
+       "자유 블록의 리스트(연결 리스트)",
+       "스택",
+       "해시 테이블"
+      ],
+      "원문 71쪽: a list of free blocks — Can be done via a linked list."
+     ],
+     [
+      "Figure 10.18에서 free space pointer가 가리키는 것은?",
+      [
+       "자유 블록 리스트",
+       "사용 중인 첫 블록",
+       "스택의 맨 위"
+      ],
+      "원문 71쪽 그림."
+     ]
+    ],
+    "image": "pages/pl11-71.jpg",
+    "text": "Maintaining Free Space\n● The free space in a contiguous block of memory provided to an\nexecuting program is maintained by using a list of free blocks\n○ Can be done via a linked list\n71",
+    "quiz": [
+     "원문 71쪽에서 자유 공간을 관리하는 방법은?",
+     [
+      "자유 블록의 리스트(연결 리스트)",
+      "스택",
+      "해시 테이블"
+     ],
+     "원문 71쪽: a list of free blocks — Can be done via a linked list."
+    ]
+   },
+   {
+    "page": 72,
+    "title": "자유 공간에서 할당하기",
+    "explanation": "일정 크기의 블록을 할당해야 하면 메모리 관리자는 자유 리스트에서 충분히 큰 자유 블록을 찾고, 할당한 공간을 리스트에서 빼도록 리스트를 조정합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "할당 요청: 정해진 크기의 블록.",
+      "메모리 관리자가 자유 리스트를 검색해 충분히 큰 자유 블록을 찾는다.",
+      "찾은 블록에서 할당하고, 할당한 공간을 제거하도록 자유 리스트를 조정한다.",
+      "Figure 10.19: 새로 할당된 블록(newly allocated block)이 자유 블록 하나에서 잘려 나가고, 남은 부분이 자유 리스트에 남는다."
+     ],
+     "analogy": "주차 요청이 오면 안내판에서 차 크기에 맞는 빈 칸을 찾아 배정하고, 그 칸을 빈 칸 목록에서 지웁니다(남은 공간이 있으면 그만큼만 목록에 남김).",
+     "examples": [
+      {
+       "title": "할당 과정 예",
+       "code": "자유 리스트: [8칸] → [3칸] → [20칸]\n요청: 10칸\n\n1) 8칸: 부족  2) 3칸: 부족  3) 20칸: 충분 → 앞 10칸 할당\n자유 리스트: [8칸] → [3칸] → [10칸(남은 부분)]",
+       "lang": "",
+       "out": "",
+       "note": "처음 맞는 블록을 고르는 방식(first fit)으로 예를 들었습니다. 어떤 블록을 고를지는 구현마다 다릅니다(보충 설명).",
+       "error": false
+      }
+     ],
+     "steps": [
+      "요청 크기를 확인한다.",
+      "자유 리스트를 따라가며 충분히 큰 블록을 찾는다.",
+      "그 블록에서 요청 크기만큼 떼어 준다.",
+      "남은 부분만 자유 리스트에 남긴다."
+     ],
+     "trap": [
+      "원문의 \"allocated pace\"는 \"allocated space\"의 오타입니다."
+     ],
+     "recap": "할당: 자유 리스트에서 충분히 큰 블록을 찾아 할당하고, 그만큼을 리스트에서 뺀다.",
+     "source": "PDF 72쪽"
+    },
+    "quizzes": [
+     [
+      "메모리 관리자가 할당 요청을 처리할 때 먼저 하는 일은?",
+      [
+       "자유 리스트에서 충분히 큰 자유 블록을 찾는다",
+       "가비지 컬렉션을 실행한다",
+       "스택에 push한다"
+      ],
+      "원문 72쪽: searches the list for a free block with enough space."
+     ],
+     [
+      "할당 후 자유 리스트는?",
+      [
+       "할당한 공간을 빼도록 조정된다",
+       "그대로 둔다",
+       "모두 비운다"
+      ],
+      "원문 72쪽: adjust the free list to remove the allocated space."
+     ]
+    ],
+    "image": "pages/pl11-72.jpg",
+    "text": "Maintaining Free Space\nWhen a block of a certain size needs to be allocated, the memory manager\nsearches the list for a free block with enough space, and then adjust the free list\nto remove the allocated pace\nnewly allocated block\n72",
+    "quiz": [
+     "메모리 관리자가 할당 요청을 처리할 때 먼저 하는 일은?",
+     [
+      "자유 리스트에서 충분히 큰 자유 블록을 찾는다",
+      "가비지 컬렉션을 실행한다",
+      "스택에 push한다"
+     ],
+     "원문 72쪽: searches the list for a free block with enough space."
+    ]
+   },
+   {
+    "page": 73,
+    "title": "자유 리스트로 반환하기",
+    "explanation": "회수된 블록은 자유 리스트로 돌아갑니다(Figure 10.20). 반환 후 자유 리스트에는 새로 돌아온 블록들이 연결됩니다(Figure 10.21).",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "회수된 블록(reclaimed blocks)은 자유 리스트로 돌아간다.",
+      "Figure 10.20: 사용하던 블록 일부를 자유 리스트로 반환.",
+      "Figure 10.21: 반환 후의 자유 리스트 — 자유 블록 수가 늘어났다.",
+      "반환된 블록이 기존 자유 블록과 바로 붙어 있어도 그림 10.21처럼 따로 연결될 수 있다 → 병합이 필요(74쪽)."
+     ],
+     "analogy": "차가 빠진 칸을 빈 칸 목록에 다시 올립니다. 바로 옆 칸도 비어 있으면 두 칸을 합쳐 큰 칸으로 만들 수 있습니다(병합).",
+     "examples": [
+      {
+       "title": "반환 예",
+       "code": "반환 전: [사용A][자유][사용B][사용C][자유]\nB, C 반환\n반환 후: [사용A][자유][자유B][자유C][자유]\n\n자유 리스트: 자유 → 자유B → 자유C → 자유   (B, C, 마지막이 붙어 있어도 따로따로)",
+       "lang": "",
+       "out": "",
+       "note": "붙어 있는 자유 블록을 합치지 않으면 작은 조각이 많아집니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "더 이상 쓰지 않는 블록을 찾는다.",
+      "그 블록을 자유 리스트에 연결한다.",
+      "인접한 자유 블록이 있으면 합칠 수 있다(병합)."
+     ],
+     "trap": [
+      "원문의 \"fee list\"는 \"free list\"의 오타입니다."
+     ],
+     "recap": "회수된 블록은 자유 리스트로 반환된다(Figure 10.20, 10.21).",
+     "source": "PDF 73쪽"
+    },
+    "quizzes": [
+     [
+      "회수된 블록은 어디로 돌아가는가?",
+      [
+       "자유 리스트",
+       "스택",
+       "코드 영역"
+      ],
+      "원문 73쪽: reclaimed blocks: return to the free list."
+     ],
+     [
+      "반환된 블록 바로 옆이 자유 블록일 때 할 수 있는 일은?",
+      [
+       "두 블록을 하나로 합친다(병합)",
+       "두 블록을 모두 지운다",
+       "스택으로 옮긴다"
+      ],
+      "다음 쪽(74쪽)의 병합(coalescing)입니다."
+     ]
+    ],
+    "review": {
+     "original": "원문 73쪽 주석: \"reclaimed blocks: return to the fee list\"",
+     "checked": "\"fee list\"는 \"free list(자유 리스트)\"의 오타로 보입니다. 72쪽의 \"allocated pace\"도 \"allocated space\"의 오타입니다.",
+     "label": "오타",
+     "ask": "필요하면 강의에서 확인하세요."
+    },
+    "image": "pages/pl11-73.jpg",
+    "text": "Maintaining Free Space\nreclaimed blocks: return to the fee list\n73",
+    "quiz": [
+     "회수된 블록은 어디로 돌아가는가?",
+     [
+      "자유 리스트",
+      "스택",
+      "코드 영역"
+     ],
+     "원문 73쪽: reclaimed blocks: return to the free list."
+    ]
+   },
+   {
+    "page": 74,
+    "title": "병합(coalescing)과 압축(compaction)",
+    "explanation": "바로 인접한 자유 블록들을 합쳐 가장 큰 연속 자유 블록을 만드는 것이 병합(집약)입니다. 그래도 자유 리스트가 조각나 큰 블록 할당이 실패할 수 있어, 가끔 모든 자유 블록을 한쪽으로 모아 하나로 만드는 압축이 필요합니다. 압축은 비용이 큽니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "병합(Coalescing, 집약): 바로 인접한 자유 블록을 합쳐 가장 큰 연속 자유 블록을 만드는 과정.",
+      "자유 리스트는 조각날(fragmented) 수 있다 → 큰 블록 할당이 실패할 수 있다.",
+      "그래서 가끔 압축(Compaction)이 필요하다: 모든 자유 블록을 한쪽으로 옮겨 모으고 하나로 병합한다.",
+      "저장 공간 압축은 상당한 오버헤드가 있다(사용 중인 블록을 옮기고 포인터를 고쳐야 하므로)."
+     ],
+     "analogy": "병합은 \"붙어 있는 빈 주차 칸 두 개를 합쳐 버스 칸으로 만들기\", 압축은 \"주차된 차들을 모두 한쪽으로 밀어 넣어 반대편에 큰 빈 공간을 만들기\"입니다. 압축은 차를 다 옮겨야 해서 오래 걸립니다.",
+     "examples": [
+      {
+       "title": "조각화와 압축",
+       "code": "메모리(10칸): [사용][자유][사용][자유][자유][사용][자유][사용][자유][자유]\n자유 칸 합계 6칸, 그러나 가장 큰 연속 자유 칸은 2칸\n→ 3칸 요청은 실패 (조각화)\n\n병합:  [자유][자유] → [자유 2칸]  (인접한 것만 합칠 수 있음)\n압축:  [사용][사용][사용][사용][자유 6칸]  → 3칸 요청 성공",
+       "lang": "",
+       "out": "",
+       "note": "병합은 인접한 자유 블록만 합칠 수 있어 조각화를 다 해결하지 못합니다. 압축은 사용 중인 블록을 옮겨 해결하지만 비용이 큽니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "인접한 자유 블록이 있으면 병합한다.",
+      "자유 공간 총량은 충분한데 큰 할당이 실패하면 조각화다.",
+      "압축: 사용 중인 블록을 한쪽으로 옮기고, 자유 공간을 한 덩어리로 모은다.",
+      "옮긴 블록을 가리키던 포인터를 모두 고쳐야 하므로 비용이 크다."
+     ],
+     "trap": [
+      "병합(coalescing)과 압축(compaction)을 헷갈리기 쉽습니다. 병합은 \"인접 자유 블록 합치기\", 압축은 \"사용 중 블록을 옮겨 자유 공간 모으기\"입니다."
+     ],
+     "recap": "병합(집약) = 인접 자유 블록 합치기. 조각화 → 큰 할당 실패 → 압축(자유 블록을 한데 모아 하나로) 필요, 오버헤드 큼.",
+     "source": "PDF 74쪽"
+    },
+    "quizzes": [
+     [
+      "바로 인접한 자유 블록을 합쳐 큰 연속 블록을 만드는 과정은?",
+      [
+       "병합(coalescing, 집약)",
+       "압축(compaction)",
+       "참조 계수"
+      ],
+      "원문 74쪽.",
+      [
+       "원문 그대로입니다.",
+       "압축은 자유 블록을 옮겨 모으는 것입니다.",
+       "회수 방법입니다."
+      ]
+     ],
+     [
+      "자유 리스트가 조각나면 생길 수 있는 문제는?",
+      [
+       "큰 블록 할당이 실패할 수 있다",
+       "스택이 넘친다",
+       "컴파일 오류가 난다"
+      ],
+      "원문 74쪽: This may cause the allocation of a large block to fail."
+     ],
+     [
+      "원문이 압축(compaction)에 대해 지적한 단점은?",
+      [
+       "상당한 오버헤드가 있다",
+       "조각화를 늘린다",
+       "자유 블록을 없앤다"
+      ],
+      "원문 74쪽: Storage compaction involves considerable overhead."
+     ]
+    ],
+    "image": "pages/pl11-74.jpg",
+    "text": "Maintaining Free Space\n● Coalescing (집약): process of joining immediately adjacent blocks of\nfree memory to form the largest contiguous block of free memory\n● A free list can become fragmented\n○ This may cause the allocation of a large block to fail\n● Memory must occasionally be compacted by moving all free blocks\ntogether and coalescing them into one block\n● Storage compaction (압축) involves considerable overhead\n74",
+    "quiz": [
+     "바로 인접한 자유 블록을 합쳐 큰 연속 블록을 만드는 과정은?",
+     [
+      "병합(coalescing, 집약)",
+      "압축(compaction)",
+      "참조 계수"
+     ],
+     "원문 74쪽."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "압축은 자유 블록을 옮겨 모으는 것입니다.",
+     "회수 방법입니다."
+    ]
+   },
+   {
+    "page": 75,
+    "title": "저장 공간 회수(가비지 컬렉션)의 두 방법",
+    "explanation": "저장 블록이 더 이상 참조되지 않는다는 것을 알아내는 주요 방법은 참조 계수(reference counting)와 표시-수거(mark and sweep) 두 가지입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "주요 방법 ① 참조 계수(Reference counting).",
+      "주요 방법 ② 표시-수거(Mark and sweep).",
+      "변형으로 stop and copy(79쪽), 세대별 GC(80쪽)가 있다."
+     ],
+     "analogy": "방치된 차를 찾는 두 방법: ① 차마다 \"주인 수\"를 세어 0이 되면 바로 견인(참조 계수) ② 주차장이 꽉 차면 주인 있는 차에 모두 스티커를 붙인 뒤 스티커 없는 차를 한꺼번에 견인(표시-수거).",
+     "examples": [
+      {
+       "title": "두 방법 한눈에",
+       "code": "참조 계수     : 블록마다 참조 수를 셈, 0이 되면 즉시 회수 (eager, 부지런함)\n표시-수거     : 공간이 부족할 때 도달 가능한 것을 표시, 나머지를 회수 (lazy, 게으름)",
+       "lang": "",
+       "out": "",
+       "note": "(보충 정리, 76~78쪽에서 자세히)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "참조 수를 직접 세는지(참조 계수) 본다.",
+      "가끔 전체를 훑어 도달 가능성을 보는지(표시-수거) 본다."
+     ],
+     "trap": [
+      "두 방법은 \"언제\" 회수하는지가 다릅니다. 참조 계수는 즉시, 표시-수거는 공간이 바닥났을 때."
+     ],
+     "recap": "회수의 두 주요 방법: 참조 계수, 표시-수거.",
+     "source": "PDF 75쪽"
+    },
+    "quizzes": [
+     [
+      "원문 75쪽이 든 저장 공간 회수의 두 주요 방법은?",
+      [
+       "참조 계수와 표시-수거",
+       "병합과 압축",
+       "값 전달과 참조 전달"
+      ],
+      "원문 75쪽."
+     ],
+     [
+      "공간이 부족해질 때까지 회수를 미루는 방법은?",
+      [
+       "표시-수거(mark and sweep)",
+       "참조 계수(reference counting)",
+       "병합(coalescing)"
+      ],
+      "원문 78쪽: a lazy method."
+     ]
+    ],
+    "image": "pages/pl11-75.jpg",
+    "text": "Reclamation of Storage (Garbage Collection)\n●\nTwo main methods for recognizing when a block of storage is\nno longer referenced:\n○ Reference counting\n○ Mark and sweep\n75",
+    "quiz": [
+     "원문 75쪽이 든 저장 공간 회수의 두 주요 방법은?",
+     [
+      "참조 계수와 표시-수거",
+      "병합과 압축",
+      "값 전달과 참조 전달"
+     ],
+     "원문 75쪽."
+    ]
+   },
+   {
+    "page": 76,
+    "title": "참조 계수(1/2)",
+    "explanation": "참조 계수는 즉시(eager) 회수 방법입니다. 할당된 블록마다 다른 블록에서 그 블록을 가리키는 참조 수를 저장하는 필드가 있고, 그 수가 0이 되면 블록을 자유 리스트로 돌려보냅니다. Python, Swift, C++가 이 개념을 씁니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "참조 계수: 즉시(eager) 회수 방법.",
+      "할당된 각 블록에는 다른 블록에서의 참조 수를 저장하는 필드가 있다.",
+      "참조 수가 0으로 떨어지면 블록을 자유 리스트로 반환할 수 있다.",
+      "이 개념을 쓰는 언어: Python, Swift, C++(예: 스마트 포인터 shared_ptr)."
+     ],
+     "analogy": "도서관 책마다 \"빌려 간 사람 수\"를 적어 두고, 0명이 되는 순간 바로 서가에 돌려놓는 방식입니다.",
+     "examples": [
+      {
+       "title": "Python에서 참조 수 보기",
+       "code": "import sys\na = []\nb = a                      # 같은 리스트를 두 이름이 참조\nprint(sys.getrefcount(a))  # getrefcount 자신의 인자 참조 1개가 더해짐\ndel b\nprint(sys.getrefcount(a))",
+       "lang": "Python",
+       "out": "3\n2",
+       "note": "a, b 두 참조 + getrefcount 호출 인자 1 = 3, b를 지우면 2. 마지막 참조까지 사라지면 즉시 회수됩니다. (보충 예제, Python 3.12로 실행 확인)",
+       "error": false
+      },
+      {
+       "title": "C++ shared_ptr",
+       "code": "#include <memory>\n#include <cstdio>\nint main() {\n    auto p = std::make_shared<int>(5);\n    printf(\"%ld\\n\", p.use_count());\n    {\n        auto q = p;                       /* 참조 +1 */\n        printf(\"%ld\\n\", p.use_count());\n    }                                     /* q 소멸: 참조 -1 */\n    printf(\"%ld\\n\", p.use_count());\n}",
+       "lang": "C++",
+       "out": "1\n2\n1",
+       "note": "p까지 사라져 계수가 0이 되면 int가 즉시 해제됩니다. (보충 예제, g++로 실행 확인)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "새 참조가 생기면 블록의 계수 +1.",
+      "참조가 사라지면 계수 −1.",
+      "계수가 0이 되면 즉시 자유 리스트로 반환한다."
+     ],
+     "trap": [
+      "참조 계수는 \"즉시\" 회수하므로 쓰레기가 쌓이지 않는 장점이 있지만, 순환 참조는 회수하지 못합니다(77쪽)."
+     ],
+     "recap": "참조 계수: 즉시(eager) 방법. 블록마다 참조 수 필드, 0이 되면 자유 리스트로 반환. Python, Swift, C++.",
+     "source": "PDF 76쪽"
+    },
+    "quizzes": [
+     [
+      "참조 계수에서 블록을 회수하는 조건은?",
+      [
+       "참조 수가 0이 될 때",
+       "메모리가 부족할 때",
+       "프로그램이 끝날 때"
+      ],
+      "원문 76쪽: When count drops to 0, the block can be returned to the free list.",
+      [
+       "원문 그대로입니다.",
+       "표시-수거의 시점입니다.",
+       "그보다 훨씬 일찍 회수합니다."
+      ]
+     ],
+     [
+      "원문이 참조 계수 개념을 쓴다고 든 언어가 아닌 것은?",
+      [
+       "Fortran",
+       "Python",
+       "Swift"
+      ],
+      "원문 76쪽: Python, Swift, C++."
+     ],
+     [
+      "참조 계수는 eager와 lazy 중 어느 방법인가?",
+      [
+       "eager(즉시)",
+       "lazy(지연)",
+       "둘 다 아님"
+      ],
+      "원문 76쪽: an eager method of reclamation."
+     ]
+    ],
+    "image": "pages/pl11-76.jpg",
+    "text": "Reclamation of Storage: Reference counting (1/2)\n● Reference counting: an eager method of reclamation\n○\nEach block of allocated storage contains a field that stores the\ncount of references to that block from other blocks\n○\nWhen count drops to 0, the block can be returned to the free list\n● Python, Swift, C++ use this concept\n76",
+    "quiz": [
+     "참조 계수에서 블록을 회수하는 조건은?",
+     [
+      "참조 수가 0이 될 때",
+      "메모리가 부족할 때",
+      "프로그램이 끝날 때"
+     ],
+     "원문 76쪽: When count drops to 0, the block can be returned to the free list."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "표시-수거의 시점입니다.",
+     "그보다 훨씬 일찍 회수합니다."
+    ]
+   },
+   {
+    "page": 77,
+    "title": "참조 계수(2/2): 단점과 순환 참조",
+    "explanation": "참조 계수의 단점은 ① 계수를 저장할 추가 메모리 ② 계수를 재귀적으로 줄여야 해서 유지 비용이 큼 ③ 순환 참조가 있으면 참조되지 않는 메모리가 영원히 해제되지 않음입니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "단점 ① 계수를 저장할 추가 메모리가 필요하다.",
+      "단점 ② 계수 유지 노력이 크다 — 참조 계수를 재귀적으로 감소시켜야 하기 때문(블록 하나가 해제되면 그 블록이 가리키던 블록들의 계수도 줄여야 함).",
+      "단점 ③ 순환 참조(circular references)는 참조되지 않는 메모리를 영원히 해제하지 못하게 할 수 있다.",
+      "Figure 10.23 원형 연결 리스트: p가 머리 노드를 가리키고, 마지막 노드도 머리 노드를 가리킨다 → 머리 노드 계수 2.",
+      "p = NULL로 바꾸면 머리 노드 계수 1 → 0이 되지 않아 해제되지 않음. 프로그램에서 이 세 노드에 접근할 방법이 없는데도!"
+     ],
+     "analogy": "세 친구가 서로의 연락처만 갖고 있고 바깥세상(p)과의 연락이 끊겼습니다. 서로 \"누군가 나를 안다\"(계수 ≥ 1)고 생각하니 아무도 정리되지 않습니다.",
+     "examples": [
+      {
+       "title": "순환 참조 계수 추적",
+       "code": "p → [A] → [B] → [C] → (다시 A)\n\n계수: A = 2 (p, C),  B = 1 (A),  C = 1 (B)\np = NULL\n계수: A = 1 (C),     B = 1,       C = 1\n→ 어느 계수도 0이 아님 → 셋 다 해제되지 않음, 하지만 프로그램은 접근 불가",
+       "lang": "",
+       "out": "",
+       "note": "원문 77쪽 그림의 상황입니다. 표시-수거는 p에서 도달할 수 없는 A, B, C를 회수할 수 있습니다(78쪽).",
+       "error": false
+      }
+     ],
+     "steps": [
+      "외부 참조(p)와 내부 참조(노드끼리)를 구분해 계수를 센다.",
+      "외부 참조를 끊는다(p = NULL).",
+      "내부 순환 때문에 계수가 0이 되지 않는지 확인한다.",
+      "0이 안 되면 참조 계수만으로는 회수 불가."
+     ],
+     "trap": [
+      "\"참조 계수가 0이 아니다 = 아직 쓰는 중\"이 항상 맞지는 않습니다. 순환 참조에서는 쓸 수 없는데도 0이 아닙니다."
+     ],
+     "recap": "참조 계수의 단점: 계수용 추가 메모리, 재귀적 감소로 유지 비용 큼, 순환 참조는 해제 불가(원형 리스트: p = NULL 후에도 머리 계수 1).",
+     "source": "PDF 77쪽"
+    },
+    "quizzes": [
+     [
+      "원문 77쪽 원형 연결 리스트에서 p = NULL 후 머리 노드의 참조 계수는?",
+      [
+       "1",
+       "0",
+       "2"
+      ],
+      "원문 77쪽: reference counter: 2 => deallocation of p (p=NULL) => reference counter: 1.",
+      [
+       "원문 그대로입니다.",
+       "마지막 노드가 아직 머리를 가리킵니다.",
+       "p = NULL 전의 값입니다."
+      ]
+     ],
+     [
+      "참조 계수가 회수하지 못하는 경우는?",
+      [
+       "순환 참조",
+       "참조가 하나뿐인 블록",
+       "배열"
+      ],
+      "원문 77쪽: Circular references can cause unreferenced memory to never be deallocated."
+     ],
+     [
+      "참조 계수 유지 비용이 큰 이유로 원문이 든 것은?",
+      [
+       "참조 계수를 재귀적으로 감소시켜야 하기 때문",
+       "계수를 정렬해야 하기 때문",
+       "스택을 복사해야 하기 때문"
+      ],
+      "원문 77쪽: reference counts must be decremented recursively."
+     ]
+    ],
+    "image": "pages/pl11-77.jpg",
+    "text": "Reclamation of Storage: Reference counting (2/2)\n● Drawbacks of reference counting:\n○\n○\n○\nExtra memory required to keep the counts\nEffort to maintain the counts is fairly large, because reference\ncounts must be decremented recursively\nCircular references can cause unreferenced memory to never be\ndeallocated\nHead Node\nreference counter: 2 => deallocation of p (p=NULL) => reference counter: 1\nNever be deallocated! No way to access this three nodes from program.\n77",
+    "quiz": [
+     "원문 77쪽 원형 연결 리스트에서 p = NULL 후 머리 노드의 참조 계수는?",
+     [
+      "1",
+      "0",
+      "2"
+     ],
+     "원문 77쪽: reference counter: 2 => deallocation of p (p=NULL) => reference counter: 1."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "마지막 노드가 아직 머리를 가리킵니다.",
+     "p = NULL 전의 값입니다."
+    ]
+   },
+   {
+    "page": 78,
+    "title": "표시-수거(mark and sweep)",
+    "explanation": "표시-수거는 할당할 공간이 바닥날 때까지 회수를 미루는 게으른(lazy) 방법입니다. 첫 번째 단계에서 모든 포인터를 재귀적으로 따라가 도달한 블록을 표시하고, 두 번째 단계에서 메모리를 선형으로 훑어 표시되지 않은 블록을 자유 리스트로 돌려보냅니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "표시-수거: 할당기가 공간이 바닥날 때까지 회수를 미루는 lazy 방법.",
+      "참조될 수 있는 모든 저장 공간을 찾고, 참조되지 않는 저장 공간을 모두 자유 리스트로 옮긴다.",
+      "1단계(mark): 모든 포인터를 재귀적으로 따라가며 도달한 블록을 표시한다.",
+      "2단계(sweep): 메모리를 선형으로 훑으며 표시되지 않은 블록을 자유 리스트로 반환한다.",
+      "단점: 메모리를 두 번 훑어 처리에 상당한 지연이 생기며, 이것이 몇 분마다 일어날 수 있다."
+     ],
+     "analogy": "창고가 꽉 차면 한 번에 정리합니다. 1단계: 출입문(루트)에서 시작해 \"누군가 쓰는 물건\"에 스티커를 붙입니다. 2단계: 창고를 끝에서 끝까지 걸으며 스티커 없는 물건을 버립니다. 정리하는 동안 창고 업무가 멈춥니다.",
+     "examples": [
+      {
+       "title": "77쪽 순환 리스트에 적용",
+       "code": "루트(변수들) → … (p = NULL이라 A에 도달하는 경로 없음)\n\nmark:  루트에서 도달 가능한 블록만 표시 → A, B, C는 표시 안 됨\nsweep: 메모리를 훑으며 표시 없는 A, B, C를 자유 리스트로 반환",
+       "lang": "",
+       "out": "",
+       "note": "참조 계수와 달리 \"도달할 수 있는가\"로 판단하므로 순환 참조도 회수합니다. (보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "할당 요청이 실패할 만큼 공간이 부족해지면 시작한다.",
+      "mark: 루트(변수 등)에서 포인터를 재귀적으로 따라가며 표시.",
+      "sweep: 메모리 전체를 선형으로 훑어 표시 안 된 블록 회수.",
+      "표시를 지우고 정상 실행으로 돌아간다."
+     ],
+     "trap": [
+      "mark 단계는 \"포인터를 따라가는\" 것이고, sweep 단계는 \"메모리 처음부터 끝까지 순서대로\" 훑는 것입니다."
+     ],
+     "recap": "표시-수거: lazy(공간 부족 시). 1단계 포인터를 재귀적으로 따라가며 표시, 2단계 선형으로 훑어 미표시 블록 회수. 단점: 두 번 훑어 큰 지연.",
+     "source": "PDF 78쪽"
+    },
+    "quizzes": [
+     [
+      "표시-수거의 두 번째 단계(sweep)가 하는 일은?",
+      [
+       "메모리를 선형으로 훑어 표시되지 않은 블록을 자유 리스트로 반환",
+       "포인터를 재귀적으로 따라가며 표시",
+       "참조 수를 센다"
+      ],
+      "원문 78쪽: Second pass sweeps linearly through memory, returning unmarked blocks to the free list.",
+      [
+       "원문 그대로입니다.",
+       "첫 번째 단계(mark)입니다.",
+       "참조 계수 방법입니다."
+      ]
+     ],
+     [
+      "원문이 든 표시-수거의 단점은?",
+      [
+       "메모리를 두 번 훑어 처리 지연이 크다",
+       "순환 참조를 회수하지 못한다",
+       "계수 필드가 필요하다"
+      ],
+      "원문 78쪽: Double pass through memory causes a significant delay."
+     ],
+     [
+      "표시-수거가 회수를 시작하는 시점은?",
+      [
+       "할당기가 공간이 바닥났을 때",
+       "참조 수가 0이 될 때마다",
+       "함수가 반환될 때마다"
+      ],
+      "원문 78쪽: puts off reclaiming any storage until the allocator runs out of space."
+     ]
+    ],
+    "image": "pages/pl11-78.jpg",
+    "text": "Reclamation of Storage: Mark and Sweep\n● Mark and sweep: a lazy method that puts off reclaiming any storage until\nthe allocator runs out of space\n○ It looks for all storage that can be referenced\n○ Moves all unreferenced storage back to the free list\n● Mark and sweep occurs in two passes:\nFirst pass follows all pointers recursively and marks each block of\nstorage reached\n○ Second pass sweeps linearly through memory, returning unmarked\nblocks to the free list\n● Drawback:\n○ Double pass through memory causes a significant delay in\nprocessing, which can occur every few minutes\n○\n78",
+    "quiz": [
+     "표시-수거의 두 번째 단계(sweep)가 하는 일은?",
+     [
+      "메모리를 선형으로 훑어 표시되지 않은 블록을 자유 리스트로 반환",
+      "포인터를 재귀적으로 따라가며 표시",
+      "참조 수를 센다"
+     ],
+     "원문 78쪽: Second pass sweeps linearly through memory, returning unmarked blocks to the free list."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "첫 번째 단계(mark)입니다.",
+     "참조 계수 방법입니다."
+    ]
+   },
+   {
+    "page": 79,
+    "title": "Stop and Copy",
+    "explanation": "Stop and copy는 메모리를 두 반쪽으로 나눠 한 번에 한쪽에서만 할당하는 방법입니다. 표시 단계에서 도달한 블록을 다른 반쪽으로 복사합니다. 그래도 처리 지연은 크게 줄지 않습니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "사용 가능한 메모리를 두 반쪽으로 나누고, 한 번에 한쪽에서만 할당한다.",
+      "표시(marking) 단계에서 도달한 블록을 다른 반쪽으로 복사한다.",
+      "이것을 stop and copy라고 부른다.",
+      "처리 지연을 개선하는 데는 별 도움이 되지 않는다.",
+      "(보충) 복사하면서 살아 있는 블록이 한쪽에 빈틈없이 모이므로 자동으로 압축되는 효과가 있다. 대신 메모리의 절반만 쓸 수 있다."
+     ],
+     "analogy": "방 두 개 중 하나만 쓰다가, 정리할 때가 되면 필요한 물건만 다른 방으로 옮기고 원래 방은 통째로 비웁니다. 옮긴 방은 물건이 빈틈없이 정리되어 있지만, 방 하나는 늘 비워 둬야 합니다.",
+     "examples": [
+      {
+       "title": "두 반쪽의 역할 교대",
+       "code": "[ 반쪽 A: 사용 중 (살아 있는 것 + 가비지) ] [ 반쪽 B: 비어 있음 ]\n         ↓ stop and copy: 살아 있는 블록만 B로 복사\n[ 반쪽 A: 통째로 비움 ]                      [ 반쪽 B: 살아 있는 것만, 빈틈없이 ]\n         ↓ 이제 B에서 할당, 다음엔 반대로",
+       "lang": "",
+       "out": "",
+       "note": "(보충 예제)",
+       "error": false
+      }
+     ],
+     "steps": [
+      "메모리를 두 반쪽으로 나눈다.",
+      "한쪽에서만 할당한다.",
+      "공간이 부족하면 프로그램을 멈추고(stop), 도달한 블록을 다른 반쪽으로 복사(copy)한다.",
+      "역할을 바꿔 계속한다."
+     ],
+     "trap": [
+      "원문은 stop and copy가 \"처리 지연 개선에는 별 도움이 안 된다\"고 말합니다. 지연 문제를 줄인 것은 세대별 GC입니다(80쪽)."
+     ],
+     "recap": "Stop and copy: 메모리를 반으로 나눠 한쪽에서만 할당, 표시 단계에서 도달한 블록을 다른 쪽으로 복사. 처리 지연 개선은 미미.",
+     "source": "PDF 79쪽"
+    },
+    "quizzes": [
+     [
+      "Stop and copy에서 메모리를 나누는 방법은?",
+      [
+       "두 반쪽으로 나눠 한 번에 한쪽에서만 할당",
+       "세 세대로 나눔",
+       "스택과 힙으로 나눔"
+      ],
+      "원문 79쪽: split available memory into two halves and allocate storage only from one half at a time."
+     ],
+     [
+      "원문이 stop and copy의 효과에 대해 한 말은?",
+      [
+       "처리 지연 개선에는 별 도움이 되지 않는다",
+       "처리 지연을 완전히 없앤다",
+       "순환 참조를 만든다"
+      ],
+      "원문 79쪽: Does little to improve processing delays."
+     ]
+    ],
+    "image": "pages/pl11-79.jpg",
+    "text": "Reclamation of Storage: Stop and Copy\n● Stop and Copy\n○\n○\n○\n○\nAn alternative is to split available memory into two halves and\nallocate storage only from one half at a time\nDuring marking pass, reached blocks are copied to the other half\nCalled stop and copy\nDoes little to improve processing delays\n79",
+    "quiz": [
+     "Stop and copy에서 메모리를 나누는 방법은?",
+     [
+      "두 반쪽으로 나눠 한 번에 한쪽에서만 할당",
+      "세 세대로 나눔",
+      "스택과 힙으로 나눔"
+     ],
+     "원문 79쪽: split available memory into two halves and allocate storage only from one half at a time."
+    ]
+   },
+   {
+    "page": 80,
+    "title": "세대별 가비지 컬렉션",
+    "explanation": "세대별 가비지 컬렉션(1980년대)은 이전 방식에 영구 저장 영역을 더합니다. 충분히 오래 살아남은 객체는 영구 공간(오래된 세대)으로 복사되어 이후 회수에서 다시 검사하지 않습니다. 검색할 메모리 양이 줄어들고, 가상 메모리 시스템에서 특히 잘 동작합니다.",
+    "kind": "lesson",
+    "lesson": {
+     "core": [
+      "1980년대에 발명되었다.",
+      "이전 방식(stop and copy 등)에 영구 저장 영역(permanent storage area)을 추가한다.",
+      "충분히 오래 살아남은 객체는 영구 공간(old generation)으로 복사되고, 이후 회수 때 해제되지 않는다(검사 대상에서 빠짐).",
+      "효과: 검색해야 할 메모리 양이 줄어든다.",
+      "가상 메모리 시스템에서 특히 잘 동작한다."
+     ],
+     "analogy": "오래 쓰고 있는 가구(오래 살아남은 객체)는 \"고정 가구\" 방으로 옮겨 두고, 대청소 때는 새로 들어온 물건이 있는 방만 정리합니다. 청소할 곳이 줄어 빨라집니다.",
+     "examples": [
+      {
+       "title": "세대 구분",
+       "code": "새 객체 → [젊은 세대]  ← 자주 회수 (대부분의 객체는 금방 죽음)\n           ↓ 여러 번 살아남으면 복사\n          [오래된 세대(영구 공간)] ← 이후 회수에서 검사하지 않음\n\n→ 매번 훑는 메모리가 젊은 세대뿐이라 작아진다",
+       "lang": "",
+       "out": "",
+       "note": "\"대부분의 객체는 금방 죽는다\"는 관찰이 세대별 GC의 바탕입니다(보충 설명). Java·.NET 등의 GC가 이 방식을 씁니다.",
+       "error": false
+      }
+     ],
+     "steps": [
+      "새 객체는 일반 영역에 할당한다.",
+      "회수할 때 살아남은 횟수를 센다.",
+      "충분히 오래 살아남은 객체는 영구 공간으로 복사한다.",
+      "이후 회수는 영구 공간을 제외하고 진행한다."
+     ],
+     "trap": [
+      "원문 표현상 영구 공간의 객체는 \"이후 회수에서 해제되지 않는다\"입니다. 그래서 검색 범위가 줄어드는 것입니다."
+     ],
+     "recap": "세대별 GC(1980년대): 영구 저장 영역 추가, 오래 살아남은 객체는 영구 공간으로 복사되어 이후 회수 대상에서 제외 → 검색 메모리 감소, 가상 메모리에서 특히 효과적.",
+     "source": "PDF 80쪽"
+    },
+    "quizzes": [
+     [
+      "세대별 GC에서 충분히 오래 살아남은 객체는?",
+      [
+       "영구 공간(오래된 세대)으로 복사되어 이후 회수에서 해제되지 않는다",
+       "즉시 해제된다",
+       "스택으로 옮겨진다"
+      ],
+      "원문 80쪽.",
+      [
+       "원문 그대로입니다.",
+       "오래 산 객체는 계속 쓰일 가능성이 큽니다.",
+       "스택과 무관합니다."
+      ]
+     ],
+     [
+      "세대별 GC의 효과로 원문이 든 것은?",
+      [
+       "검색해야 할 메모리 양이 줄어든다",
+       "순환 참조를 만든다",
+       "메모리를 반으로 나눠 낭비한다"
+      ],
+      "원문 80쪽: Reduces the amount of memory to be searched."
+     ],
+     [
+      "세대별 GC가 특히 잘 동작하는 환경은?",
+      [
+       "가상 메모리 시스템",
+       "재귀가 없는 시스템",
+       "스택만 있는 시스템"
+      ],
+      "원문 80쪽: works very well, especially with a virtual memory system."
+     ]
+    ],
+    "image": "pages/pl11-80.jpg",
+    "text": "Reclamation of Storage: Generational Garbage Collection\n● Generational garbage collection: invented in 1980s\n○\nAdds a permanent storage area to the prior scheme\n○\nAllocated objects that survive long enough are copied into\npermanent space (for old generation) and never deallocated\nduring subsequent reclamations\n○\nReduces the amount of memory to be searched\n● This method works very well, especially with a virtual memory system\n80",
+    "quiz": [
+     "세대별 GC에서 충분히 오래 살아남은 객체는?",
+     [
+      "영구 공간(오래된 세대)으로 복사되어 이후 회수에서 해제되지 않는다",
+      "즉시 해제된다",
+      "스택으로 옮겨진다"
+     ],
+     "원문 80쪽."
+    ],
+    "quizReasons": [
+     "원문 그대로입니다.",
+     "오래 산 객체는 계속 쓰일 가능성이 큽니다.",
+     "스택과 무관합니다."
+    ]
+   },
+   {
+    "page": 81,
+    "title": "참고 문헌",
+    "explanation": "[1] Louden & Lambert, Programming Languages: Principles and Practice, 3rd edition, Course Technology. 이 장은 교재 10장(Control II: Procedures and Environments)에 해당합니다.",
+    "kind": "structure",
+    "role": "참고 문헌",
+    "image": "pages/pl11-81.jpg",
+    "text": "References\n[1] Programming languages principles and practice, Louden & Lambert, 3rd\nedition, Course Technology\n81",
+    "quiz": null
+   }
+  ]
  }
 ]);

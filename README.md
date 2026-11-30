@@ -304,3 +304,10 @@ Page-level Explanation / Source / Quiz links appear beside the page title and at
 - 공용 `authoring/programming-languages/plx_common.py`(book(장id)) → `build_plx.py [장id=PDF]` → `pl-course2.js`. 원고 `pl10_a~c.py`. 학습 58쪽, 문제 148개, 예제 63개. 자료 검토 3쪽(19쪽 "Call by valie" 오타, 40쪽 break 후 제어 변수 표의 선언 위치 보충, 48쪽 C 코드의 boolean 타입).
 - 코드 예제의 실행 결과는 gcc 13·clang 18·g++·javac 21로 직접 확인(10쪽 p(x, f())는 gcc 4, clang 3).
 - 문항 `exam_plx.py` → `exam-bank-pl2.js` 26개(단답 12·참거짓 9·실행 결과 5), 카드 `authoring/cards/pl10.py` 63장 + 단답 12.
+
+## 프로그래밍언어론 PL 11 Control II: 프로시저와 환경 (2026-11-30)
+
+- 원문: `PL-11-control2.pdf`(81쪽, Louden & Lambert 10장) → `original/PL-11-control2.pdf`, `pages/pl11-NN.jpg`.
+- 원고 `pl11_a~d.py` → `build_plx.py`(챕터 `pl11`). 학습 74쪽, 문제 171개, 예제 76개. 자료 검토 3쪽(32쪽 코드의 빠진 닫는 중괄호, 61쪽 fact(1) 레코드의 fact(n-1) 칸, 73쪽 "fee list"·72쪽 "allocated pace" 오타).
+- 매개변수 전달 예제(22~32쪽 C/C++/Java, 12쪽 Python)는 gcc·g++·javac 21·Python 3.13으로 직접 실행해 확인. 이름 전달·값-결과 전달은 손으로 추적한 표로 제시.
+- 문항 `exam-bank-pl2.js`에 26개 추가(단답 12·참거짓 9·실행 결과 5), 카드 `authoring/cards/pl11.py` 68장 + 단답 12.
