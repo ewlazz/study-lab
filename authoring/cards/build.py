@@ -2,7 +2,7 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import CARDS
-import dm05, dm06, dc09, dc10, dc10b, dc11, dc12, w01, w02, w06, w09, pl07, pl08, pl10, pl11  # noqa: F401  (등록 순서 = 출력 순서)
+import dm05, dm06, dc09, dc10, dc10b, dc11, dc12, w01, w02, w06, w09, pl07, pl08, pl10, pl11, dm06r  # noqa: F401  (등록 순서 = 출력 순서)
 
 ids = [c['id'] for c in CARDS]
 assert len(ids) == len(set(ids)), 'duplicate id'

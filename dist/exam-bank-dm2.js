@@ -1,0 +1,30 @@
+/* 이산수학 기말 추가 장(06 관계·10장 그래프) 문항: 단답·참거짓·계산 결과. 생성 파일: authoring/discrete-math/exam_dmx.py
+ * 모든 문항은 src 쪽 내용에 근거하며 계산 문항은 직접 계산으로 확인했다. */
+(window.EXAM_BANK=window.EXAM_BANK||[]).push(
+{"id":"dmx-dm06r-s01","course":"discrete-math","type":"short","src":["dm06r",8],"q":"집합 A에서 집합 B로 가는 관계 R은 어떤 집합의 부분집합인가? (기호로)","answer":["A × B","AxB","A×B","A*B"],"why":"정의 6-1: R ⊆ A × B."},
+{"id":"dmx-dm06r-s02","course":"discrete-math","type":"short","src":["dm06r",10],"q":"A에서 B로 가는 관계 R의 순서쌍에 실제로 나타난 두 번째 원소들의 집합을 무엇이라 하는가?","answer":["치역","range","ran(R)","ran"],"why":"정의 6-4: ran(R) = {b | (a,b) ∈ R}."},
+{"id":"dmx-dm06r-s03","course":"discrete-math","type":"short","src":["dm06r",14],"q":"관계 R의 각 순서쌍 (a,b)를 (b,a)로 뒤집어 만든 관계는?","answer":["역관계","inverse relation","R^-1","R⁻¹"],"why":"정의 6-6."},
+{"id":"dmx-dm06r-s04","course":"discrete-math","type":"short","src":["dm06r",33],"q":"모든 a ∈ A에 대해 (a,a) ∈ R인 관계는?","answer":["반사관계","reflexive relation","reflexive"],"why":"정의 6-11."},
+{"id":"dmx-dm06r-s05","course":"discrete-math","type":"short","src":["dm06r",39],"q":"(a,b) ∈ R이고 (b,a) ∈ R이면 a = b인 관계는?","answer":["반대칭관계","antisymmetric relation","antisymmetric"],"why":"정의 6-14."},
+{"id":"dmx-dm06r-s06","course":"discrete-math","type":"short","src":["dm06r",63],"q":"관계행렬로 합성관계를 계산할 때 쓰는 곱(AND·OR로 계산)의 이름은?","answer":["부울 곱","boolean product","불 곱","부울곱"],"why":"원문 63쪽: M_{S∘R} = M_R ⊙ M_S."},
+{"id":"dmx-dm06r-s07","course":"discrete-math","type":"short","src":["dm06r",81],"q":"관계 R의 대칭폐포를 R과 R⁻¹로 나타내면?","answer":["R ∪ R^-1","R∪R⁻¹","R ∪ R⁻¹","R U R^-1","RUR^-1"],"why":"정의 6-20."},
+{"id":"dmx-dm06r-s08","course":"discrete-math","type":"short","src":["dm06r",96],"q":"R ∪ R² ∪ R³ ∪ … 로 정의되는 관계 R*의 이름은?","answer":["연결관계","connectivity relation"],"why":"정의 6-22. 정리 6-2에 따라 R의 추이폐포입니다."},
+{"id":"dmx-dm06r-s09","course":"discrete-math","type":"short","src":["dm06r",105],"q":"반사·대칭·추이관계가 모두 성립하는 관계는?","answer":["동치관계","equivalence relation"],"why":"정의 6-23."},
+{"id":"dmx-dm06r-s10","course":"discrete-math","type":"short","src":["dm06r",114],"q":"반사·반대칭·추이관계가 성립하는 관계는?","answer":["부분순서관계","partial order relation","partial order","부분 순서 관계"],"why":"정의 6-25."},
+{"id":"dmx-dm06r-s11","course":"discrete-math","type":"short","src":["dm06r",122],"q":"부분순서관계에서 모든 두 원소가 비교 가능하면 그 관계를 무엇이라 하는가?","answer":["완전순서관계","total order relation","total order","전순서관계"],"why":"정의 6-28."},
+{"id":"dmx-dm06r-s12","course":"discrete-math","type":"short","src":["dm06r",123],"q":"부분순서관계를 루프와 추이 선을 생략하고 작은 원소를 아래에 그려 나타낸 도표는?","answer":["하세도표","Hasse diagram","하세 도표","hasse"],"why":"정의 6-29, 정리 6-4."},
+{"id":"dmx-dm06r-t01","course":"discrete-math","type":"tf","src":["dm06r",34],"q":"반사관계가 아닌 관계는 항상 비반사관계이다.","answer":false,"why":"고리가 일부만 있으면 반사도 비반사도 아닙니다(예제 6-9(a))."},
+{"id":"dmx-dm06r-t02","course":"discrete-math","type":"tf","src":["dm06r",44],"q":"고리만 있는 관계 {(1,1), (3,3)}은 대칭관계이면서 반대칭관계이다.","answer":true,"why":"원문 44쪽."},
+{"id":"dmx-dm06r-t03","course":"discrete-math","type":"tf","src":["dm06r",62],"q":"같은 집합 위의 두 관계 R, S에 대해 항상 R∘S = S∘R이다.","answer":false,"why":"원문 62쪽 예에서 R∘S ≠ S∘R."},
+{"id":"dmx-dm06r-t04","course":"discrete-math","type":"tf","src":["dm06r",67],"q":"관계 R이 추이관계일 필요충분조건은 모든 양의 정수 n에 대해 Rⁿ ⊆ R인 것이다.","answer":true,"why":"정리 6-1."},
+{"id":"dmx-dm06r-t05","course":"discrete-math","type":"tf","src":["dm06r",87],"q":"추이폐포는 R에 (a,b), (b,c) ∈ R인 (a,c)를 한 번만 추가하면 항상 얻어진다.","answer":false,"why":"한 번 추가(R ∪ R²)로 추이관계가 되지 않을 수 있어 반복해야 합니다(89~90쪽)."},
+{"id":"dmx-dm06r-t06","course":"discrete-math","type":"tf","src":["dm06r",111],"q":"동치관계의 서로 다른 두 동치류는 공통 원소가 없다.","answer":true,"why":"정리 6-3 (c)."},
+{"id":"dmx-dm06r-t07","course":"discrete-math","type":"tf","src":["dm06r",120],"q":"자연수 집합에서 약수 관계 a | b는 부분순서관계이다.","answer":true,"why":"예제 6-23(b)."},
+{"id":"dmx-dm06r-t08","course":"discrete-math","type":"tf","src":["dm06r",127],"q":"극대원소가 여러 개인 부분순서집합에도 최대원소가 있을 수 있다.","answer":false,"why":"극대원소들끼리는 비교 불가능하므로 최대원소가 없습니다(예제 6-25(b))."},
+{"id":"dmx-dm06r-t09","course":"discrete-math","type":"tf","src":["dm06r",109],"q":"자연수(1부터) 집합에서 R = {(a,b) | a + b ≥ 2}는 동치관계이다.","answer":true,"why":"예제 6-20(a)."},
+{"id":"dmx-dm06r-c01","course":"discrete-math","type":"code","src":["dm06r",61],"q":"A = {1,3,6}, B = {2,4,8}일 때 S∘R을 구하시오. (R 먼저, S 나중)","code":"R : A → B, R = {(1,4), (1,8), (6,2), (6,8)}\nS : B → A, S = {(2,3), (4,1), (8,6)}","answer":["{(1,1), (1,6), (6,3), (6,6)}","{(1,1),(1,6),(6,3),(6,6)}","(1,1),(1,6),(6,3),(6,6)"],"why":"1 →R 4, 8 →S 1, 6 / 6 →R 2, 8 →S 3, 6 (예제 6-12)."},
+{"id":"dmx-dm06r-c02","course":"discrete-math","type":"code","src":["dm06r",76],"q":"A = {1,2,3}에 대한 관계 R의 반사폐포를 구하시오.","code":"R = {(1,1), (1,3), (2,1), (3,2)}","answer":["{(1,1), (1,3), (2,1), (2,2), (3,2), (3,3)}","(1,1),(1,3),(2,1),(2,2),(3,2),(3,3)"],"why":"(2,2), (3,3)을 추가합니다(76쪽)."},
+{"id":"dmx-dm06r-c03","course":"discrete-math","type":"code","src":["dm06r",82],"q":"A = {1,2,3}에 대한 관계 R의 대칭폐포에 새로 추가되는 순서쌍을 모두 쓰시오.","code":"R = {(1,1), (1,3), (2,1), (3,2)}","answer":["(1,2), (2,3), (3,1)","(1,2),(2,3),(3,1)","{(1,2), (2,3), (3,1)}","{(1,2),(2,3),(3,1)}"],"why":"R⁻¹의 새 원소: (3,1), (1,2), (2,3) (82쪽)."},
+{"id":"dmx-dm06r-c04","course":"discrete-math","type":"code","src":["dm06r",94],"q":"A = {a,b,c,d}에 대한 관계 R의 추이폐포의 원소 수는?","code":"R = {(a,b), (b,c), (c,d)}","answer":["6","6개"],"why":"{(a,b),(a,c),(a,d),(b,c),(b,d),(c,d)} (예제 6-17(b))."},
+{"id":"dmx-dm06r-c05","course":"discrete-math","type":"code","src":["dm06r",112],"q":"A = {1,2,3,4}에 대한 동치관계 R의 동치류 집합을 구하시오.","code":"R = {(1,1), (1,2), (2,1), (2,2), (3,3), (3,4), (4,3), (4,4)}","answer":["{{1,2}, {3,4}}","{{1,2},{3,4}}","{1,2},{3,4}"],"why":"[1] = [2] = {1,2}, [3] = [4] = {3,4} (예제 6-21)."}
+);

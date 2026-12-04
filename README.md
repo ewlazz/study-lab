@@ -311,3 +311,10 @@ Page-level Explanation / Source / Quiz links appear beside the page title and at
 - 원고 `pl11_a~d.py` → `build_plx.py`(챕터 `pl11`). 학습 74쪽, 문제 171개, 예제 76개. 자료 검토 3쪽(32쪽 코드의 빠진 닫는 중괄호, 61쪽 fact(1) 레코드의 fact(n-1) 칸, 73쪽 "fee list"·72쪽 "allocated pace" 오타).
 - 매개변수 전달 예제(22~32쪽 C/C++/Java, 12쪽 Python)는 gcc·g++·javac 21·Python 3.13으로 직접 실행해 확인. 이름 전달·값-결과 전달은 손으로 추적한 표로 제시.
 - 문항 `exam-bank-pl2.js`에 26개 추가(단답 12·참거짓 9·실행 결과 5), 카드 `authoring/cards/pl11.py` 68장 + 단답 12.
+
+## 이산수학 06 관계 (한국어 교재 6장, 2026-12-04)
+
+- 원문: 한국어 교재 6장 관계(130쪽, 이미지 PDF) → `original/DM-06r-relations-ko.pdf`, `pages/dm06r-NN.jpg`. 텍스트가 없는 PDF라 OCR(tesseract kor+eng)과 쪽별 이미지 확인으로 원고를 썼고, 검색용 본문은 원고의 핵심 내용으로 채운다.
+- 원고 `authoring/discrete-math/dm06r_a~e.py` → `build_dmx.py`(챕터 `dm06r`, 출력 `dm-course2.js`). 학습 118쪽, 문제 245개, 예제 122개.
+- 관계 합성·거듭제곱·폐포 예제는 파이썬으로 직접 계산해 확인했다. 자료 검토 7쪽: 29쪽 방향그래프 제목·그림 불일치, 70쪽 R₁²·R₁³ 행렬 값, 87쪽 정의 6-21(R ∪ R²만 해당), 88쪽 "6.5.2 대칭폐포" 머리글, 99쪽 R² 3행, 114쪽 "동치관계"(부분순서관계가 맞음), 116쪽 (4,3)/(3,4).
+- 문항 `exam-bank-dm2.js` 26개(단답 12·참거짓 9·계산 5), 카드 `authoring/cards/dm06r.py` 52장 + 단답 12.
