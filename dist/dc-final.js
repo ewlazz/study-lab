@@ -170,31 +170,49 @@
     else if (button?.dataset.rating) grade(Number(button.dataset.rating));
   };
   const pressedDigits = new Set();
+  const trace = $('keyboard-trace');
+  const showTrace = trace && new URLSearchParams(location.search).get('keycheck') === '1';
+  const messages = [];
+  if (showTrace) trace.hidden = false;
+  function traceKey(event, digit, outcome) {
+    if (!showTrace) return;
+    const key = digit ? `숫자 ${digit}` : event.code === 'Space' ? 'Space' : '기타 키';
+    messages.push(`${key} ${event.type} · ${outcome}`);
+    trace.textContent = messages.slice(-6).join(' / ');
+    if (messages.length > 6) messages.shift();
+  }
   function ratingDigit(event) {
     if (/^[1-4]$/.test(event.key)) return event.key;
-    return !event.shiftKey && /^(?:Digit|Numpad)([1-4])$/.exec(event.code)?.[1];
+    if (event.shiftKey) return null;
+    const physical = /^(?:Digit|Numpad)([1-4])$/.exec(event.code)?.[1];
+    if (physical) return physical;
+    if (event.keyCode >= 49 && event.keyCode <= 52) return String(event.keyCode - 48);
+    if (event.keyCode >= 97 && event.keyCode <= 100) return String(event.keyCode - 96);
+    return null;
   }
   function shortcutBlocked(event) {
-    return event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+    return event.ctrlKey || event.metaKey || event.altKey ||
       event.target.closest?.('input, textarea, select, [contenteditable]');
   }
-  function digitIdentity(event, digit) {
-    return /^(?:Digit|Numpad)[1-4]$/.test(event.code) ? event.code : digit;
-  }
   function gradeDigit(event, digit) {
-    if (shortcutBlocked(event) || !state.round.shown) return;
+    if (shortcutBlocked(event)) return traceKey(event,digit,'입력창 또는 조합 키');
+    if (!state.round.shown) return traceKey(event,digit,'정답이 닫혀 있음');
     event.preventDefault();
-    if (!event.repeat) grade(Number(digit));
+    if (!event.repeat) {
+      grade(Number(digit));
+      traceKey(event,digit,'평가됨');
+    }
   }
 
   window.addEventListener('keydown', event => {
     const digit = ratingDigit(event);
     if (digit) {
-      pressedDigits.add(digitIdentity(event,digit));
+      pressedDigits.add(digit);
       gradeDigit(event,digit);
       return;
     }
-    if (shortcutBlocked(event)) return;
+    traceKey(event,null,'입력 도착');
+    if (event.defaultPrevented || shortcutBlocked(event)) return;
     if (event.isComposing) return;
     const space = event.code === 'Space' || event.key === ' ';
     if (space) event.preventDefault();
@@ -209,13 +227,14 @@
       undo();
       return;
     }
-  });
-  // Some keyboard paths in Chrome deliver only the release event.
+  }, true);
+  // Listen during capture so embedded controls cannot swallow a bare rating key.
   window.addEventListener('keyup', event => {
     const digit = ratingDigit(event);
-    if (!digit) return;
-    if (!pressedDigits.delete(digitIdentity(event,digit))) gradeDigit(event,digit);
-  });
+    if (!digit) return traceKey(event,null,'입력 도착');
+    if (pressedDigits.delete(digit)) return traceKey(event,digit,'이미 눌림 처리');
+    gradeDigit(event,digit);
+  }, true);
   window.addEventListener('blur', () => pressedDigits.clear());
 
   if (state.round) {

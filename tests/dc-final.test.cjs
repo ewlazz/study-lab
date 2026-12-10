@@ -13,7 +13,7 @@ function open(storage = new Map()) {
   const events = {};
   const window = {addEventListener(type, callback) { events[type] = callback; }};
   const context = vm.createContext({
-    window, document:{getElementById:element}, structuredClone,
+    window, document:{getElementById:element}, structuredClone, URLSearchParams, location:{search:''},
     localStorage:{getItem:key => storage.get(key) ?? null,setItem:(key,value) => storage.set(key,value)}
   });
   for (const script of ['recall-cards-extra.js','dc-final-cards.js','dc-final.js']) {
@@ -77,6 +77,18 @@ test('Chrome keyup-only grades work and paired key events cannot grade twice', (
   app.key('1',{type:'keyup',code:'Digit1'});
   assert.deepEqual(app.state().round.counts,[2,1,1,1]);
   assert.equal(app.state().round.shown,true);
+});
+
+test('digit fallback accepts legacy key code and deduplicates mismatched codes on release', () => {
+  const app = open();
+  app.key(' ');
+  app.key('Unidentified',{keyCode:50,defaultPrevented:true});
+  assert.deepEqual(app.state().round.counts,[0,1,0,0]);
+  app.key(' ');
+  app.key('2',{type:'keyup',code:'Digit2'});
+  assert.deepEqual(app.state().round.counts,[0,1,0,0]);
+  app.key('Unidentified',{type:'keyup',keyCode:100});
+  assert.deepEqual(app.state().round.counts,[0,1,0,1]);
 });
 
 test('ratings insert after 3, 7 or 15 queued cards and a later Good completes', () => {
