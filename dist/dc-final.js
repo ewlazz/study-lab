@@ -131,7 +131,7 @@
   function grade(rating) {
     const session = round();
     const id = session.current;
-    if (!id || !session.shown) return;
+    if (!id) return;
     state.undo = {key:roundKey(), session:clone(session), id, result:state.results[id] || null};
     const old = state.results[id] || {count:0, wrongs:0, good:0};
     state.results[id] = {count:old.count + 1, wrongs:old.wrongs + Number(rating === 1), good:old.good + Number(rating >= 3), last:rating};
@@ -160,13 +160,13 @@
       session.queue = ordered(cards.filter(card => pending.has(card.id)));
     }
     state.undo = null;
-    render();
+    render(true);
   }
 
   $('deck').onchange = event => {
     state.deck = event.target.value;
     state.weakOnly = false;
-    render();
+    render(true);
   };
   $('order').onchange = event => { state.order = event.target.value; reorder(); };
   $('priority').onchange = event => { state.priority = event.target.checked; reorder(); };
@@ -189,14 +189,16 @@
   window.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
         event.target.closest('input, textarea, select, [contenteditable], summary, a')) return;
-    if (event.code === 'Space' || event.key === ' ') {
+    const ratingKey = /^[1-4]$/.test(event.key) ? event.key :
+      /^Digit([1-4])$/.exec(event.code)?.[1];
+    if (ratingKey && !event.shiftKey && round().current) {
+      event.preventDefault();
+      grade(Number(ratingKey));
+    } else if (event.code === 'Space' || event.key === ' ') {
       if (event.target.closest('button')) return;
       event.preventDefault();
       if (round().shown) grade(3);
       else reveal();
-    } else if (/^[1-4]$/.test(event.key) && round().shown) {
-      event.preventDefault();
-      grade(Number(event.key));
     } else if (event.key.toLowerCase() === 'z' || event.code === 'KeyZ') {
       event.preventDefault();
       undo();

@@ -37,6 +37,7 @@ button:disabled { cursor:default; opacity:.5; }
 .actions small { display:block; margin-top:.15rem; font-size:.82rem; }
 .primary { color:var(--on-accent); background:var(--accent); border-color:var(--accent); }
 kbd { font:inherit; margin-left:.22em; border:1px solid currentColor; border-radius:.24rem; padding:.02em .27em; font-size:.77em; }
+.keyboard-hint { color:var(--muted); margin:.6rem 0 0; font-size:.88rem; }
 .utilities { margin:1rem 0; }
 details { color:var(--muted); line-height:1.65; font-size:.92rem; }
 summary { cursor:pointer; }
