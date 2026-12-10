@@ -169,19 +169,32 @@
     else if (button?.id === 'review-weak') reviewWeak();
     else if (button?.dataset.rating) grade(Number(button.dataset.rating));
   };
+  const pressedDigits = new Set();
+  function ratingDigit(event) {
+    if (/^[1-4]$/.test(event.key)) return event.key;
+    return !event.shiftKey && /^(?:Digit|Numpad)([1-4])$/.exec(event.code)?.[1];
+  }
+  function shortcutBlocked(event) {
+    return event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target.closest?.('input, textarea, select, [contenteditable]');
+  }
+  function digitIdentity(event, digit) {
+    return /^(?:Digit|Numpad)[1-4]$/.test(event.code) ? event.code : digit;
+  }
+  function gradeDigit(event, digit) {
+    if (shortcutBlocked(event) || !state.round.shown) return;
+    event.preventDefault();
+    if (!event.repeat) grade(Number(digit));
+  }
+
   window.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
-        event.target.closest?.('input, textarea, select, [contenteditable]')) return;
-    const numberKey = String(event.key);
-    const digit = /^[1-4]$/.test(numberKey) ? numberKey :
-      !event.shiftKey && /^(?:Digit|Numpad)([1-4])$/.exec(event.code)?.[1];
+    const digit = ratingDigit(event);
     if (digit) {
-      if (state.round.shown) {
-        event.preventDefault();
-        if (!event.repeat) grade(Number(digit));
-      }
+      pressedDigits.add(digitIdentity(event,digit));
+      gradeDigit(event,digit);
       return;
     }
+    if (shortcutBlocked(event)) return;
     if (event.isComposing) return;
     const space = event.code === 'Space' || event.key === ' ';
     if (space) event.preventDefault();
@@ -197,6 +210,14 @@
       return;
     }
   });
+  // Some keyboard paths in Chrome deliver only the release event.
+  window.addEventListener('keyup', event => {
+    const digit = ratingDigit(event);
+    if (!digit) return;
+    if (!pressedDigits.delete(digitIdentity(event,digit))) gradeDigit(event,digit);
+  });
+  window.addEventListener('blur', () => pressedDigits.clear());
+
   if (state.round) {
     $('deck').value = state.round.deck;
     $('order').value = state.round.order;

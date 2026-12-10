@@ -10,8 +10,8 @@ function open(storage = new Map()) {
     if (!elements.has(id)) elements.set(id, {classList:{toggle(){}},focus(){}});
     return elements.get(id);
   };
-  let keydown;
-  const window = {addEventListener(type, callback) { if (type === 'keydown') keydown = callback; }};
+  const events = {};
+  const window = {addEventListener(type, callback) { events[type] = callback; }};
   const context = vm.createContext({
     window, document:{getElementById:element}, structuredClone,
     localStorage:{getItem:key => storage.get(key) ?? null,setItem:(key,value) => storage.set(key,value)}
@@ -21,7 +21,8 @@ function open(storage = new Map()) {
   }
   function key(key, options = {}) {
     let prevented = false;
-    keydown({key, target:{closest:() => null}, preventDefault(){prevented=true;}, ...options});
+    const {type = 'keydown',...event} = options;
+    events[type]({key, target:{closest:() => null}, preventDefault(){prevented=true;}, ...event});
     return prevented;
   }
   function start(deck,order = 'lecture') {
@@ -57,6 +58,25 @@ test('physical digit and keypad codes work after reveal when the key label diffe
   app.key(' ');
   app.key('Process',{code:'Digit4',isComposing:true});
   assert.deepEqual(app.state().round.counts,[0,1,0,1]);
+});
+
+test('Chrome keyup-only grades work and paired key events cannot grade twice', () => {
+  const app = open();
+  for (const [index,digit] of ['1','2','3','4'].entries()) {
+    app.key(digit,{type:'keyup',code:'Digit'+digit});
+    assert.equal(app.state().round.counts[index],0);
+    app.key(' ');
+    app.key(digit,{type:'keyup',code:'Digit'+digit,target:{closest:() => true}});
+    assert.equal(app.state().round.counts[index],0);
+    app.key(digit,{type:'keyup',code:'Digit'+digit});
+    assert.equal(app.state().round.counts[index],1);
+  }
+  app.key(' ');
+  app.key('1',{code:'Digit1'});
+  app.key(' ');
+  app.key('1',{type:'keyup',code:'Digit1'});
+  assert.deepEqual(app.state().round.counts,[2,1,1,1]);
+  assert.equal(app.state().round.shown,true);
 });
 
 test('ratings insert after 3, 7 or 15 queued cards and a later Good completes', () => {
