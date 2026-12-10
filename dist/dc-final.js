@@ -170,8 +170,19 @@
     else if (button?.dataset.rating) grade(Number(button.dataset.rating));
   };
   window.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
         event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const numberKey = String(event.key);
+    const digit = /^[1-4]$/.test(numberKey) ? numberKey :
+      !event.shiftKey && /^(?:Digit|Numpad)([1-4])$/.exec(event.code)?.[1];
+    if (digit) {
+      if (state.round.shown) {
+        event.preventDefault();
+        if (!event.repeat) grade(Number(digit));
+      }
+      return;
+    }
+    if (event.isComposing) return;
     const space = event.code === 'Space' || event.key === ' ';
     if (space) event.preventDefault();
     if (event.repeat) return;
@@ -184,11 +195,6 @@
       event.preventDefault();
       undo();
       return;
-    }
-    const digit = /^[1-4]$/.test(event.key) ? event.key : /^Digit([1-4])$/.exec(event.code)?.[1];
-    if (digit && !event.shiftKey && state.round.shown) {
-      event.preventDefault();
-      grade(Number(digit));
     }
   });
   if (state.round) {

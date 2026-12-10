@@ -50,6 +50,15 @@ test('numeric grades require a visible answer, Space never scrolls, and held key
   assert.equal(app.state().round.shown,false);
 });
 
+test('physical digit and keypad codes work after reveal when the key label differs', () => {
+  const app = open();
+  app.key(' ');
+  app.key('ArrowDown',{code:'Numpad2'});
+  app.key(' ');
+  app.key('Process',{code:'Digit4',isComposing:true});
+  assert.deepEqual(app.state().round.counts,[0,1,0,1]);
+});
+
 test('ratings insert after 3, 7 or 15 queued cards and a later Good completes', () => {
   for (const [rating,delay] of [['1',3],['2',7],['3',15]]) {
     const app = open();
