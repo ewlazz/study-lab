@@ -1,40 +1,52 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>데이터통신 FINAL · 학습 서재</title>
-<link rel="stylesheet" href="dc-final.css?v=2">
-<script defer src="recall-cards-extra.js?v=20261210final"></script>
-<script defer src="dc-final.js?v=2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터통신 FINAL · 학습 서재</title>
+  <link rel="stylesheet" href="dc-final.css?v=3">
+  <script defer src="recall-cards-extra.js?v=20261210final"></script>
+  <script defer src="exam-bank-dc.js?v=20261106focus1"></script>
+  <script defer src="exam-bank-dc2.js?v=20261113dc12"></script>
+  <script defer src="dc-final-cards.js?v=1"></script>
+  <script defer src="dc-final.js?v=3"></script>
 </head>
 <body>
-<main class="final">
-  <header class="top">
-    <a href="./#/library">학습 서재</a>
-    <span id="save" role="status"></span>
-  </header>
-  <h1>데이터통신 FINAL</h1>
-  <div class="settings">
-    <label>덱 <select id="deck"><option value="all">전체</option><option value="dc12">Chapter 2 · 애플리케이션</option><option value="dc09">Chapter 6 · 링크 계층</option><option value="dc11">Mobile Network · 무선/MANET</option></select></label>
-    <label>출제 순서 <select id="order"><option value="lecture">강의 순서</option><option value="random">랜덤</option></select></label>
-    <label class="check"><input id="priority" type="checkbox"> 오답 우선</label>
-  </div>
-  <div class="stats" aria-label="현재 덱의 통계" id="stats"></div>
-  <section class="card" id="card" tabindex="-1" aria-label="복습 카드"></section>
-  <div class="actions" id="actions"></div>
-  <p class="keyboard-hint"><kbd>1</kbd> 다시 · <kbd>2</kbd> 어려움 · <kbd>3</kbd> Good · <kbd>4</kbd> 쉬움</p>
-  <div class="utilities">
-    <button id="undo">실행 취소 <kbd>Z</kbd></button>
-    <button id="weak">취약 카드 재복습</button>
-    <button id="restart">새 라운드</button>
-  </div>
-  <details>
-    <summary>시험 범위와 반복 규칙</summary>
-    <p>Chapter 2 전체 · Chapter 6의 6.1~6.4 및 6.7 개념 · Mobile Network 자료 전체. 새로 만든 문제에는 ‘보충’ 표시가 있습니다.</p>
-    <p>Space로 정답을 열고 다시 누르면 Good입니다. 숫자키는 정답을 열기 전에도 바로 평가할 수 있습니다. 1 다시 / 2 어려움 / 3 Good을 선택하면 다른 카드 3장 / 7장 / 15장을 평가한 뒤 다시 나옵니다. 다른 카드가 부족하면 라운드 끝에 먼저 나옵니다. 4 쉬움은 이번 라운드에서 완료합니다.</p>
-    <p>오답 우선은 이 화면과 같은 브라우저의 기존 쓰기 복습 기록을 참고합니다. 다시·어려움으로 마지막 평가된 카드와 기존 오답을 취약 카드로 봅니다. 이 화면의 진도는 같은 브라우저에서 이어집니다.</p>
-  </details>
-</main>
+  <main class="review" aria-label="데이터통신 FINAL 복습기">
+    <div class="toolbar" role="group" aria-label="덱 설정">
+      <select id="deck" aria-label="덱 선택">
+        <option value="all">전 범위</option>
+        <option value="dc12">Chapter 2</option>
+        <option value="dc09">Chapter 6</option>
+        <option value="dc11">Mobile Network</option>
+        <option value="wrong">기존 오답 집중</option>
+        <option value="weak">이번 복습 취약 카드</option>
+      </select>
+      <select id="order" aria-label="출제 순서">
+        <option value="priority">오답 우선</option>
+        <option value="random">랜덤 순서</option>
+        <option value="lecture">강의 순서</option>
+      </select>
+      <button type="button" id="start">덱 시작</button>
+    </div>
+    <dl class="stats" aria-label="복습 통계">
+      <div><dt>새 카드</dt><dd id="new-count">0</dd></div>
+      <div class="hard"><dt>반복 대기</dt><dd id="repeat-count">0</dd></div>
+      <div class="good"><dt>완료</dt><dd id="done-count">0</dd></div>
+      <div><dt>완료율</dt><dd id="done-rate">0%</dd></div>
+    </dl>
+    <progress id="progress" aria-label="덱 완료율" max="1" value="0"></progress>
+    <section id="card" class="card" tabindex="-1" aria-label="복습 카드"></section>
+    <div id="actions" class="actions"></div>
+    <div class="utilities">
+      <button type="button" id="undo">실행 취소 <kbd>Z</kbd></button>
+      <span id="review-count" aria-live="polite">총 0회 복습</span>
+      <button type="button" id="skip">건너뛰기</button>
+    </div>
+    <div id="ratings-bar" class="ratings-bar" aria-hidden="true"></div>
+    <div id="ratings-count" class="ratings-count" aria-label="난이도별 평가 횟수"></div>
+    <p class="keys"><kbd>Space</kbd> 정답 보기 · 보통　<kbd>1~4</kbd> 평가　<kbd>Z</kbd> 실행 취소</p>
+    <p id="storage-status" class="keys" role="status" hidden></p>
+  </main>
 </body>
 </html>
